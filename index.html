@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMP5521 期末零基础通关复习笔记（Prof. Bin Xiao · 2026 Fall）</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      }
+    });
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" id="menuToggle" class="icon-btn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">5521</span>
+      <span>
+        <strong>COMP5521 零基础通关</strong>
+        <span class="brand-sub">Prof. Bin Xiao · 2026 Fall</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link active" href="index.html">📘 零基础复习笔记</a>
+      <a class="nav-link" href="answers.html">📝 历年卷双语详解</a>
+    </nav>
+    <div class="search" role="search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="searchInput" placeholder="实时搜索考点/公式/术语 (快捷键 /)" autocomplete="off" aria-label="搜索复习内容">
+      <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索">✕</button>
+      <span id="searchCount" aria-live="polite"></span>
+    </div>
+    <button type="button" id="themeBtn" data-theme-toggle class="icon-btn" aria-label="切换主题">🌙</button>
+  </header>
+
+  <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="章节目录">
+      <div class="sidebar-title">复习笔记目录</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#vocab-section">📱 路上速记：英文生词本</a></li>
+        <li><a class="toc-link" href="#mod-0">0. 定心丸总表与老师原话</a></li>
+        <li><a class="toc-link" href="#mod-1">1. L1 电子支付与加密货币全景</a></li>
+        <li><a class="toc-link" href="#mod-2">2. L2 数论地基（GCD/逆元/欧拉/CRT）</a></li>
+        <li><a class="toc-link" href="#mod-3">3. L3 密码学：RSA 与 Diffie-Hellman</a></li>
+        <li><a class="toc-link" href="#mod-4">4. L4 数字签名（RSA/ElGamal/DSA/盲签）</a></li>
+        <li><a class="toc-link" href="#mod-5">5. L5 SET 协议与双重签名</a></li>
+        <li><a class="toc-link" href="#mod-6">6. L6 3-D Secure 协议（12步/4阶段）</a></li>
+        <li><a class="toc-link" href="#mod-7">7. L7–L8 循环群、椭圆曲线与 ECDSA</a></li>
+        <li><a class="toc-link" href="#mod-8">8. L9 比特币（PoW/分叉/交易/UTXO）</a></li>
+        <li><a class="toc-link" href="#mod-9">9. L10 以太坊、Gas 精算与智能合约</a></li>
+        <li><a class="toc-link" href="#mod-10">10. L11 稳定币（USDT/DAI/UST 死亡螺旋）</a></li>
+        <li><a class="toc-link" href="#mod-11">11. Lab &amp; 2026 HTLC 跨链项目专项</a></li>
+        <li><a class="toc-link" href="#mod-12">12. 考前扫雷：T/F &amp; MC 高频陷阱 20 条</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <!-- HERO BANNER -->
+      <div class="hero-banner">
+        <h1>COMP5521 期末零基础通关复习笔记</h1>
+        <p style="margin:0;color:var(--text-soft);">
+          严格以 <strong>Prof. Bin Xiao（肖斌教授）2026 Fall 期末复习课录像</strong> 与 <strong>红笔批注 PPT</strong> 为最高权威基准，融合 2023–2025 三套肖斌历年真题、2026 作业、L1–L11 原版课件及 Lab/HTLC 项目打造。
+        </p>
+        <div class="hero-meta">
+          <span class="meta-pill">📕 闭卷考试（Closed Book）</span>
+          <span class="meta-pill">⏱️ 3 小时</span>
+          <span class="meta-pill">🧮 允许带计算器 ✓</span>
+          <span class="meta-pill">🎯 范围：L1–L11 + Lab + Project</span>
+          <span class="meta-pill">🚫 明确不考：DeFi 三明治攻击</span>
+        </div>
+      </div>
+
+      <!-- PROGRESS CARD -->
+      <div class="progress-card">
+        <div class="progress-head">
+          <span class="progress-title">📈 我的模块通关打卡进度</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="progressText">0 / 13 已掌握（0%）</span>
+            <button type="button" class="btn btn-sm btn-ghost" data-mastery-reset>重置进度</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <p class="progress-hint">每个模块右上角均可勾选「已掌握」，进度自动保存在本机浏览器中；搭配 <a href="answers.html">历年卷双语详解</a> 刷真题效果翻倍。</p>
+      </div>
+
+      <!-- ================================================================
+           VOCAB SECTION (TOP)
+           ================================================================ -->
+      <section id="vocab-section" class="section searchable">
+        <div class="vocab-head">
+          <div>
+            <h2 style="margin:0;">📱 路上速记：我的英文生词本</h2>
+            <p style="margin:4px 0 0;font-size:.88rem;color:var(--text-muted);">全英文闭卷考不怕看不懂题！点击「遮住中文」进入路上自测模式，单点任意卡片翻看释义；也可以直接在底部添加你的生词。</p>
+          </div>
+          <div class="controls-row" style="margin:0;">
+            <button type="button" id="toggleHideZh" class="btn btn-primary">🙈 遮住中文（路上默背自测）</button>
+          </div>
+        </div>
+
+        <div class="vocab-filters" role="group" aria-label="生词分类筛选">
+          <button type="button" class="vocab-filter active" data-cat="all">全部术语</button>
+          <button type="button" class="vocab-filter" data-cat="math">数论与加密</button>
+          <button type="button" class="vocab-filter" data-cat="sig">签名与支付协议</button>
+          <button type="button" class="vocab-filter" data-cat="chain">比特币与以太坊</button>
+          <button type="button" class="vocab-filter" data-cat="stable">稳定币与 HTLC</button>
+          <button type="button" class="vocab-filter" data-cat="custom">我添加的生词</button>
+        </div>
+
+        <div id="vocabGrid" class="vocab-grid">
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Divisibility / Divisor</div><div class="vocab-zh">整除性 / 约数（除数）</div><div class="vocab-note">记作 \(b \mid a\)，表示 \(a\) 能被 \(b\) 整除，无余数</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Relatively Prime / Coprime</div><div class="vocab-zh">互素（互质）</div><div class="vocab-note">\(\gcd(a,b)=1\)，存在模逆元的充要条件</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Multiplicative Modular Inverse</div><div class="vocab-zh">乘法模逆元</div><div class="vocab-note">满足 \(ax \equiv 1 \pmod m\) 的 \(x\)，用扩展欧几里得求</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Euler's Totient Function \(\varphi(n)\)</div><div class="vocab-zh">欧拉函数</div><div class="vocab-note">小于 \(n\) 且与 \(n\) 互素的正整数个数</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Chinese Remainder Theorem (CRT)</div><div class="vocab-zh">中国剩余定理</div><div class="vocab-note">拆成 mod \(p\) 和 mod \(q\) 小数运算加速 RSA 解密</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Trap-door One-way Function</div><div class="vocab-zh">陷门单向函数</div><div class="vocab-note">正向易算、逆向极难，但有秘密陷门（\(p,q\) 或 \(d\)）就易逆算</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Primitive Root / Generator</div><div class="vocab-zh">原根 / 生成元</div><div class="vocab-note">幂次能生成群 \(\mathbb{Z}_p^*\) 中全部 \(p-1\) 个元素</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Discrete Logarithm Problem (DLP)</div><div class="vocab-zh">离散对数难题</div><div class="vocab-note">已知 \(g,p,g^x\bmod p\) 反求 \(x\) 极难；DH 与 ElGamal 的安全基石</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Non-singular Elliptic Curve</div><div class="vocab-zh">非奇异椭圆曲线</div><div class="vocab-note">\(4a^3+27b^2 \neq 0\)，无尖点无自交，可构成阿贝尔群</div></article>
+          <article class="vocab-card" data-cat="math"><span class="vocab-cat">数论与加密</span><div class="vocab-term">Point at Infinity \(\mathcal{O}\)</div><div class="vocab-zh">无穷远点（单位元）</div><div class="vocab-note">椭圆曲线群的加法单位元，满足 \(P+\mathcal{O}=P\) 且 \(nG=\mathcal{O}\)</div></article>
+
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">Authentication &amp; Non-repudiation</div><div class="vocab-zh">身份认证 &amp; 不可否认性</div><div class="vocab-note">只有私钥持有者能签出，签完不能赖账</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">Integrity / Message Digest</div><div class="vocab-zh">完整性 / 消息摘要（哈希值）</div><div class="vocab-note">原文改 1 bit，\(H(M') \neq H(M)\)，验签必失败</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">Ephemeral Key / Nonce \(k\)</div><div class="vocab-zh">临时随机密钥（一次性随机数）</div><div class="vocab-note">ElGamal / ECDSA 每次签名随机选，绝不能重复用</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">Blinding Factor / Unblinding</div><div class="vocab-zh">盲化因子 / 去盲</div><div class="vocab-note">Chaum 盲签名：发送方乘 \(k^e\) 盖住原文，签完乘 \(k^{-1}\) 揭开</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">Dual Signature</div><div class="vocab-zh">双重签名（SET 核心）</div><div class="vocab-note">绑定 OI 与 PI：商家看不到卡号、银行看不到货单、且不可调包</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">Issuer vs. Acquirer</div><div class="vocab-zh">发卡行（买家银行）vs 收单行（商家银行）</div><div class="vocab-note">Issuer 发卡并授权；Acquirer 给商户收款清算</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">Digital Envelope</div><div class="vocab-zh">数字信封</div><div class="vocab-note">对称密钥加密大文件 + 接收方公钥加密对称密钥</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">Payment Capture / Capture Token</div><div class="vocab-zh">请款清算 / 请款令牌</div><div class="vocab-note">SET 第 3 步网关发给商户，第 5 步凭此找银行真正划账</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">ACS (Access Control Server)</div><div class="vocab-zh">访问控制服务器（3-D 发卡域）</div><div class="vocab-note">发卡行弹窗让持卡人输 PIN/OTP 并签发 CAVV 的服务器</div></article>
+          <article class="vocab-card" data-cat="sig"><span class="vocab-cat">签名与支付协议</span><div class="vocab-term">CAVV (20 octets)</div><div class="vocab-zh">持卡人认证验证码</div><div class="vocab-note">3-D Secure 第 9 步由发卡行签名发回的认证铁证</div></article>
+
+          <article class="vocab-card" data-cat="chain"><span class="vocab-cat">比特币与以太坊</span><div class="vocab-term">Proof-of-Work (PoW) &amp; Target</div><div class="vocab-zh">工作量证明 &amp; 目标阈值</div><div class="vocab-note">不断换 Nonce 算双 SHA-256，直到哈希值小于 Target</div></article>
+          <article class="vocab-card" data-cat="chain"><span class="vocab-cat">比特币与以太坊</span><div class="vocab-term">Fork &amp; Longest Chain Rule</div><div class="vocab-zh">分叉 &amp; 最长链规则</div><div class="vocab-note">两块同时广播产生临时分叉，全网以累积算力最大/最长链为准</div></article>
+          <article class="vocab-card" data-cat="chain"><span class="vocab-cat">比特币与以太坊</span><div class="vocab-term">UTXO (Unspent Transaction Output)</div><div class="vocab-zh">未花费交易输出</div><div class="vocab-note">比特币的“钞票模型”：整张花掉、多余找零给自己</div></article>
+          <article class="vocab-card" data-cat="chain"><span class="vocab-cat">比特币与以太坊</span><div class="vocab-term">Coinbase Transaction</div><div class="vocab-zh">创币交易（挖矿奖励交易）</div><div class="vocab-note">每个区块第一笔交易，无 Input，产出 = 区块补贴 + 手续费</div></article>
+          <article class="vocab-card" data-cat="chain"><span class="vocab-cat">比特币与以太坊</span><div class="vocab-term">EOA vs. Contract Account</div><div class="vocab-zh">外部拥有账户 vs 合约账户</div><div class="vocab-note">EOA 有私钥能主动发交易；合约无私钥，地址由创建者地址+Nonce 算出</div></article>
+          <article class="vocab-card" data-cat="chain"><span class="vocab-cat">比特币与以太坊</span><div class="vocab-term">Gas Limit / Gas Price / Out of Gas</div><div class="vocab-zh">燃料上限 / 燃料单价 / 燃料耗尽</div><div class="vocab-note">\(1\text{ ETH}=10^9\text{ Gwei}\)；耗尽后状态全部回滚但 Gas 费不退</div></article>
+          <article class="vocab-card" data-cat="chain"><span class="vocab-cat">比特币与以太坊</span><div class="vocab-term">Atomicity / State Reversion</div><div class="vocab-zh">原子性 / 状态回滚</div><div class="vocab-note">交易要么全部成功写入，要么失败完全撤回如未发生</div></article>
+
+          <article class="vocab-card" data-cat="stable"><span class="vocab-cat">稳定币与 HTLC</span><div class="vocab-term">Peg / De-peg / Arbitrage</div><div class="vocab-zh">锚定 / 脱锚 / 套利</div><div class="vocab-note">稳定币价格偏离 $1 时套利者低买高卖把价格拉回 $1</div></article>
+          <article class="vocab-card" data-cat="stable"><span class="vocab-cat">稳定币与 HTLC</span><div class="vocab-term">Overcollateralization Ratio</div><div class="vocab-zh">超额抵押率（MakerDAO/DAI）</div><div class="vocab-note">抵押物价值 / 债务 \(\ge\) 最低要求（如 150%/160%），防止币价暴跌资不抵债</div></article>
+          <article class="vocab-card" data-cat="stable"><span class="vocab-cat">稳定币与 HTLC</span><div class="vocab-term">Liquidation &amp; Penalty</div><div class="vocab-zh">清算 &amp; 清算罚金</div><div class="vocab-note">抵押率跌破红线，Keepers 触发拍卖扣走抵押物还债+罚金</div></article>
+          <article class="vocab-card" data-cat="stable"><span class="vocab-cat">稳定币与 HTLC</span><div class="vocab-term">Death Spiral (UST/LUNA)</div><div class="vocab-zh">死亡螺旋</div><div class="vocab-note">UST 脱锚 → 烧 UST 狂印 LUNA → LUNA 暴跌 → 信心崩塌双双归零</div></article>
+          <article class="vocab-card" data-cat="stable"><span class="vocab-cat">稳定币与 HTLC</span><div class="vocab-term">HTLC: Hashlock / Preimage / Timelock</div><div class="vocab-zh">哈希时间锁：哈希锁 / 原像 / 时间锁</div><div class="vocab-note">跨链原子交换核心：用秘密原像解锁领币，超时自动退款，且 \(T_1 &gt; T_2\)</div></article>
+        </div>
+
+        <form id="addVocabForm" class="add-vocab-form" aria-label="添加自定义生词">
+          <input type="text" id="newTerm" placeholder="英文术语（如 Non-repudiation）" required>
+          <input type="text" id="newZh" placeholder="中文释义（如 不可否认性）" required>
+          <input type="text" id="newNote" placeholder="一句速记（可选）">
+          <button type="submit" class="btn btn-primary">+ 加入生词本</button>
+        </form>
+      </section>
+
+      <!-- ================================================================
+           MODULE 0: REASSURANCE TABLE
+           ================================================================ -->
+      <section id="mod-0" class="section searchable">
+        <div class="section-head">
+          <h2>Module 0 · 定心丸总表（先看这一张，复习不慌！）</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-0"> 已掌握</label>
+        </div>
+
+        <div class="teacher-quote">
+          <div class="callout-title">🎙️ 最高权重：Prof. Bin Xiao 期末复习课原话 &amp; 红笔批注核心情报</div>
+          <blockquote>
+            <p>1. <strong>考试形式</strong>：闭卷（Closed book）、<strong>3 小时</strong>、<strong>允许带计算器（✓）</strong>；试卷题型同 2025 卷：<code>Q1–10</code> 判断题 T/F（10 分）+ <code>Q11–15</code> 选择题 MC（10 分）+ <code>Q16–23/24</code> 简答与计算大题（80 分）。</p>
+            <p>2. <strong>明确范围</strong>：红笔方框圈出 <code>L1–L11, lab, project</code>，并在结尾 Q&amp;A 再次口头强调：<em>“All the content from Lecture 1 to Lecture 11, your lab, your project will be covered.”</em></p>
+            <p>3. <strong>明确删减（红叉 ✗）</strong>：<strong>2025 卷 Q21 DeFi Security（Sandwich Attack）今年彻底不考！</strong>老师两度确认：<em>“DeFi security is for last year, so this is not required in this year.”</em></p>
+            <p>4. <strong>⚠️ 重大突击预警（课堂 Q&amp;A 实录）</strong>：有同学举手问 SET 和 3D Secure 会不会考，老师明确回答：<strong>会考且可能进 Q16–23 大题！</strong>重点点名：双重签名、如何打包加密消息、给流程/架构图让你写出每一步的操作！</p>
+            <p>5. <strong>给公式承诺</strong>：老师亲口承诺 <strong>ElGamal 签名计算公式</strong>、<strong>ECDSA 签名与验证公式 + 椭圆曲线基点倍数表（\(1G \sim 28G\)）</strong> 卷面都会给，<strong>不需要死背步骤公式，但必须会按步骤准确代算</strong>；而 <strong>RSA</strong> 老师原话：<em>“RSA, we require you to be very familiar.”</em></p>
+          </blockquote>
+          <cite>来源：5521-20261120_201853-Meeting Recording.mp4（25:00–42:17）&amp; 5521-review-anno.pdf（P16–P28）</cite>
+        </div>
+
+        <div class="reassurance-grid">
+          <div class="reassurance-col must-know">
+            <h3>🔴 试卷不给、必须亲手会写 / 背熟</h3>
+            <ul>
+              <li><strong>数论基本功（L2）</strong>：欧几里得求 \(\gcd(a,b)\)；<strong>扩展欧几里得求模逆元</strong> \(a^{-1}\bmod m\)（全卷计算基石！）；欧拉函数 \(\varphi(p)=p-1\)、\(\varphi(pq)=(p-1)(q-1)\) 及证明思路；费马小定理 \(a^{p-1}\equiv 1\pmod p\)；CRT 拆模计算。</li>
+              <li><strong>RSA 全套（L3/L4）</strong>：陷门单向函数定义与陷门来源；\(n=pq,\ \varphi(n)=(p-1)(q-1),\ ed\equiv 1\pmod{\varphi(n)}\)；为何必须 \(\gcd(e,\varphi(n))=1\)；加密 \(C=M^e\bmod n\)、解密 \(M=C^d\bmod n\)；签名 \(S=H(M)^d\bmod n\)、验签 \(S^e\bmod n \stackrel{?}{=} H(M)\)；数字签名三性（认证、不可否认、完整性）。</li>
+              <li><strong>Diffie-Hellman（L3）</strong>：公钥 \(A=g^a\bmod p,\ B=g^b\bmod p\)，共享密钥 \(K=B^a\bmod p = A^b\bmod p = g^{ab}\bmod p\)；原根判定思路（遍历幂次或安全素数判定）。</li>
+              <li><strong>Chaum RSA 盲签名（L4）</strong>：盲化 \(m'=m\cdot k^e\bmod n\) → 签名 \(s'=(m')^d\bmod n\) → 去盲 \(s=s'\cdot k^{-1}\bmod n\)（2024 真题 + 2026 作业双考！）。</li>
+              <li><strong>SET &amp; 3-D Secure（L5/L6）</strong>：SET 6 角色、数字信封（混合加密）、双重签名 \(m_3=H(m_1)\parallel H(m_2)\) 及 XOR 验签原理、6 步交易；3-D 3 大域（发卡/收单/互操作）、ACS 与 Directory 作用、5 条 SSL/TLS、4 阶段 12 步核心骨架与 CAVV；两者核心区别。</li>
+              <li><strong>比特币核心模板（L9）</strong>：PoW 挖矿 5 步流；同时广播两块的分叉与最长链共识；\(\text{Fee}=\sum\text{Inputs}-\sum\text{Outputs}\)；看图读交易（费用/高度/确认数/输入输出/UTXO 池状态）。</li>
+              <li><strong>以太坊 Gas 三式（L10）</strong>：为何需要 Gas；\(1\text{ ETH}=10^9\text{ Gwei}\)；最大费 = \(\text{Limit}\times\text{Price}\)，实付费 = \(\text{Used}\times\text{Price}\)，退款 = \((\text{Limit}-\text{Used})\times\text{Price}\)；Out of Gas = 状态回滚 + Gas 不退。</li>
+              <li><strong>稳定币 &amp; MakerDAO（L11）</strong>：三类稳定币对比；\(\text{抵押率}=\frac{\text{抵押物价值}}{\text{债务}}\)、\(\text{最大可铸 DAI}=\frac{\text{抵押物价值}}{\text{最低抵押率}}\)；存入 ETH → 铸 DAI → 还 DAI+稳定费 → 赎回 ETH 全周期；清算触发条件；UST/LUNA 死亡螺旋链条。</li>
+              <li><strong>HTLC 项目核心（Project）</strong>：跨链无需桥/预言机；Hashlock + Preimage 保证原子性；Timelock 必须满足 \(T_{\text{先锁}} &gt; T_{\text{后锁}}\) 及 Lock/Claim/Refund 流程。</li>
+            </ul>
+          </div>
+
+          <div class="reassurance-col given-info">
+            <h3>🟢 卷面会给公式 / 不考死背、懂直觉即可</h3>
+            <ul>
+              <li><strong>ElGamal 签名计算公式（老师亲口承诺会给）</strong>：\(r=g^k\bmod p\)、\(s\equiv k^{-1}(H(M)-xr)\pmod{p-1}\)；只需记住 <strong>\(r\) 模 \(p\)，\(s\) 模 \(p-1\)</strong>，别把负余数算错！</li>
+              <li><strong>ECDSA 签名 &amp; 验证公式 + 基点倍数表（老师亲口承诺会给）</strong>：卷面会印出 \(1G \dots 28G\) 整张表及全部 5 步验签公式，<strong>不用背公式也不用死算椭圆曲线点加</strong>！只需要懂每个符号含义、会用扩展欧几里得算 \(k^{-1}, s^{-1} \bmod n\)，并会查表做标量合并。</li>
+              <li><strong>DSA 完整长公式（L4）</strong>：了解它和 ElGamal 的关系（引入 160-bit 素数子群 \(q\mid (p-1)\) 缩短签名长度），不需死背整套验证式。</li>
+              <li><strong>SET 证书注册细节（L5 Part 2）</strong>：课件标题明确写了 <code>(Optional)</code>！只记一条防客官题：持卡人 1 张签名证书，商户 2 张证书（签名证书 + 密钥交换证书）。</li>
+              <li><strong>AMPL 复杂 S 型 Rebase 函数公式（L11）</strong>：\(F(x)\) 指数公式绝不考手算，懂直觉即可：价格 &gt; $1 时增发（钱包余额按比例变多）、价格 &lt; $1 时缩量、但持股比例不变，遇到持续抛压仍会失锚。</li>
+              <li><strong>secp256k1 的 256 位十六进制常量（L8）</strong>：不用背 64 位 16 进制数！只需记住方程是 \(y^2 = x^3 + 7 \pmod p\)，私钥 256 bit，签名 512 bit。</li>
+              <li><strong>往年已删减内容（彻底放心跳过背诵）</strong>：
+                <ul>
+                  <li>❌ <strong>DeFi Security / Sandwich Attack</strong>（2025 Q21，老师打大红叉明确今年不考）；</li>
+                  <li>❌ <strong>Casper 详细协议图 / Lamport 拜占庭 OM 算法</strong>（2023/2024 旧卷出现过，2026 L1–L11 课件已不专章讲授；<code>answers.html</code> 仍附详解仅作拓展）。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 1: L1 E-PAYMENT & CRYPTO OVERVIEW
+           ================================================================ -->
+      <section id="mod-1" class="section searchable">
+        <div class="section-head">
+          <h2>Module 1 · L1 电子支付基础与加密货币全景</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-1"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：客观题 T/F &amp; MC 高频送分</span>
+          <span class="intel-badge formula">📄 公式：无数学推导</span>
+          <span class="intel-badge mem">🧠 要求：记住概念对比与核心数字</span>
+        </div>
+
+        <div class="analogy-box">
+          <div class="callout-title">💡 零基础秒懂：从“以物易物”到“区块链支付”</div>
+          <p><strong>生活比喻</strong>：支付的进化就像“寄信”的进化——最初必须面对面换东西（以物易物，要求<em>双向需求巧合 Double coincidence of wants</em>），后来用金银和国家信用纸币（Fiat money，靠信任发行方而不是靠金子背书），再后来走银行信用卡和支付宝（中心化中介记账），最后进化到比特币/以太坊（全网公开账本，不靠单一银行也能转账）。</p>
+        </div>
+
+        <h3>1.1 传统电子支付与移动支付核心考点（T/F &amp; MC 必考）</h3>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead>
+              <tr><th>技术 / 系统</th><th>核心原理（大白话）</th><th>高频客观题采分点</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Internet Banking（网银）</strong></td><td>传统银行线上延伸（1995 第一家虚拟银行 SFNB）</td><td>安全机制：<strong>OTP（一次性密码）</strong>发到手机，或 <strong>USB Key</strong>（硬件盾，私钥锁在硬件里读不出来）</td></tr>
+              <tr><td><strong>Credit Card 三大风险</strong></td><td>先花后还的信用支付</td><td>① Operational risk（卡被盗）；② Credit risk（违约不还钱）；③ Legal risk（问题交易纠纷）</td></tr>
+              <tr><td><strong>Apple Pay / Google Pay</strong></td><td><strong>E-wallet（电子钱包）</strong>，本质是银行卡的“马甲”，靠 NFC 或二维码付款</td><td>核心安全技术叫 <strong>Tokenization（令牌化）</strong>：生成一个虚拟卡号（Token）+ 一次性动态密码（Cryptogram），<strong>绝不把真实银行卡号发给商家</strong>；支付前用 FaceID/TouchID/PIN 认证；Apple Pay 依赖硬件安全元件 <strong>SE (Secure Element)</strong></td></tr>
+              <tr><td><strong>Alipay / WeChat Pay</strong></td><td><strong>第三方支付平台（Third-party payment）</strong>，资金在平台账户/绑定银行卡流转，主要靠二维码</td><td>支付宝三种扫码模式：User-Presented（付款码，商家扫你）、Order Code（订单码，你扫动态收银屏）、Entry Code（收款码，你扫贴纸输金额）</td></tr>
+              <tr><td><strong>传统 E-Payment 优缺点</strong></td><td>优点：便捷、即时、免带大量现金；缺点：依赖中心化银行/卡组织</td><td>缺点四条：网络安全风险、<strong>非匿名（Non-anonymous）</strong>、中心化机构单点依赖、商户手续费成本高</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1.2 Bitcoin vs. Ethereum vs. Hong Kong Stablecoin 核心数据对比</h3>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead>
+              <tr><th>对比维度</th><th>Bitcoin（比特币）</th><th>Ethereum（以太坊）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>定位（Main Use）</td><td>去中心化数字黄金（Digital gold），替代法币支付</td><td>去中心化“世界计算机”（World computer），运行智能合约</td></tr>
+              <tr><td>总量与发行（Supply）</td><td>总量上限 <strong>2100 万枚（通缩 Deflationary）</strong>；每 4 年减半一次；2024 年 4 月减半后为 <strong>3.125 BTC / 块</strong></td><td>无硬顶；PoS 下年通胀约 0.5%–1%（课件注：早年/参考值约 2 ETH / 12s，以 PoS 为主）</td></tr>
+              <tr><td>共识与出块时间</td><td><strong>PoW</strong>（SHA-256，ASIC 矿机）；平均 <strong>10 分钟</strong> 出一块；块大小约 1 MB</td><td>已切换为 <strong>PoS</strong>；平均 <strong>12 秒</strong> 出一块；块大小可变（由 Gas Limit 限制）</td></tr>
+              <tr><td>吞吐量（TPS）</td><td>约 <strong>4.6 TPS</strong></td><td>约 <strong>25 TPS</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="analogy-box">
+          <div class="callout-title">🇭🇰 L1 新增 2026 时事热点（T/F 必防）：香港稳定币监管（HKMA）</div>
+          <p>2026 年 4 月 10 日香港金管局（HKMA）发放首批稳定币发行人牌照（HSBC 汇丰 &amp; Anchorpoint，36 家申请仅批 2 家）。核心硬杠杠：<strong>100% 法币储备资产隔离（100% reserve backing）</strong>、按面值赎回（redeemable at par value）、严格 AML/CFT 反洗钱合规；欧盟 MiCA 则要求 <strong>72 小时内</strong> 必须完成赎回。</p>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 2: L2 NUMBER THEORY
+           ================================================================ -->
+      <section id="mod-2" class="section searchable">
+        <div class="section-head">
+          <h2>Module 2 · L2 数论地基（全卷计算题的发动机）</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-2"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（每套必考，渗透到 RSA/ElGamal/ECDSA）</span>
+          <span class="intel-badge formula">📄 卷面：全部不给公式，必须亲手算</span>
+          <span class="intel-badge mem">🧠 要求：100% 熟练手算（带计算器辅助）</span>
+        </div>
+
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：模运算（mod）就是“时钟转圈”</div>
+          <p><strong>生活比喻</strong>：现在是 10 点，过 5 小时是几点？不是 15 点，而是 3 点——因为钟表满 12 就归零重转，这就是 \(15 \bmod 12 = 3\)。</p>
+          <p><strong>极简真数字例子（负数取模防错！）</strong>：\(-11 \bmod 7\) 是多少？千万别写 \(-4\)！把负数一直加模数 \(7\) 直到落入 \([0, 6]\)：\(-11 + 7 = -4\)，再加 \(7\) 得 <strong>\(3\)</strong>！验算：\(-11 = (-2)\times 7 + 3\)，余数 \(3 \in [0, 6]\) ✓。</p>
+        </div>
+
+        <h3>2.1 欧几里得算法（求 GCD）与扩展欧几里得（求模逆元 \(a^{-1} \bmod m\)）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 什么是“模逆元（Modular Inverse）”？</div>
+          <p><strong>生活比喻</strong>：普通算数里 \(5\) 的倒数是 \(\frac{1}{5}\)，因为 \(5 \times \frac{1}{5} = 1\)。但密码学只允许整数，不能写分数！于是我们找一个<strong>整数</strong> \(x\)，让 \(5 \times x\) 在时钟上转完圈后刚好停在 \(1\) 点，这个 \(x\) 就是 \(5^{-1} \bmod m\)。</p>
+          <p><strong>极简数字例子</strong>：求 \(5^{-1} \bmod 7\)。试乘：\(5 \times 3 = 15 = 2\times 7 + 1 \equiv 1 \pmod 7\)，所以 \(5^{-1} \bmod 7 = 3\)！<br>
+          <strong>⚠️ 存在条件（必背考点）</strong>：\(a^{-1} \bmod m\) 存在 <strong>当且仅当 \(\gcd(a, m) = 1\)（\(a\) 与 \(m\) 互素）</strong>。比如 \(8\) 和 \(14\) 有公因数 \(2\)，\(\gcd(8,14)=2\neq 1\)，所以 \(8\bmod 14\) <strong>绝对没有模逆元</strong>！</p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 · 2023/24 Sem I · Q1（8 分）</div>
+          <p><strong>原题</strong>：(1) Use the Euclidean algorithm to calculate \(\gcd(18, 95)\); (2) Find the multiplicative modular inverse of \(18 \bmod 95\) using the extended Euclidean algorithm.</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>数学推导（左栏：考场直接照写）</th><th>大白话逐行翻译（右栏：一步不跳）</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(1) 正向碾转相除求 GCD：</strong><br>\(95 = 5 \times 18 + 5\)<br>\(18 = 3 \times 5 + 3\)<br>\(5 = 1 \times 3 + 2\)<br>\(3 = 1 \times 2 + 1\)<br>\(2 = 2 \times 1 + 0\)<br>\(\Rightarrow \gcd(18, 95) = 1\)</td><td><strong>大数除以小数写商和余数</strong>，下一行把“刚才的除数”变被除数、“刚才的余数”变除数。<br>算到余数为 \(0\) 停下来，<strong>最后一个非零余数（1）就是 GCD</strong>！因为 \(\gcd=1\)，说明 18 和 95 互素，模逆元一定存在。</td></tr>
+                <tr><td><strong>(2) 反向回代（从余数为 1 的那一行往上推）：</strong><br>先改写每行把余数单独留左边：<br>④ \(1 = 3 - 1\times 2\)<br>③ \(2 = 5 - 1\times 3\)<br>② \(3 = 18 - 3\times 5\)<br>① \(5 = 95 - 5\times 18\)</td><td>目标：把 \(1\) 写成 “\((\text{某数})\times 18 + (\text{某数})\times 95\)” 的形式（贝祖等式）。<br>做法就像剥洋葱，从最底层把余数 \(2, 3, 5\) 逐个换掉，只留下 \(18\) 和 \(95\)！</td></tr>
+                <tr><td>把 ③ 代入 ④ 消掉 \(2\)：<br>\(1 = 3 - 1\times(5 - 1\times 3) = 2\times 3 - 1\times 5\)</td><td>注意合并同类项：\(1\) 个 \(3\) 减去负 \(1\) 个 \(3\)，变成 \(2\) 个 \(3\)！千万别把 \(3\) 乘开了，把数字当“苹果/橘子”合并系数！</td></tr>
+                <tr><td>把 ② 代入上式消掉 \(3\)：<br>\(1 = 2\times(18 - 3\times 5) - 1\times 5 = 2\times 18 - 7\times 5\)</td><td>括号展开：\(2\times 18 - 6\times 5 - 1\times 5 = 2\times 18 - 7\times 5\)。</td></tr>
+                <tr><td>把 ① 代入上式消掉 \(5\)：<br>\(1 = 2\times 18 - 7\times(95 - 5\times 18) = 37\times 18 - 7\times 95\)</td><td>负负得正：\(-7\times(-5)=+35\)，加上原来的 \(2\) 个 \(18\)，得到 \(37\) 个 \(18\) 减 \(7\) 个 \(95\)。</td></tr>
+                <tr><td>两边同时 \(\bmod 95\)：<br>\(37 \times 18 \equiv 1 \pmod{95}\)<br>\(\Rightarrow 18^{-1} \bmod 95 = \mathbf{37}\)</td><td>\(-7\times 95\) 是 \(95\) 的整数倍，模 \(95\) 直接消失！剩下 \(37\times 18 \equiv 1\)。<br><strong>考场必做 3 秒验算</strong>：拿计算器按 \(18 \times 37 = 666\)；\(666 - 7\times 95 = 666 - 665 = 1\) ✓ 100% 满分！</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:8px 0 0;font-size:.86rem;">💡 <strong>若算出的系数是负数怎么办？</strong>比如算出 \(-193 \times 911 \equiv 1 \pmod{999}\)，只需把负数加上模数：\(-193 + 999 = 806\)，模逆元就是 \(806\)！</p>
+        </div>
+
+        <h3>2.2 费马小定理、欧拉函数 \(\varphi(n)\) 与欧拉定理</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 一句话记住三大降幂神器</div>
+          <p><strong>欧拉函数 \(\varphi(n)\)</strong>：数一数在 \(1, 2, \dots, n-1\) 里，有几个数和 \(n\) 互素（\(\gcd=1\)）。</p>
+          <ul>
+            <li><strong>情况 1（素数）</strong>：\(p\) 是素数，那 \(1 \sim p-1\) 全和它互素 \(\Rightarrow \varphi(p) = p - 1\)。例：\(\varphi(7)=6\)。</li>
+            <li><strong>情况 2（两不同素数相乘，RSA 专用）</strong>：\(n = pq \Rightarrow \varphi(pq) = (p-1)(q-1)\)。</li>
+            <li><strong>情况 3（素数幂，如 \(32=2^5\)）</strong>：\(\varphi(p^k) = p^k - p^{k-1}\)。例：\(\varphi(32) = 2^5 - 2^4 = 16\)。</li>
+            <li><strong>通用拆法（积性函数）</strong>：只要 \(\gcd(a,b)=1\)，就能拆分 \(\varphi(ab) = \varphi(a)\varphi(b)\)！例：\(\varphi(36)=\varphi(4\times 9)=\varphi(2^2)\varphi(3^2)=(4-2)(9-3)=12\)。</li>
+          </ul>
+          <p><strong>费马小定理（素数模）</strong>：若 \(p\) 是素数且 \(p\nmid a\)，则 \(a^{p-1} \equiv 1 \pmod p\)（用来给指数疯狂减肥：指数直接对 \(p-1\) 取余！）。<br>
+          <strong>欧拉定理（合数模）</strong>：若 \(\gcd(a,n)=1\)，则 \(a^{\varphi(n)} \equiv 1 \pmod n\)，推论 \(a^{k\varphi(n)+1} \equiv a \pmod n\)（这就是 RSA 加密完再解密能变回原文 \(M\) 的根本原因！）。</p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 · 2024/25 Sem I · Q3（12 分）</div>
+          <p><strong>原题</strong>：(1) What is the meaning of \(\varphi(n)\)? (2) Prove that \(\varphi(pq)=(p-1)(q-1)\) for two primes \(p, q\). (3) Calculate \(\varphi(37), \varphi(38), \varphi(39)\).</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>证明与计算步骤（左栏）</th><th>零跳步大白话（右栏）</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(2) 证明 \(\varphi(pq)=(p-1)(q-1)\)（假设 \(p \neq q\)）：</strong><br>小于 \(pq\) 的正整数共有 \(pq - 1\) 个：\(\{1, 2, \dots, pq-1\}\)。</td><td>总数先数清楚：从 \(1\) 到 \(pq-1\)，一共 \(pq-1\) 个候选人。接下来把“不互素（是 \(p\) 或 \(q\) 倍数）”的剔除掉！</td></tr>
+                <tr><td>是 \(p\) 的倍数且小于 \(pq\) 的数：\(p, 2p, \dots, (q-1)p\)，共 \(q-1\) 个。<br>是 \(q\) 的倍数且小于 \(pq\) 的数：\(q, 2q, \dots, (p-1)q\)，共 \(p-1\) 个。<br>由于 \(p,q\) 为不同素数，上述两组在小于 \(pq\) 范围内无交集。</td><td>因为最小公倍数是 \(pq\)，在严格小于 \(pq\) 的数里，不可能同时是 \(p\) 和 \(q\) 的倍数，所以两组人完全不重复！直接全减掉即可。</td></tr>
+                <tr><td>\(\varphi(pq) = (pq - 1) - (q - 1) - (p - 1)\)<br>\(= pq - p - q + 1 = (p - 1)(q - 1)\) ∎</td><td>拆括号注意正负号：\(-1 - (-1) - (-1) = +1\)，因式分解完美得到 \((p-1)(q-1)\)！</td></tr>
+                <tr><td><strong>(3) 数值计算：</strong><br>• \(37\) 是素数 \(\Rightarrow \varphi(37) = 37 - 1 = \mathbf{36}\)<br>• \(38 = 2 \times 19 \Rightarrow \varphi(38) = (2-1)(19-1) = \mathbf{18}\)<br>• \(39 = 3 \times 13 \Rightarrow \varphi(39) = (3-1)(13-1) = \mathbf{24}\)</td><td>先质因数分解！37 拆不动是素数；38 拆成 2×19；39 拆成 3×13，套公式秒出答案！（详见 <a href="answers.html#y2024-q3">真题双语满分版</a>）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>2.3 中国剩余定理（CRT）—— 考场只用记住“代入法”一步不翻车</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：韩信点兵</div>
+          <p><strong>生活比喻</strong>：算一个大数除以 \(77\) 的余数太痛苦，不如把它拆成“除以 \(7\) 余几（比如余 \(a\)）”和“除以 \(11\) 余几（比如余 \(b\)）”，因为 \(7\) 和 \(11\) 互素，这两个小余数就能<strong>唯一锁定</strong> \([0, 76]\) 里原来的大数！</p>
+          <p><strong>标准 3 步“代入合并法”（与肖斌 L2 Slide 43 &amp; 2026 作业完全一致）</strong>：已知 \(x \equiv a \pmod p\) 且 \(x \equiv b \pmod q\)：<br>
+          ① 由第一条写 \(x = pt + a\)；<br>
+          ② 代入第二条得 \(pt + a \equiv b \pmod q \Rightarrow pt \equiv b - a \pmod q\)，乘以 \(p^{-1} \bmod q\) 解出 \(t\)；<br>
+          ③ 把 \(t\) 代回 \(x = pt + a\) 即得最终答案！<em>（下面 Module 3 的 2023 Q5 RSA+CRT 真题直接实战！）</em></p>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 3: L3 CRYPTOGRAPHY (RSA & DIFFIE-HELLMAN)
+           ================================================================ -->
+      <section id="mod-3" class="section searchable">
+        <div class="section-head">
+          <h2>Module 3 · L3 密码学：对称加密、RSA 与 Diffie-Hellman</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-3"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（2023/2024/2025 三年全中，必考大题！）</span>
+          <span class="intel-badge formula">📄 卷面：RSA 绝不给公式！DH 需熟记流程</span>
+          <span class="intel-badge mem">🧠 要求：老师点名“very familiar”</span>
+        </div>
+
+        <div class="teacher-quote">
+          <div class="callout-title">🎙️ 老师复习课原话（L3）</div>
+          <blockquote>“RSA, we require you to be very familiar... Explain what's the trap-door one-way function, where the trap-door comes from in RSA, and show the process to generate the private key \(d\).”</blockquote>
+        </div>
+
+        <h3>3.1 对称加密基础（Caesar &amp; One-Time Pad —— 客观题常客）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：一把钥匙开同一把锁</div>
+          <p><strong>对称加密（Symmetric Encryption）</strong>：发件人和收件人必须提前共享<strong>同一把秘密钥匙 \(K\)</strong>。安全两大前提：① 强加密算法；② <strong>安全地分发并保管密钥</strong>（最大痛点：密钥分发难！）。</p>
+          <ul>
+            <li><strong>Caesar Cipher（凯撒密码）</strong>：字母表后移 \(k\) 位：加密 \(C=(p+k)\bmod 26\)，解密 \(p=(C-k)\bmod 26\)，暴力枚举 25 种偏移秒破。</li>
+            <li><strong>One-Time Pad（一次性密码本 OTP）</strong>：密钥完全随机、长度 \(\ge\) 明文、每条消息换新密钥、二进制下用 <strong>XOR（异或 \(\oplus\)）</strong>（不能用 AND/OR，因为 AND/OR 不可逆且泄露 0/1 分布！）。OTP 是<strong>唯一具有完美保密性（Perfect Secrecy）</strong>的体制，但实用性差（造海量真随机密钥 + 密钥分发灾难）。</li>
+          </ul>
+        </div>
+
+        <h3>3.2 公钥密码与“陷门单向函数” + RSA 全流程</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：带“挂锁”的信箱 + “秘密后门”</div>
+          <p><strong>生活比喻</strong>：你把一把打开的挂锁（<strong>公钥 Public Key</strong>）发给全世界，谁都能把信塞进箱子扣上挂锁（加密容易）；但只有你有唯一钥匙（<strong>私钥 Private Key</strong>）能打开锁（没有钥匙极难破解）。</p>
+          <p><strong>陷门单向函数（Trap-door One-way Function）</strong>：正向算 \(Y=f_k(X)\) 很容易；不知道秘密陷门 \(k\) 时反算 \(X=f_k^{-1}(Y)\) 计算上不可行；<strong>一旦知道秘密陷门 \(k\)</strong>，反算就变得轻而易举！<br>
+          <strong>在 RSA 里“陷门”来自哪里？</strong>来自 <strong>大整数分解难题（Factoring Problem）</strong>：两个大素数 \(p, q\) 相乘得到 \(n=pq\) 极易，但已知 \(n\) 分解出 \(p, q\) 极难。知道陷门 \((p, q)\) 就能立刻算出 \(\varphi(n)=(p-1)(q-1)\)，进而用扩展欧几里得算出私钥 \(d = e^{-1}\bmod\varphi(n)\)（即私钥 \(d\) / 素因子 \(p,q\) 就是解密陷门！）。</p>
+        </div>
+
+        <div class="symbol-guard">
+          <div class="callout-title">🛡️ 防呆符号对照表（RSA）</div>
+          <table>
+            <thead><tr><th>符号</th><th>中文含义（写死别混）</th><th>公开还是保密？</th></tr></thead>
+            <tbody>
+              <tr><td>\(p, q\)</td><td>两个大素数</td><td>🔒 绝密（生成完就藏好/销毁）</td></tr>
+              <tr><td>\(n = p \times q\)</td><td>模数（Modulus）</td><td>🌐 公开（公钥私钥里都带它）</td></tr>
+              <tr><td>\(\varphi(n)=(p-1)(q-1)\)</td><td>欧拉函数值（求逆元时的模数！）</td><td>🔒 绝密（泄露等于私钥泄露）</td></tr>
+              <tr><td>\(e\)</td><td>公钥指数，必须满足 \(\gcd(e,\varphi(n))=1\)</td><td>🌐 公开，\(PU=\{e, n\}\)</td></tr>
+              <tr><td>\(d = e^{-1}\bmod\varphi(n)\)</td><td>私钥指数，满足 \(e\cdot d \equiv 1 \pmod{\varphi(n)}\)</td><td>🔒 绝密，\(PR=\{d, n\}\)</td></tr>
+              <tr><td>加密 / 解密</td><td>加密：\(C = M^e \bmod n\)；解密：\(M = C^d \bmod n\)</td><td>⚠️ 加密用<strong>接收方公钥</strong>；签名用<strong>发送方私钥</strong>！</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 1 · 2025/26 Sem I · Q16（7 分）&amp; 2023/24 Sem I · Q5（12 分）</div>
+          <p><strong>2025 Q16 概念必考问</strong>：为什么找私钥 \(d\) 必须要求 \(\gcd(e, \varphi(n)) = 1\)？<br>
+          <strong>满分逻辑链</strong>：因为私钥 \(d\) 定义为 \(e\) 模 \(\varphi(n)\) 的乘法逆元，即 \(e \cdot d \equiv 1 \pmod{\varphi(n)}\)。由数论定理，乘法模逆元存在且唯一 <strong>当且仅当 \(\gcd(e, \varphi(n))=1\)</strong>；若不互素，则无解，无法构造解密私钥 \(d\)。</p>
+          <p style="margin-top:10px;"><strong>2023 Q5 计算全流程（含平方-乘 &amp; CRT 解密）</strong>：已知 \(p=11,\ q=13,\ e=17,\ M=25\)，求：(1) 私钥 \(d\)；(2) 密文 \(C\)；(3) 用 CRT 从 \(C\) 解密还原 \(M\)。</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：数学步骤（Python 100% 验算通过）</th><th>右栏：零跳步大白话翻译</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(1) 求私钥 \(d\)：</strong><br>\(n = 11\times 13 = 143\)<br>\(\varphi(n) = (11-1)(13-1) = 10\times 12 = 120\)<br>求 \(17^{-1} \bmod 120\)：<br>\(120 = 7\times 17 + 1 \Rightarrow 1 = 120 - 7\times 17\)<br>\(\Rightarrow -7\times 17 \equiv 1 \pmod{120}\)<br>\(\Rightarrow d = -7 + 120 = \mathbf{113}\)</td><td>第一步算 \(n\) 和 \(\varphi(n)\)。<br>第二步用扩展欧几里得求 \(17^{-1}\bmod 120\)，这里一步就余 1，超爽！<br>算出系数是 \(-7\)，记住防错口诀：<strong>负数加模数</strong>，\(-7+120=113\)。<br>验算：\(17\times 113 = 1921 = 16\times 120 + 1\) ✓</td></tr>
+                <tr><td><strong>(2) 加密求密文 \(C = 25^{17} \bmod 143\)（平方-乘法）：</strong><br>\(17 = 16 + 1 = 2^4 + 2^0\)<br>\(25^1 \equiv 25 \pmod{143}\)<br>\(25^2 = 625 = 4\times 143 + 53 \equiv 53\)<br>\(25^4 \equiv 53^2 = 2809 = 19\times 143 + 92 \equiv 92\)<br>\(25^8 \equiv 92^2 = 8464 = 59\times 143 + 27 \equiv 27\)<br>\(25^{16} \equiv 27^2 = 729 = 5\times 143 + 14 \equiv 14\)<br>\(C = 25^{16}\cdot 25^1 \equiv 14\times 25 = 350 = 2\times 143 + 64 \equiv \mathbf{64}\)</td><td>千万别直接按 \(25^{17}\)（计算器会溢变成科学计数法丢失精度！）。<br>把指数 17 拆成 2 的幂次和 \(16+1\)，<strong>每平方一次就立刻 \(\bmod 143\)</strong>，把数压在 143 以内再继续平方，最后把 \(25^{16}\) 和 \(25^1\) 乘起来再取余，稳稳算出 \(C=64\)！</td></tr>
+                <tr><td><strong>(3) 用 CRT 解密 \(M = 64^{113} \bmod 143\)：</strong><br>① 拆成两个小模数（用费马小定理降幂）：<br>\(d_p = 113 \bmod (11-1) = 113 \bmod 10 = 3\)<br>\(d_q = 113 \bmod (13-1) = 113 \bmod 12 = 5\)<br>\(C \bmod 11 = 64 \bmod 11 = 9\)；\(C \bmod 13 = 64 \bmod 13 = 12 \equiv -1\)</td><td>直接算 \(64^{113}\bmod 143\) 太慢！CRT 的神技：先分别在 \(\bmod 11\) 和 \(\bmod 13\) 下算！<br>根据费马小定理，指数 \(113\) 在 \(\bmod 11\) 下只需留除以 \(10\) 的余数 \(3\)；在 \(\bmod 13\) 下只需留除以 \(12\) 的余数 \(5\)！瞬间减肥！</td></tr>
+                <tr><td>② 分别算小余数：<br>\(m_p = 9^3 \bmod 11 = 729 \bmod 11 = 3\)（或 \((-2)^3=-8\equiv 3\)）<br>\(m_q = (-1)^5 \bmod 13 = -1 \equiv 12\)</td><td>看多简单！\(64 \equiv 12 \equiv -1 \pmod{13}\)，负一的 5 次方还是负一，加 13 就是 \(12\)！</td></tr>
+                <tr><td>③ 代入法合并 \(M\equiv 3\pmod{11},\ M\equiv 12\pmod{13}\)：<br>令 \(M = 11t + 3\)，代入第二式：<br>\(11t + 3 \equiv 12 \pmod{13} \Rightarrow 11t \equiv 9 \pmod{13}\)<br>求 \(11^{-1}\bmod 13\)：因 \(11\equiv -2\)，\((-2)\times 6 = -12\equiv 1\Rightarrow 11^{-1}=6\)<br>\(t \equiv 9 \times 6 = 54 = 4\times 13 + 2 \equiv 2 \pmod{13}\)<br>\(M = 11\times 2 + 3 = \mathbf{25}\) ✓</td><td>解出 \(t=2\)，代回 \(11\times 2 + 3 = 25\)，和原明文 \(M=25\) 一字不差！<br><em>（详细双语满分作答见 <a href="answers.html#y2023-q5">answers.html · 2023 Q5</a>）</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>3.3 Diffie-Hellman（DH）密钥交换 &amp; 原根判定</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：公开调油漆（交换共享对称密钥）</div>
+          <p><strong>DH 解决什么问题？</strong>让素未谋面的 Alice 和 Bob 在<strong>完全公开、会被窃听的信道</strong>上，协商出一把只有两人知道的<strong>共享对称密钥 \(K\)</strong>（注意：DH 本身<strong>不能</strong>直接加密消息也不能签名，只用来<strong>交换密钥 Key Exchange</strong>！）。</p>
+          <p><strong>生活比喻</strong>：公共底色（素数 \(p\) 和原根 \(g\)）全世界都知道。Alice 偷偷加自己的秘制颜料 \(a\) 调出混合色 \(A\) 发出去；Bob 偷偷加自己的秘制颜料 \(b\) 调出混合色 \(B\) 发出去。黑客看到 \(A, B\) 却无法把颜料“分离”出 \(a, b\)（<strong>离散对数难题 DLP</strong>）。但 Alice 拿到 \(B\) 再加一次 \(a\)，Bob 拿到 \(A\) 再加一次 \(b\)，两人得到<strong>一模一样的最终颜色 \(K = g^{ab}\bmod p\)</strong>！</p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 2 · 2025/26 Sem I · Q17（7 分）&amp; 2024/25 Sem I · Q5（13 分）</div>
+          <p><strong>2025 Q17</strong>：公开参数 \(p=23,\ g=5\)，Alice 私钥 \(a=6\)，Bob 私钥 \(b=15\)，求公钥 \(A, B\) 和共享密钥 \(K\)。</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：计算过程（已验算）</th><th>右栏：大白话解释</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(1) 计算公钥：</strong><br>\(5^2 = 25 \equiv 2 \pmod{23}\)<br>\(A = 5^6 = (5^2)^3 \equiv 2^3 = \mathbf{8} \pmod{23}\)<br>\(5^{12} = (5^6)^2 \equiv 8^2 = 64 \equiv 18\)；\(5^3 = 5^2\cdot 5 \equiv 10\)<br>\(B = 5^{15} = 5^{12}\cdot 5^3 \equiv 18\times 10 = 180 = 7\times 23 + 19 \equiv \mathbf{19}\)</td><td>先算 \(5^2\equiv 2\)，一切变超简单！\(5^6=(5^2)^3=8\)。<br>算 \(B=5^{15}\) 还可以用小技巧：\(5^{15}=5^{12}\cdot 5^3\equiv 18\times 10 = 180 \equiv 19\)。</td></tr>
+                <tr><td><strong>(2) 计算共享密钥 \(K\)：</strong><br>Alice 算：\(K = B^a \bmod 23 = 19^6 \bmod 23\)<br>因 \(19 \equiv -4 \pmod{23}\)，\((-4)^2=16\)，\((-4)^6 = 16^3 = 4096\)：<br>\(16^2=256\equiv 3\pmod{23}\)，故 \(16^3 \equiv 3\times 16 = 48 \equiv \mathbf{2}\)<br>Bob 算：\(K = A^b \bmod 23 = 8^{15} \bmod 23\)：<br>\(8^2=64\equiv 18\equiv -5\)，\(8^4\equiv 25\equiv 2\)，\(8^8\equiv 4\)，\(8^{12}\equiv 8\)，\(8^3\equiv 8(-5)=-40\equiv 6\)，故 \(8^{15}=8^{12}\cdot 8^3\equiv 8\times 6=48\equiv \mathbf{2}\)</td><td><strong>两边必须算出来完全相等（都是 2）</strong>，这本身就是最强的自带验算！<br>记住小技巧：\(19\equiv -4\pmod{23}\)，换成绝对值小的负数，手算速度直接翻倍！</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:8px 0 0;font-size:.88rem;"><strong>⚠️ 2024 Q5 进阶考点提醒（原根判定 &amp; 暴力攻击）</strong>：如何证明 \(g=5\) <strong>不是</strong> \(p=19\) 的原根？因为 \(\varphi(19)=18\)，算到一半发现 \(5^9 \equiv 1 \pmod{19}\)，说明 \(5\) 的幂次每 9 步就循环一次，<strong>最多只能生成 9 个数，无法覆盖全部 18 个元素 \(\{1,\dots,18\}\)</strong>，所以不是原根！如何暴力破解 DH？窃听者拿到公开的 \(p, g, A, B\)，从 \(a=1,2,\dots,p-2\) 逐个试算 \(g^a\bmod p\) 直到等于 \(A\)，找到 \(a\) 后立刻算 \(K=B^a\bmod p\)！<em>（完整详解见 <a href="answers.html#y2024-q5">2024 Q5</a>）</em></p>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 4: L4 DIGITAL SIGNATURES
+           ================================================================ -->
+      <section id="mod-4" class="section searchable">
+        <div class="section-head">
+          <h2>Module 4 · L4 数字签名全家桶（RSA / ElGamal / DSA / Chaum 盲签名）</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-4"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（2023 Q3、2024 Q4、2025 Q18 年年必考！）</span>
+          <span class="intel-badge formula">📄 卷面：ElGamal 老师承诺给公式；RSA 签名与盲签名不给</span>
+          <span class="intel-badge mem">🧠 要求：背三性 + 会手算 ElGamal 模逆元与盲签名</span>
+        </div>
+
+        <h3>4.1 数字签名三大安全属性（2025 Q18(1)(2) 直接考！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：用“私人玉玺”给合同摘要盖章</div>
+          <p><strong>核心口诀：私钥签名（只有我能盖）、公钥验签（谁都能查真假）</strong>。注意：数字签名本身<strong>不提供机密性（Confidentiality）</strong>，消息仍是明文！它提供三大铁律：</p>
+          <ol>
+            <li><strong>Authentication（身份认证）</strong>：因为公钥 \(e\) 只能成功解开对应私钥 \(d\) 签出的章，验签通过就能证明消息<strong>确实来自声明的发送方</strong>。</li>
+            <li><strong>Non-repudiation（不可否认性）</strong>：只要签名者私钥没泄露，别人根本伪造不出合法签名，因此签名者<strong>无法事后赖账说“这不是我签的”</strong>。</li>
+            <li><strong>Integrity（完整性）</strong>：如果消息在传输中被篡改成 \(M'\)，由于哈希函数抗碰撞，接收方算出的 \(H(M') \neq H(M)\)，而用公钥还原签名得到的是原始的 \(H(M)\)，两者不相等 \(\Rightarrow\) <strong>验签必然失败</strong>，立刻发现篡改！</li>
+          </ol>
+          <p style="margin-bottom:0;"><strong>RSA 密钥长度与安全强度（T/F 常客）</strong>：RSA 效率低，签名耗时与密钥长度的<strong>立方（\(O(L^3)\)）</strong>成正比（RSA-2048 耗时是 RSA-1024 的 \(2^3=8\) 倍）；RSA-1024 ≈ 80-bit 对称密钥，RSA-2048 ≈ 112-bit，RSA-3072 ≈ AES-128。</p>
+        </div>
+
+        <h3>4.2 ElGamal 数字签名（🟢 老师承诺给公式，但模数切换是头号坑！）</h3>
+        <div class="symbol-guard">
+          <div class="callout-title">🛡️ 防呆警告：ElGamal 最容易写错的两个地方！</div>
+          <table>
+            <thead><tr><th>步骤</th><th>公式（卷面会提供）</th><th>⚠️ 必防陷阱（死盯模数！）</th></tr></thead>
+            <tbody>
+              <tr><td>公钥生成</td><td>\(y = g^x \bmod p\)</td><td>模素数 <strong>\(p\)</strong></td></tr>
+              <tr><td>计算 \(r\)</td><td>\(r = g^k \bmod p\)（要求 \(\gcd(k, p-1)=1\)）</td><td>模素数 <strong>\(p\)</strong></td></tr>
+              <tr><td>计算 \(s\)</td><td>\(s \equiv k^{-1}\cdot(H(M) - x\cdot r) \pmod{p-1}\)</td><td>🔥 <strong>模 \(p-1\) 不是模 \(p\)！</strong>求 \(k^{-1}\) 也是模 <strong>\(p-1\)</strong>！若括号里是负数，先加上 \((p-1)\) 的倍数变成正数再乘，绝不出错！</td></tr>
+              <tr><td>验签公式</td><td>比较 \(g^{H(M)} \bmod p\) 与 \(y^r \cdot r^s \bmod p\)</td><td>模素数 <strong>\(p\)</strong>（原理：\(y^r r^s = g^{xr} g^{ks} = g^{xr + (H(M)-xr)} = g^{H(M)}\)）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 1 · 2025/26 Sem I · Q18(3)（6 分）</div>
+          <p><strong>原题</strong>：ElGamal 参数 \(p=23,\ g=5\)，私钥 \(x=3\)，消息哈希 \(H(M)=10\)，临时密钥 \(k=7\)（\(\gcd(7,22)=1\)）。求：(a) \(r=g^k\bmod p\)；(b) \(k^{-1}\bmod(p-1)\) 与 \(s\)，写出签名 \((r, s)\)。</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：数学推导（已验算）</th><th>右栏：零跳步大白话</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(a) 计算 \(r = 5^7 \bmod 23\)：</strong><br>\(5^2 = 25 \equiv 2 \pmod{23}\)<br>\(5^4 \equiv 2^2 = 4\)；\(5^6 \equiv 4\times 2 = 8\)<br>\(r = 5^7 = 5^6 \cdot 5 \equiv 8 \times 5 = 40 = 1\times 23 + 17 \equiv \mathbf{17}\)</td><td>记住 \(r\) 永远模 \(p=23\)！拆分指数 \(7=6+1\)，算得 \(r=17\)。</td></tr>
+                <tr><td><strong>(b1) 求 \(k^{-1} = 7^{-1} \bmod 22\)：</strong><br>\(22 = 3\times 7 + 1 \Rightarrow 1 = 22 - 3\times 7\)<br>\(\Rightarrow -3 \times 7 \equiv 1 \pmod{22}\)<br>\(\Rightarrow k^{-1} = -3 + 22 = \mathbf{19}\)</td><td>🔥 这里模的是 \(p-1 = 22\)！<br>验算：\(7\times 19 = 133 = 6\times 22 + 1 \equiv 1 \pmod{22}\) ✓</td></tr>
+                <tr><td><strong>(b2) 计算 \(s \equiv 19\cdot(10 - 3\times 17) \pmod{22}\)：</strong><br>先算括号：\(10 - 51 = -41\)<br>先把 \(-41\) 转成正余数（加 \(2\times 22=44\)）：\(-41 + 44 = 3\)<br>\(s \equiv 19 \times 3 = 57 = 2\times 22 + 13 \equiv \mathbf{13} \pmod{22}\)<br>最终签名：\((r, s) = \mathbf{(17, 13)}\)</td><td>神级防错动作：<strong>千万别直接拿 \(19\times(-41)=-779\) 去算</strong>，先给 \(-41\) 加上 \(44\) 变成 \(3\)，\(19\times 3 = 57\)，减去 \(44\) 秒得 \(13\)！<br>附自我验算（\(y=5^3\bmod 23=10\)）：\(g^{10}\bmod 23 = 9\)，\(10^{17}\cdot 17^{13}\bmod 23 = 9\) ✓！</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:8px 0 0;font-size:.86rem;">📌 另可刷 <a href="answers.html#y2023-q3">2023 Q3 ElGamal 完整反向求私钥 + 选 \(k\) 签名 + 验签题</a>（注意若选到让 \(s=0\) 的 \(k\) 必须重选！）。</p>
+        </div>
+
+        <h3>4.3 DSA（Digital Signature Algorithm）直觉速记</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 DSA 和 ElGamal 有什么区别？（防概念选择题）</div>
+          <p>ElGamal 签名 \((r,s)\) 的模数是超大素数 \(p\)（1024-bit），签名太大太慢。DSA（NIST FIPS 186）改进为：额外选一个 <strong>160-bit 的素数 \(q\)（满足 \(q \mid (p-1)\)）</strong>，在阶为 \(q\) 的小子群里做签名（\(r=(g^k\bmod p)\bmod q\)，\(s=k^{-1}(H(X)+ur)\bmod q\)），把签名长度大幅压缩到 320-bit，同时保留 \(p\) 级别的安全性！<em>（公式结构极似后面的 ECDSA！）</em></p>
+        </div>
+
+        <h3>4.4 Chaum's Blind Signature（RSA 盲签名 —— 2024 真题 + 2026 作业双考！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：复写纸信封里盖公章</div>
+          <p><strong>场景</strong>：你想让银行（Signer）给你的电子钞票 \(m\) 盖章背书，但<strong>不想让银行偷看到这张钞票的编号 \(m\)</strong>（实现匿名电子现金！）。<br>
+          <strong>做法</strong>：你把钞票和一张<strong>复写纸（盲化因子 \(k^e\)）</strong>封进不透明信封递给银行；银行在信封外面用力盖上私钥章 \(d\)（穿透复写纸印在钞票上）；你拿回家撕掉信封和复写纸（乘以 \(k^{-1}\) 去盲），手里就得到了一张<strong>银行亲笔签名、但银行从未见过的合法钞票</strong>！</p>
+        </div>
+
+        <div class="symbol-guard">
+          <div class="callout-title">🛡️ 防呆符号：盲化因子在课件/考题里可能叫 \(k\) 也可能叫 \(r\)</div>
+          <p style="margin:0;">2024 真题 Q4 叫 \(k\)，课件 Exercise-2 叫 \(r\)，本质都是同一个满足 \(\gcd(k, n)=1\) 的随机数（注意是与 <strong>\(n\)</strong> 互素，求逆元 \(k^{-1}\) 是 <strong>\(\bmod\ n\)</strong>，不是 \(\bmod\ \varphi(n)\)！）。</p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 2 · 2024/25 Sem I · Q4（14 分全流程）</div>
+          <p><strong>原题</strong>：RSA 盲签名，\(p=7,\ q=17,\ M=22\)，自选合法公钥 \(e\) 与盲化因子 \(k\)，完成求 \(d\)、盲化、签名、去盲四步。</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：数学步骤（已验算）</th><th>右栏：零跳步大白话</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(a) 选 \(e\) 并求私钥 \(d\)：</strong><br>\(n = 7\times 17 = 119\)，\(\varphi(n) = 6\times 16 = 96\)<br>选 \(e = 5\)（因 \(\gcd(5, 96) = 1\) 合法）<br>扩展欧几里得求 \(5^{-1}\bmod 96\)：<br>\(96 = 19\times 5 + 1 \Rightarrow 1 = 96 - 19\times 5\)<br>\(\Rightarrow d = -19 + 96 = \mathbf{77}\)</td><td>自己选 \(e\) 时一定要选<strong>最小且和 \(\varphi(n)\) 互素的数</strong>（这里 2,3 都不行因为能整除 96，选 \(e=5\) 最省计算量！）。<br>验算：\(5\times 77 = 385 = 4\times 96 + 1\) ✓</td></tr>
+                <tr><td><strong>(b) 盲化（Blinding）：</strong><br>选盲化因子 \(k = 3\)（验证 \(\gcd(3, 119)=1\) ✓）<br>\(k^e \bmod n = 3^5 \bmod 119 = 243 \bmod 119 = 5\)<br>\(m' = M \cdot k^e \bmod n = 22 \times 5 \bmod 119 = \mathbf{110}\)</td><td>把原消息 \(22\) 乘上“遮眼布” \(k^e \bmod 119 = 5\)，得到面目全非的 \(m'=110\) 发给签名者，签名者完全猜不出原文是 22！</td></tr>
+                <tr><td><strong>(c) 盲签（Signing）：</strong><br>签名者用私钥 \(d=77\) 对 \(m'=110\) 签名：<br>\(s' = (m')^d \bmod 119 = 110^{77} \bmod 119\)<br>用 \(110 \equiv -9 \pmod{119}\) 快速幂算得 \(s' = \mathbf{94}\)</td><td>签名者照常做 RSA 签名 \(s'=(m')^d\bmod n\)（具体平方-乘逐行算式见 <a href="answers.html#y2024-q4">answers.html · 2024 Q4</a>），发回 \(s'=94\)。</td></tr>
+                <tr><td><strong>(d) 去盲（Unblinding）与数学奇迹：</strong><br>求 \(k^{-1} = 3^{-1} \bmod 119\)：<br>\(119 = 39\times 3 + 2,\ 3 = 1\times 2 + 1 \Rightarrow 1 = 40\times 3 - 119 \Rightarrow k^{-1}=40\)<br>\(s = s' \cdot k^{-1} \bmod 119 = 94 \times 40 \bmod 119 = 3760 \bmod 119 = \mathbf{71}\)<br><strong>验算</strong>：\(s^e \bmod 119 = 71^5 \bmod 119 = 22 = M\) ✓</td><td>为什么乘个 \(k^{-1}\) 就还原了？因为：<br>\(s' = (M k^e)^d = M^d k^{ed} \equiv M^d \cdot k \pmod n\)（\(k^{ed}\equiv k\) 靠欧拉定理消掉了 \(e\) 和 \(d\)！）<br>再乘 \(k^{-1}\) 把 \(k\) 抵消，完美只剩 \(M^d \bmod n = 71\)！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 5: L5 SET PROTOCOL
+           ================================================================ -->
+      <section id="mod-5" class="section searchable">
+        <div class="section-head">
+          <h2>Module 5 · L5 SET 协议与双重签名（⚠️ 今年高危回马枪大题！）</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-5"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（2023 Q4、2024 Q1/Q2 连续考，老师复习课 Q&amp;A 明确说今年会考！）</span>
+          <span class="intel-badge formula">📄 卷面：可能给报文符号或流程图让你逐项解释</span>
+          <span class="intel-badge mem">🧠 要求：吃透 6 角色 + 数字信封 + 双重签名 XOR 验签 + 6 步流</span>
+        </div>
+
+        <div class="teacher-quote">
+          <div class="callout-title">🎙️ 老师复习课 Q&amp;A 紧急提醒（千万别跳过 L5/L6！）</div>
+          <blockquote>“That part you should understand every slide... dual signature, how you can encrypt your message, transaction request from client to merchant, how to wrap your message... It could be tested in Q16 to Q23.”</blockquote>
+        </div>
+
+        <h3>5.1 SET 架构：6 大角色 + 两张网 + 5 项安全服务</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：把“网购货单”和“银行卡号”装进两只不同的密封袋</div>
+          <p><strong>SET（Secure Electronic Transaction）</strong>由 Visa/Mastercard 于 1996 年提出。架构分为<strong>开放互联网</strong>（持卡人、商户、CA、支付网关）和<strong>封闭安全银行专网</strong>（发卡行、收单行），由 <strong>Payment Gateway（支付网关）作为唯一桥梁</strong>。</p>
+          <p><strong>6 大角色（2024 Q1 考写 5 个核心角色！）</strong>：① <strong>Cardholder</strong>（持卡人/买家）；② <strong>Merchant</strong>（商户/卖家）；③ <strong>Payment Gateway</strong>（支付网关，桥接开放网与银行网）；④ <strong>Certification Authority (CA)</strong>（认证中心，发 X.509 证书）；⑤ <strong>Issuer</strong>（发卡行，买家银行，负责发卡与授权）；⑥ <strong>Acquirer</strong>（收单行，商户银行，负责清算打款）。</p>
+          <p><strong>5 项安全服务口诀</strong>：“先注册、再发证、交易保三性（认证/机密/完整）、再授权（Authorization）、最后请款（Capture）”。</p>
+        </div>
+
+        <h3>5.2 混合加密（数字信封 Digital Envelope —— 2024 Q2 考！）</h3>
+        <div class="table-wrap">
+          <table class="step-table">
+            <thead><tr><th>SET 如何同时使用对称加密 + 非对称加密？</th><th>大白话（为什么两种都要用？）</th></tr></thead>
+            <tbody>
+              <tr><td>1. 对原文做 Hash 得摘要，用<strong>发送方私钥</strong>加密摘要 \(\rightarrow\) <strong>数字签名</strong></td><td>非对称加密太慢，所以只对很短的摘要签名，保证<strong>身份认证与完整性</strong>。</td></tr>
+              <tr><td>2. 每条消息临时随机生成一个一次性<strong>对称密钥（如 DES key）</strong>，用它加密 <code>明文 + 签名</code></td><td>对称加密飞快！用来加密大段业务数据，保证<strong>机密性</strong>。</td></tr>
+              <tr><td>3. 用<strong>接收方公钥</strong>（带 OAEP 填充）加密这把临时对称密钥 \(\rightarrow\) <strong>数字信封（Digital Envelope）</strong></td><td>解决对称密钥怎么安全传给对方的问题！只有接收方能用自己私钥拆开信封拿出对称密钥，再解开正文。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5.3 双重签名（Dual Signature）与 XOR 魔法（2023 Q4 原题精讲！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 为什么不能分开签两个普通签名？</div>
+          <p><strong>隐私目标</strong>：买家发给商户 <strong>OI（\(m_1\)，买什么货）</strong>，发给支付网关/银行 <strong>PI（\(m_2\)，卡号 PAN、金额、TransID）</strong>——要求<strong>商户看不到卡号、银行看不到买了啥</strong>。<br>
+          <strong>防调包目标</strong>：如果分开签，黑心商户可以把你买 100 元书的付款指令，偷偷拼到另一份 100 元旧订单上！<strong>双重签名</strong>把 \(H(m_1)\) 和 \(H(m_2)\) 拼成 \(m_3 = H(m_1)\parallel H(m_2)\) 再只签一个名 \(\{H(m_3)\}_{SK_C}\)，把货单和付款死死锁在一起！</p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 · 2023/24 Sem I · Q4（10 分原题，直接对应 L5 Slide 11–13！）</div>
+          <p><strong>原题设定</strong>：令 \(m_1\) 为给商户的订单信息，\(m_2\) 为给支付网关的支付指令，\(m_3 = H(m_1)\parallel H(m_2)\)。买家发给商户的报文包含 5 块内容：<br>
+          $$m_1,\quad H(m_1),\quad \{m_2, H(m_2)\}_{PK_G},\quad \{H(m_3)\}_{SK_C},\quad H(m_1)\oplus H(m_2)$$</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：考题三问与推导步骤</th><th>右栏：零跳步大白话翻译</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(1) \(m_2\) 里装了啥？商户能读 \(m_2\) 吗？</strong><br>\(m_2\)（PI）包含：持卡人卡号 <strong>PAN</strong>、交易金额 <strong>price/amount</strong>、交易编号 <strong>TransID</strong>。<br><strong>不能！</strong>因为 \(\{m_2, H(m_2)\}_{PK_G}\) 是用支付网关公钥 \(PK_G\) 加密的，只有网关拥有对应私钥 \(SK_G\) 才能解密。</td><td>精准保护买家隐私：商户虽然帮着转发这个包裹，但没有网关私钥根本拆不开，完全看不到你的信用卡号！</td></tr>
+                <tr><td><strong>(2) 商户如何验证订单 \(m_1\) 的完整性？</strong><br>商户对收到的明文 \(m_1\) 本地重新计算哈希 \(H'(m_1)\)，与报文附带的 \(H(m_1)\) 对比；若一致（并随后通过双重签名验证），则订单未被篡改。</td><td>就像下载文件核对 MD5/SHA256：自己算一遍哈希，和发来的一模一样，再结合下面一步的签名锁死，就能确认 \(m_1\) 原封未动！</td></tr>
+                <tr><td><strong>(3) 商户如何认证买家身份（XOR 神操作）？</strong><br>① 商户用自己算出的 \(H(m_1)\) 与报文最后一项做异或：<br>\(H(m_1) \oplus \big(H(m_1)\oplus H(m_2)\big) = H(m_2)\)<br>② 拼接得到 \(m_3' = H(m_1) \parallel H(m_2)\)，再哈希得 \(H(m_3')\)<br>③ 用买家的公钥 \(PK_C\) 解密双重签名 \(\{H(m_3)\}_{SK_C}\) 得到 \(H(m_3)\)<br>④ 若 \(H(m_3') = H(m_3)\)，则验签成功！</td><td><strong>为什么报文里要附带一个 \(H(m_1)\oplus H(m_2)\)？</strong><br>因为商户看不到 \(m_2\)，但拼 \(m_3\) 需要 \(H(m_2)\)！利用异或性质 \(A\oplus(A\oplus B)=B\)，商户在不看见 \(m_2\) 明文的前提下刚好剥出 \(H(m_2)\)，拼出 \(m_3\) 用买家公钥验签，一举两得！<br>随后商户验收通过，转发给网关：\(\{m_2,H(m_2)\}_{PK_G},\ \{H(m_3)\}_{SK_C},\ H(m_1)\)。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>5.4 SET 完整交易 6 步流程（Exercise-2 考点：支付网关参与哪几步？）</h3>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>步骤</th><th>消息名</th><th>方向</th><th>核心做了什么（一句话背住）</th></tr></thead>
+            <tbody>
+              <tr><td>Step 1</td><td><strong>PReq</strong>（Purchase Request）</td><td>持卡人 \(\rightarrow\) 商户</td><td>买家发 OI + 加密 PI + 双重签名；商户验签确认订单</td></tr>
+              <tr><td>Step 2</td><td><strong>AuthReq</strong>（Authorization Req）</td><td>商户 \(\rightarrow\) <strong>支付网关</strong></td><td>商户把加密的 PI、双重签名、\(H(\text{OI})\) 及授权请求发给网关；网关解密并核对两边 <strong>TransID 一致</strong></td></tr>
+              <tr><td>Step 3</td><td><strong>AuthRes</strong>（Authorization Res）</td><td><strong>支付网关</strong> \(\rightarrow\) 商户</td><td>网关经银行专网找<strong>发卡行（Issuer）</strong>授权扣款额度；通过后发回授权结果 + <strong>Capture Token（请款令牌）</strong></td></tr>
+              <tr><td>Step 4</td><td><strong>PRes</strong>（Purchase Response）</td><td>商户 \(\rightarrow\) 持卡人</td><td>商户通知买家“下单支付已批准”，安排发货</td></tr>
+              <tr><td>Step 5</td><td><strong>CapReq</strong>（Capture Request）</td><td>商户 \(\rightarrow\) <strong>支付网关</strong></td><td>商户凭 <strong>Capture Token</strong> 请求真正划款结算；网关转发清算请求给<strong>收单行（Acquirer）</strong></td></tr>
+              <tr><td>Step 6</td><td><strong>CapRes</strong>（Capture Response）</td><td><strong>支付网关</strong> \(\rightarrow\) 商户</td><td>网关把收单行最终入账金额反馈给商户，交易闭环！</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.86rem;color:var(--text-muted);">📌 <strong>防客观题小补丁</strong>：SET 证书数量——持卡人只需 <strong>1 张</strong>（签名证书）；商户需要 <strong>2 张</strong>（签名证书 + 密钥交换证书）。SET 商业失败原因：太复杂、必须部署专用 PKI 让全员持 X.509 证书、处理慢。</p>
+      </section>
+
+      <!-- ================================================================
+           MODULE 6: L6 3-D SECURE PROTOCOL
+           ================================================================ -->
+      <section id="mod-6" class="section searchable">
+        <div class="section-head">
+          <h2>Module 6 · L6 3-D Secure 协议（轻量化替代 SET 的现实赢家）</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-6"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（2023 Q2、2024 Q1(3) 连考，复习课老师点名可能给图考步骤！）</span>
+          <span class="intel-badge formula">📄 卷面：纯流程/概念分析，无复杂公式</span>
+          <span class="intel-badge mem">🧠 要求：熟背 3 域 + 5 条 SSL/TLS + 4 阶段 12 步骨架 + 对比 SET</span>
+        </div>
+
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：网购付款时突然弹出的“银行短信验证码窗口”</div>
+          <p><strong>生活比喻</strong>：SET 想把买东西、暗号、证书全包圆，结果重到没人用。Visa 于 2001 年推出 <strong>3-D Secure</strong>（2003 年作为 SET 替代方案流行，如 Verified by VISA、MasterCard SecureCode），聪明地做减法：<strong>传输加密直接借用现成的 SSL/TLS，自己只专心干一件事——在弹窗里让发卡行验证“刷卡的是不是本人”！</strong></p>
+          <p><strong>防范的 3 类欺诈</strong>：① 未经认证的盗刷（use of unauthenticated cards）；② 信用卡号被盗（theft of credit card numbers）；③ 不良商户欺诈索赔（fraudulent claims by unethical merchants，因弹窗会向买家明示商户名与金额）。</p>
+        </div>
+
+        <h3>6.1 三大域（3-Domains）与 5 条点对点 SSL/TLS 连接（2023 Q2(1) 原题！）</h3>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>域（Domain）</th><th>包含参与者（考场精准对号入座！）</th><th>核心专职服务器</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Issuer Domain（发卡域）</strong></td><td><strong>Cardholder（持卡人）+ Cardholder's Bank / Issuer（发卡行）</strong></td><td><strong>ACS（Access Control Server）</strong>：发卡行维护，负责弹窗验 PIN/OTP/指纹并签发 CAVV</td></tr>
+              <tr><td><strong>Acquirer Domain（收单域）</strong></td><td><strong>Merchant（商户）+ Acquirer Bank（收单行）</strong></td><td><strong>MPI（Merchant Plug-in）</strong>：商户侧插件，负责发起 3-D 查询与收发 PAReq/PARes</td></tr>
+              <tr><td><strong>Interoperability Domain（互操作域）</strong></td><td><strong>Visa 支付网络（VisaNet）</strong></td><td><strong>Visa Directory（目录服务器）</strong>：像“114 查号台”，中介商户与发卡行通信、返回 ACS 地址</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.9rem;"><strong>5 条点对点 SSL/TLS 连接（提供传输层机密性、完整性、认证）</strong>：① Cardholder ↔ Merchant；② Merchant ↔ Visa Directory；③ Cardholder ↔ ACS；④ Visa Directory ↔ ACS；⑤ Merchant ↔ ACS。</p>
+
+        <h3>6.2 支付认证 12 步 &amp; 4 阶段总览（2023 Q2(2) + 老师点名“给图说步骤”）</h3>
+        <div class="table-wrap">
+          <table class="step-table">
+            <thead><tr><th>阶段与步骤编号（左栏：英文缩写）</th><th>大白话：这一步谁对谁干了什么（右栏）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Phase 1：更新商户有效卡段缓存（Step 2–3）</strong><br>• Step 1：Cardholder 点击 “Buy” 下单<br>• Step 2：MPI \(\rightarrow\) Directory 发 <strong>CRReq</strong><br>• Step 3：Directory \(\rightarrow\) MPI 回 <strong>CRRes</strong></td><td>买家点击购买（Step 1）后，商户插件 MPI 向 Visa 目录查一下哪些卡号段支持 3-D Secure（CRReq/CRRes），确认买家的 PAN 在参与范围内。</td></tr>
+              <tr><td><strong>Phase 2：检查注册状态 + 持卡人认证（Step 4–8）</strong><br>• Step 4–5：MPI \(\rightarrow\) Directory \(\rightarrow\) ACS 发 <strong>VEReq</strong><br>• Step 6–7：ACS \(\rightarrow\) Directory \(\rightarrow\) MPI 回 <strong>VERes</strong>（带 <strong>ACS URL</strong>）<br>• Step 8：MPI 发 <strong>PAReq</strong> 给 ACS（通过买家浏览器弹窗），ACS 与买家建 SSL/TLS，展示交易详情，要求输入 <strong>PIN / OTP / 生物识别</strong>！</td><td>先问目录+发卡行 ACS“这张卡开通 3-D 了没？”（VEReq/VERes）。开通了就返回发卡行弹窗网址（ACS URL）。<br>🔥 <strong>Step 8 是全流程唯一需要“真人输密码/PIN”的步骤！</strong>如果 PIN 输错 \(\Rightarrow\) 认证失败，拒绝交易（Decline）并可提示重试！</td></tr>
+              <tr><td><strong>Phase 3：验证支付信息完整性（Step 9）</strong><br>• Step 9：ACS 验过密码后，生成 20 字节的 <strong>CAVV</strong>，放进 <strong>PARes</strong> 并用<strong>发卡行私钥签名</strong>发回给商户 MPI</td><td>发卡行开具盖章“本人已核验”通行证（CAVV），商户验签确认发卡行签字属实且金额没被篡改（责任转移给发卡行）。</td></tr>
+              <tr><td><strong>Phase 4：认证记录归档与请款（Step 10–12）</strong><br>• Step 10–11：发 <strong>PATransReq / PATransRes</strong> 给 Authentication History Server 归档留底<br>• Step 12：商户验证 CAVV 签名后，向收单行发起请款结算（Capture）</td><td>把这次认证铁证存进历史服务器防日后扯皮（Step 10–11），商户安心找收单行把钱划走（Step 12）！</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题对照 · SET vs. 3-D Secure 认证机制核心区别（2024 Q1(3) 必背！）</div>
+          <ul>
+            <li><strong>SET</strong>：依赖专门的 <strong>PKI 和 CA 证书体系</strong>，<strong>所有参与者（包括持卡人）都必须持有数字证书</strong>，持卡人用自己的私钥签出 <strong>双重签名（Dual Signature）</strong>，再由支付网关/发卡行验证证书与签名。</li>
+            <li><strong>3-D Secure</strong>：<strong>不要求持卡人持有数字证书！</strong>直接复用现有 <strong>SSL/TLS</strong> 通道，在交易时由 <strong>发卡行的 ACS</strong> 直接弹窗通过 <strong>密码 / PIN / 手机 OTP / 生物识别</strong> 认证持卡人，并向商户签发带签名的 <strong>CAVV</strong>。因此部署远比 SET 轻便！</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 7: L7 CYCLIC GROUP & L8 ELLIPTIC CURVE / ECDSA
+           ================================================================ -->
+      <section id="mod-7" class="section searchable">
+        <div class="section-head">
+          <h2>Module 7 · L7 循环群 &amp; L8 椭圆曲线密码与 ECDSA</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-7"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（2025 Q19 高达 11 分大题 + 客观题必考！）</span>
+          <span class="intel-badge formula">📄 卷面：🟢 老师承诺给 ECDSA 公式 + 基点倍数表！</span>
+          <span class="intel-badge mem">🧠 要求：懂符号防呆 + 会算模逆元 + 会查表合并点加</span>
+        </div>
+
+        <h3>7.1 群（Group）、阿贝尔群与循环群（L7 速通）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：群就是“永远逃不出去的合法游乐场”</div>
+          <p>一个集合 \(G\) 配上一种运算 \(*\)，只要满足 <strong>4 条规矩</strong> 就叫<strong>群（Group）</strong>；如果再加第 5 条<strong>交换律</strong>（\(a*b=b*a\)），就叫<strong>阿贝尔群（Abelian Group）</strong>：</p>
+          <ol>
+            <li><strong>Closure（封闭性）</strong>：任意两元素算完结果还在圈里（不越界）。</li>
+            <li><strong>Associative（结合律）</strong>：\((a*b)*c = a*(b*c)\)。</li>
+            <li><strong>Identity Element（单位元 \(e\)）</strong>：存在“隐身人”使 \(a*e=e*a=a\)（加法群是 \(0\)，乘法群是 \(1\)，椭圆曲线是无穷远点 \(\mathcal{O}\)）。</li>
+            <li><strong>Inverse Element（逆元 \(a^{-1}\)）</strong>：每个人都能找到“抵消搭档”使 \(a*a^{-1}=e\)。<em>（所以整数集 \((\mathbb{Z}, +)\) 是群，但 \((\mathbb{Z}, \times)\) <strong>不是群</strong>，因为 2 的倒数 \(1/2\) 不是整数！）</em></li>
+          </ol>
+          <p><strong>循环群（Cyclic Group）与生成元（Generator / Primitive Root）</strong>：如果圈里存在一个“带头大哥” \(g\)，不断自乘（或自加）能把圈里全部 \(q\) 个元素一个不漏地变出来，就叫循环群！<br>
+          <strong>安全素数快速判原根定理（L7 Slide 20）</strong>：若 \(p = 2p_1 + 1\) 且 \(p_1\) 也是素数（如 \(p=11=2\times 5+1\)），对任意 \(\alpha \in \mathbb{Z}_p^*\) 且 \(\alpha \not\equiv \pm 1 \pmod p\)：<br>
+          • 定理 1：\(\alpha\) 是生成元 \(\iff \alpha^{(p-1)/2} \not\equiv 1 \pmod p\)；<br>
+          • 定理 2：若 \(\alpha\) 不是生成元，则 \(-\alpha \pmod p\) 一定是生成元！（例：\(p=11\)，\(3^5=243\equiv 1\pmod{11}\) 不是生成元，立刻推出 \(-3\equiv 8\) 必是生成元 ✓）。</p>
+        </div>
+
+        <h3>7.2 椭圆曲线与 secp256k1（L8 核心概念）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：在曲线上“打台球”定义点加法</div>
+          <p><strong>椭圆曲线方程</strong>：\(y^2 = x^3 + ax + b\)（有限域上为 \(y^2 \equiv x^3 + ax + b \pmod p\)），再加上一个特殊的<strong>无穷远点 \(\mathcal{O}\)</strong>（加法单位元，满足 \(P+\mathcal{O}=P\)，垂直对称两点相加 \(P+(-P)=\mathcal{O}\)）。</p>
+          <ul>
+            <li><strong>非奇异条件（必背判断考点！）</strong>：必须满足 <strong>\(4a^3 + 27b^2 \neq 0\)</strong>（模 \(p\) 下 \(\not\equiv 0 \pmod p\)）。若等于 \(0\) 就是<strong>奇异椭圆曲线（Singular）</strong>，会出现尖点（cusp）或自交点（self-intersection），切线不唯一，<strong>不能</strong>构成阿贝尔群！</li>
+            <li><strong>几何点加规则</strong>：过 \(P, Q\) 画直线交曲线于第三点 \(-R\)，再沿 \(x\) 轴翻折对称就得 \(R = P+Q\)；若 \(P=Q\)（<strong>Point Doubling 倍点 \(2P\)</strong>）则画切线再翻折；若直线竖直则交于无穷远点 \(\mathcal{O}\)。</li>
+            <li><strong>ECDLP 离散对数难题</strong>：给定基点 \(G\) 和私钥 \(d\)，算公钥 \(Q=dG\)（做 \(d\) 次点加）很容易；但已知 \(Q\) 和 \(G\) 反推 \(d\) 极难！</li>
+            <li><strong>比特币曲线 secp256k1</strong>：方程极其简洁——<strong>\(y^2 = x^3 + 7 \pmod p\)</strong>（即 \(a=0,\ b=7\)，\(p\) 为 256-bit 大素数，基点阶 \(n\) 为 256-bit 素数，<strong>ECDSA 签名 \((r,s)\) 共 512 bits</strong>）。</li>
+          </ul>
+        </div>
+
+        <div class="symbol-guard">
+          <div class="callout-title">🛡️ 超级救命防呆表：ECDSA 课件符号 vs. 肖斌考题符号（完全换皮！）</div>
+          <table>
+            <thead><tr><th>物理含义（记住这个就行！）</th><th>L8 课件（Slide 29–31）</th><th>2025 考题 Q19（&amp; L8 Ex-1）</th></tr></thead>
+            <tbody>
+              <tr><td>椭圆曲线基点（Base Point）</td><td>\(P\)</td><td><strong>\(G\)</strong></td></tr>
+              <tr><td>基点的阶（满足 阶×基点 = \(\mathcal{O}\)）</td><td>\(n\)</td><td><strong>\(n\)</strong>（所有算术运算的模数！）</td></tr>
+              <tr><td>用户私钥（保密整数）</td><td>\(k\) ⚠️</td><td><strong>\(d\)</strong></td></tr>
+              <tr><td>用户公钥（曲线上的点 = 私钥×基点）</td><td>\(U = kP\)</td><td><strong>\(Q = dG\)</strong></td></tr>
+              <tr><td>一次性随机数 Nonce（每次签名新选）</td><td>\(j\) ⚠️</td><td><strong>\(k\)</strong></td></tr>
+              <tr><td>消息哈希值</td><td>\(e = \text{SHA256}(\text{SHA256}(m))\)</td><td><strong>\(H(m)\)</strong></td></tr>
+              <tr><td>验签还原出的目标点</td><td>\(Q = uP + vU\) ⚠️</td><td><strong>\(P = u_1G + u_2Q\)</strong></td></tr>
+            </tbody>
+          </table>
+          <p style="margin:6px 0 0;font-size:.86rem;">🔥 看见没？课件里的 \(k\) 是私钥、考题里的 \(k\) 是随机数；课件里的 \(P, Q\) 和考题里的 \(G, P, Q\) 角色互换！<strong>考场绝不要死记字母，永远对照卷面给的公式认准“谁是私钥、谁是随机数、谁是基点”！</strong></p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 · 2025/26 Sem I · Q19（11 分压轴计算题，两种验签法全演示！）</div>
+          <p><strong>题目已知</strong>：有限域 \(p=23\)，曲线 \(y^2 \equiv x^3+x+4\pmod{23}\)，基点 \(G=(0,2)\)，<strong>阶 \(n=29\)</strong>。卷面已直接给出 \(1G \sim 28G\) 的坐标表（摘录本题用到项：\(8G=(14,5),\ 13G=(8,15),\ 16G=(8,8),\ 24G=(7,3)\)）。用户参数：私钥 \(d=16\)，随机数 \(k=8\)，消息哈希 \(H(m)=15\)。</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：满分计算步骤（Python 验算 100% 精准）</th><th>右栏：零跳步大白话翻译</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(1) 求公钥 \(Q = dG\)：</strong><br>因为 \(d=16\)，直接查倍数表得：<br>\(Q = 16G = \mathbf{(8, 8)}\)</td><td>白送的 3 分！千万别傻傻去手算 16 倍点加，<strong>直接抬头查卷面给的表里 16G 对应的坐标</strong>！</td></tr>
+                <tr><td><strong>(2) 生成签名 \((r, s)\)：</strong><br>① 查表得 \(kG = 8G = (14, 5)\)，取横坐标 \(x_1=14\)：<br>\(r \equiv x_1 \pmod{29} = \mathbf{14}\)<br>② 求 \(k^{-1} = 8^{-1} \bmod 29\)（扩展欧几里得）：<br>\(29 = 3\times 8 + 5,\ 8 = 1\times 5 + 3,\ 5 = 1\times 3 + 2,\ 3 = 1\times 2 + 1\)<br>回代：\(1 = 3-2 = 3-(5-3) = 2\cdot 3 - 5 = 2(8-5)-5 = 2\cdot 8 - 3\cdot 5 = 2\cdot 8 - 3(29-3\cdot 8) = 11\cdot 8 - 3\cdot 29\)<br>\(\Rightarrow k^{-1} = \mathbf{11}\)<br>③ 代入 \(s \equiv k^{-1}(H(m) + d\cdot r) \pmod{29}\)：<br>\(H(m)+d\cdot r = 15 + 16\times 14 = 15 + 224 = 239\)<br>\(239 = 8\times 29 + 7 \equiv 7 \pmod{29}\)<br>\(s \equiv 11 \times 7 = 77 = 2\times 29 + 19 \equiv \mathbf{19} \pmod{29}\)<br>\(\Rightarrow\) 签名为 \((r, s) = \mathbf{(14, 19)}\)</td><td>⚠️ 死盯模数：<strong>ECDSA 签名运算全都是模阶 \(n = 29\)</strong>（不是模域素数 \(p=23\)！只在算曲线坐标点加时才模 \(p=23\)）。<br>验算 \(k^{-1}\)：\(8\times 11 = 88 = 3\times 29 + 1\) ✓。<br>先对 \(239 \bmod 29 = 7\) 缩小数字，再算 \(11\times 7 = 77 \equiv 19\)，轻松不出错！</td></tr>
+                <tr><td><strong>(3) 验证签名 \((14, 19)\)：</strong><br>① 范围检查：\(1 \le 14, 19 \le 28\) ✓<br>② 求 \(w = s^{-1} = 19^{-1} \bmod 29\)：<br>\(29 = 1\times 19 + 10,\ 19 = 1\times 10 + 9,\ 10 = 1\times 9 + 1\)<br>回代：\(1 = 10 - (19-10) = 2\cdot 10 - 19 = 2(29-19)-19 = 2\cdot 29 - 3\cdot 19\)<br>\(\Rightarrow w = -3 + 29 = \mathbf{26}\)<br>③ 算系数：<br>\(u_1 = H(m)w \bmod 29 = 15\times 26 = 390 = 13\times 29 + 13 \equiv \mathbf{13}\)<br>\(u_2 = r\cdot w \bmod 29 = 14\times 26 = 364 = 12\times 29 + 16 \equiv \mathbf{16}\)<br>④ <strong>算点 \(P = u_1G + u_2Q\)（考场推荐绝招——倍数合并查表法！）</strong>：<br>因为 \(Q = 16G\)，故：<br>\(P = 13G + 16(16G) = (13 + 256)G = 269G\)<br>因 \(29G = \mathcal{O}\)，系数对 \(29\) 取余：\(269 = 9\times 29 + 8 \equiv 8 \pmod{29}\)<br>\(\Rightarrow P = 8G = \mathbf{(14, 5)}\)<br>⑤ 核对横坐标：\(x_2 = 14 \equiv r = 14 \pmod{29}\) \(\Rightarrow\) <strong>Accepted（签名有效）</strong>！</td><td>🔥 <strong>神级提速技巧</strong>：第 ④ 步算出 \(u_1=13, u_2=16\) 后，因为题目已知 \(Q=16G\)，直接把标量合起来算 \((13 + 16\times 16) \bmod 29 = 8\)，<strong>查表直接得 \(8G=(14,5)\)</strong>！<br><em>（注：若直接查 \(13G=(8,15)\) 与 \(24G=(7,3)\) 代入曲线斜率公式 \(\lambda=(3-15)(7-8)^{-1}\equiv 12\pmod{23}\)，算出的结果也是完全一样的 \((14,5)\)！详细两种算法见 <a href="answers.html#y2025-q19">answers.html · 2025 Q19</a>）</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 8: L9 BITCOIN
+           ================================================================ -->
+      <section id="mod-8" class="section searchable">
+        <div class="section-head">
+          <h2>Module 8 · L9 比特币：PoW 挖矿、分叉共识、交易截图与 UTXO</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-8"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（2025 Q20+Q23 共 16 分；2024 Q9 13 分；年年必出看图题！）</span>
+          <span class="intel-badge formula">📄 卷面：给真实交易截图，考 6 个固定问题</span>
+          <span class="intel-badge mem">🧠 要求：熟背 PoW 5 步 + 分叉处理 + 看图 6 问满分模板</span>
+        </div>
+
+        <h3>8.1 PoW 挖矿过程 &amp; 双块同时广播分叉处理（2025 Q20 原题 8 分！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：全网矿工疯狂“掷骰子”凑幸运数字</div>
+          <p><strong>PoW（Proof-of-Work）挖矿 5 步标准模板</strong>：<br>
+          ① 矿工从内存池（Mempool）收集未确认合法交易，构造候选区块（第一笔放入自己的 <strong>Coinbase 创币交易</strong>），并算好 Merkle Root 和上一个区块的哈希 <code>prevHash</code>；<br>
+          ② 在区块头（Block Header）中填入当前时间戳、难度目标 <code>Target</code> 与随机值 <strong><code>Nonce</code></strong>；<br>
+          ③ 对区块头做 <strong>双 SHA-256 哈希</strong>：\(H = \text{SHA256}(\text{SHA256}(\text{Header}))\)；<br>
+          ④ 判定是否满足 <strong>\(H &lt; \text{Target}\)</strong>（等价于哈希值开头有足够多个前导 0）；若不满足，不断修改 <code>Nonce</code>（或微调时间戳/Coinbase ExtraNonce）反复重算；<br>
+          ⑤ 一旦找到满足条件的 <code>Nonce</code>，立即向全网广播该合法区块；其他节点验证交易与哈希无误后追加到链上，矿工获得 <strong>区块补贴（当前 3.125 BTC）+ 区块内全部交易手续费</strong>！</p>
+          <p><strong>同时广播两个合法区块怎么办？（Fork 分叉处理模板）</strong>：<br>
+          ① 网络中不同节点会先收到不同区块，出现<strong>临时分叉（Temporary Fork）</strong>，各自暂时在自己先收到的分支上继续挖矿；<br>
+          ② 比特币采用 <strong>最长链原则（Longest Chain Rule / 最大累积工作量链）</strong>；<br>
+          ③ 只要其中某条分支率先挖出下一个新区块，该分支立刻变长成为胜出的主链（Main Chain），全网节点自动切换到最长链；<br>
+          ④ 落败分支上的区块变成 <strong>孤块 / 过期块（Orphan / Stale Block）</strong>，其中尚未被主链打包的合法交易会退回内存池等待重新打包，该孤块的挖矿奖励作废！<em>（这就是为什么交易通常要等 <strong>6 个确认</strong> 才视为概率上极安全！）</em></p>
+        </div>
+
+        <h3>8.2 比特币交易、手续费与 UTXO 模型（2025 Q23 &amp; 2024 Q9 必考！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：UTXO = 钱包里一张张“不能撕成半张花”的钞票</div>
+          <p><strong>比特币没有“账户余额”数字！</strong>你的钱由一个个 <strong>UTXO（Unspent Transaction Output，未花费交易输出）</strong> 组成。假设你有一张 <strong>10 BTC 的 UTXO</strong>，要给 Bob 转 <strong>7 BTC</strong>，你必须把整张 10 BTC 当作 Input 一次性全花掉：Output #0 给 Bob 7 BTC，Output #1 找零给自己 2.999 BTC，<strong>差额 0.001 BTC 自动变成矿工手续费（Transaction Fee）</strong>！</p>
+          <p><strong>必背两大公式与规则</strong>：<br>
+          • 手续费公式：$$\text{Fee} = \sum_{i=1}^{N} x_i\ (\text{Inputs 总和}) - \sum_{j=1}^{M} y_j\ (\text{Outputs 总和}) \ge 0$$
+          • <strong>Coinbase 交易</strong>：区块内第 1 笔，<strong>无 Input（Input = \(\emptyset\)）</strong>，Output 总额 \(\le \text{Block Subsidy} + \text{Total Fees}\)。<br>
+          • <strong>输出只有两种状态</strong>：<code>Unspent</code>（<strong>在 UTXO 池里</strong>）或 <code>Spent</code>（已被后续交易的 Input 解锁花费，<strong>立刻移出 UTXO 池</strong>）。</p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 · 2025/26 Sem I · Q23（8 分真实交易看图题，直接拿满分！）</div>
+          <figure class="exam-figure">
+            <img src="assets/img/exam2025_q23.png" alt="2025 考题 Q23 比特币真实交易截图">
+            <figcaption>2025/26 Sem I 真题 Q23 原图（Figures 1 &amp; 2）—— 考场 6 问全部直接读图秒杀！</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：考题 6 连问与满分答案</th><th>右栏：教你 3 秒在图上哪里找！</th></tr></thead>
+              <tbody>
+                <tr><td>(1) Transaction fee = <strong>0.00000864 BTC</strong> (6.16 sat/vB)</td><td>直接看 Figure 1 第 5 行 <code>TRANSACTION FEES</code>！</td></tr>
+                <tr><td>(2) Block height = <strong>925048</strong></td><td>直接看 Figure 1 第 3 行 <code>BLOCK HEIGHT</code>！</td></tr>
+                <tr><td>(3) Confirmations = <strong>40 blocks</strong></td><td>看 Figure 1 第 1 行 <code>STATUS: 40 Confirmations</code>！</td></tr>
+                <tr><td>(4) <strong>1 input and 2 outputs</strong></td><td>看 Figure 2：左侧只有 <code>#0</code>（1 个输入），右侧有 <code>#0</code> 和 <code>#1</code>（2 个输出）！</td></tr>
+                <tr><td>(5) <strong>No.</strong> Input = \(5.34200381\) BTC &gt; Output sum = \(0.02975740 + 5.31223777 = 5.34199517\) BTC. Difference = \(0.00000864\) BTC is paid as the <strong>transaction fee</strong> to the miner.</td><td><strong>万金油满分句式</strong>：不相等！因为输入总和大于输出总和，多出来的差额正是付给打包矿工的交易手续费！</td></tr>
+                <tr><td>(6) Is output #1 in the UTXO pool? <strong>No.</strong> Because <code>SPENDING TX</code> shows it is already <strong>Spent</strong> by tx <code>c175cd...</code> in block #925057.</td><td>🔥 <strong>一眼锁定看 <code>SPENDING TX</code></strong>：写 <code>Unspent</code> 就在 UTXO 池里（本题 #0 在）；写 <code>Spent</code> 就已经花了、<strong>不在</strong> UTXO 池里（本题 #1 不在）！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p style="font-size:.88rem;color:var(--text-muted);">📌 <strong>拓展速记（见 2023 Q6 &amp; 2024 Q7 真题）</strong>：① <strong>51% 攻击</strong>：攻击者掌握超过全网 50% 算力，可秘密挖出更长私有链实现<strong>双花（Double Spending）</strong>（先发 tx1 给商家收货，暗中挖含 tx2 把同一笔钱转回自己的更长分支并广播回滚 tx1）；② <strong>nBits 目标阈值</strong>：\(nBits = b_1 b_2 b_3 b_4 \Rightarrow T = (b_2b_3b_4)_{16}\times 256^{b_1-3}\)，单次哈希成功概率 \(p \approx T / 2^{256}\)，期望哈希次数 \(\approx 2^{256}/T\)。</p>
+      </section>
+
+      <!-- ================================================================
+           MODULE 9: L10 ETHEREUM & SMART CONTRACTS
+           ================================================================ -->
+      <section id="mod-9" class="section searchable">
+        <div class="section-head">
+          <h2>Module 9 · L10 以太坊、EVM、智能合约与 Gas 精算</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-9"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（2025 Q22 9 分 + 2023 Q8 13 分 + 大量客观题）</span>
+          <span class="intel-badge formula">📄 卷面：给单位换算 \(1\text{ ETH}=10^9\text{ Gwei}\)，公式自己列</span>
+          <span class="intel-badge mem">🧠 要求：Gas 三问必拿满分 + EOA/合约/原子性/自毁概念全熟</span>
+        </div>
+
+        <h3>9.1 以太坊核心架构速懂（EOA、合约部署、自毁与原子性）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：自动售货机（Smart Contract）运行在“世界计算机（EVM）”上</div>
+          <p><strong>以太坊 = 确定性的全局状态机 + 图灵完备的虚拟机 EVM</strong>（Vitalik Buterin 2013 年提出白皮书）。Solidity 高级代码编译成 <strong>EVM Bytecode</strong> 在所有全节点确定性执行。</p>
+        </div>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>核心概念</th><th>必须记住的精准要点（T/F &amp; 简答高危点）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>EOA vs. Contract Account</strong></td><td>• <strong>EOA（外部拥有账户）</strong>：用户控制、<strong>有私钥</strong>、地址由私钥推导、<strong>只有 EOA 能主动发起交易</strong>；<br>• <strong>Contract Account（合约账户）</strong>：代码控制、<strong>无私钥</strong>、存代码和状态变量、地址由 <strong>创建者地址 + Nonce</strong> 算出！</td></tr>
+              <tr><td><strong>部署合约（Deployment）</strong></td><td>由 EOA 发送一笔目标地址为 <strong>空地址 <code>0x0</code></strong>、Data payload 为编译后 EVM 字节码的特殊交易。</td></tr>
+              <tr><td><strong>自毁（<code>SELFDESTRUCT</code>）</strong></td><td>调用后剩余 ETH 转给指定受益地址，全节点删除合约代码与状态变量；<strong>⚠️ 但历史交易记录依然永久留在区块链上（链上数据不可篡改 Immutability）！</strong></td></tr>
+              <tr><td><strong>交易 7 字段（RLP 编码）</strong></td><td><code>Nonce</code>（该 EOA 发出的交易计数，每发一笔 +1，防重放攻击）、<code>Gas price</code>、<code>Gas limit</code>、<code>Recipient</code>、<code>Value</code>、<code>Data payload</code>、ECDSA 签名 <code>(v, r, s)</code>。</td></tr>
+              <tr><td><strong>交易原子性（Atomicity）</strong></td><td>要么整笔交易全部执行成功并写入全局状态；要么中途报错<strong>全部状态回滚（Reverted）</strong>仿佛从未执行，但<strong>消耗掉的 Gas 费照扣不退！</strong></td></tr>
+              <tr><td><strong>区块头重点字段</strong></td><td>3 棵梅克尔帕特里夏树根：<code>stateRoot</code>、<code>transactionsRoot</code>、<code>receiptsRoot</code>；以及 EIP-1559 伦敦硬分叉引入的 <code>baseFeePerGas</code>。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>9.2 Gas 机制与三问精算模板（2025 Q22 原题 9 分！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：给跑图灵完备程序的出租车“加汽油”</div>
+          <p><strong>(1) 为什么以太坊必须有 Gas？（2025 Q22(1) 必背！）</strong><br>
+          ① <strong>防止死循环与垃圾交易（DoS / Halting Problem 防护）</strong>：因为 EVM 图灵完备，程序可能陷入无限循环，Gas 为每步计算明码标价并设上限，耗尽即强制终止；<br>
+          ② <strong>激励矿工/验证者并合理分配全网稀缺计算资源</strong>（按实际计算/存储开销付费）。</p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 1 · 2025/26 Sem I · Q22（9 分原题，白送计算分！）</div>
+          <p><strong>已知</strong>：<code>Gas Limit = 200,000 gas</code>，<code>Gas Price = 50 Gwei</code>，<code>Actual gas consumed = 150,000 gas</code>（\(1\text{ ETH} = 10^9\text{ Gwei}\)）。</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：精准计算式（已验算）</th><th>右栏：零跳步防错提示</th></tr></thead>
+              <tbody>
+                <tr><td><strong>(a) 最大愿付手续费：</strong><br>\(200{,}000 \times 50 = 10{,}000{,}000\text{ Gwei} = 10^7\text{ Gwei}\)<br>\(\frac{10^7}{10^9} = \mathbf{0.01\text{ ETH}}\)</td><td>记住口诀：<strong>总费（Gwei）= Gas 数 × Gas Price，再除以 \(10^9\) 换算成 ETH</strong>！数清零的个数（7 个 0 除 9 个 0 = 0.01）！</td></tr>
+                <tr><td><strong>(b) 实际花费手续费：</strong><br>\(150{,}000 \times 50 = 7{,}500{,}000\text{ Gwei}\)<br>\(\frac{7.5\times 10^6}{10^9} = \mathbf{0.0075\text{ ETH}}\)</td><td>实际用多少扣多少！不会按 Limit 全扣！</td></tr>
+                <tr><td><strong>(c) 退还未使用 Gas 费用：</strong><br>\((200{,}000 - 150{,}000) \times 50 = 2{,}500{,}000\text{ Gwei}\)<br>\(\frac{2.5\times 10^6}{10^9} = \mathbf{0.0025\text{ ETH}}\)</td><td>验算：\(0.0075 + 0.0025 = 0.01\) ETH ✓ 完美闭环！</td></tr>
+                <tr><td><strong>(3) 若 Gas Limit 设太低导致 Out of Gas 会怎样？状态变化会保存吗？</strong><br>• 触发 <strong>Out of Gas 异常</strong>，执行立即中止；<br>• <strong>不会保存状态变化！</strong>所有已做的合约状态更改全部<strong>回滚（Reverted）</strong>至执行前；<br>• 但<strong>已消耗的 Gas 对应的 Ether 会全部作为交易费扣给矿工/验证者，不予退还！</strong>（2 分 + 2 分）</td><td>🔥 <strong>最常考的两半采分点</strong>：① 状态<strong>全部回滚不保存</strong>；② 燃料费<strong>已被吃掉绝不退还</strong>（因为验证者确实为你做了计算！）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 2 · 2023/24 Sem I · Q8（13 分以太坊合约部署看图题）</div>
+          <figure class="exam-figure">
+            <img src="assets/img/exam2023_q8.png" alt="2023 考题 Q8 以太坊合约部署交易截图">
+            <figcaption>2023/24 Sem I 真题 Q8 原图 —— 学会看懂 Etherscan 截图：Status、Block、From、To (Contract Created)、Value、Nonce！</figcaption>
+          </figure>
+          <p style="margin:6px 0 0;font-size:.9rem;">快速核对：(1) 是否部署成功？<strong>Yes</strong>（<code>Status: Success</code>）；(2) 区块高度？<strong>9100559</strong>；(3) 部署者 EOA 地址前 4 位十六进制？<code><strong>23c5</strong></code>（看 <code>From: 0x23c5...</code>）；(4) 新合约地址前 4 位？<code><strong>ff8e</strong></code>（看 <code>To: [Contract 0xff8e... Created]</code>）；(5) 转入合约 ETH？<strong>2 Ether</strong>（看 <code>Value</code>）；(6) <code>Nonce = 11</code> 含义与变化规律？表示发送方 EOA 此前已发出的交易数（从 0 开始计，故这是第 12 笔交易），每成功发一笔交易自动加 1，用于保证交易顺序与防止重放攻击！（完整双语解答见 <a href="answers.html#y2023-q8">answers.html · 2023 Q8</a>）</p>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 10: L11 STABLECOINS
+           ================================================================ -->
+      <section id="mod-10" class="section searchable">
+        <div class="section-head">
+          <h2>Module 10 · L11 稳定币深度通关（复习课前 25 分钟精讲 + 压轴大题！）</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-10"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★★（2025 Q24 全卷最高分值 12 分压轴题！今年必考！）</span>
+          <span class="intel-badge formula">📄 卷面：不给公式（抵押率公式极简，一看就会）</span>
+          <span class="intel-badge mem">🧠 要求：熟背三类对比 + MakerDAO 生命周期/清算 + UST 死亡螺旋</span>
+        </div>
+
+        <div class="teacher-quote">
+          <div class="callout-title">🎙️ 老师复习课原话（L11 录音 00:00–25:00 &amp; 36:00）</div>
+          <blockquote>“Particularly you should be clear about the collateralization ratio, and the complete lifecycle for the transaction: depositing ETH to get DAI, and reclaiming ETH by burning/repaying DAI... And for the 3rd type (UST/LUNA), once people do not trust the value in LUNA itself, both UST and LUNA go to zero — a death spiral. In Hong Kong, HKMA requires 100% HKD backing (the 1st type).”</blockquote>
+        </div>
+
+        <h3>10.1 三大类稳定币终极对比表（2025 Q24(1) 直接考 6 分！）</h3>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>类型</th><th>代表币种</th><th>维持 $1 锚定的核心机制（考场采分关键词）</th><th>风险 / 特点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>① Fiat-backed<br>法币抵押型</strong></td><td>USDT, USDC,<br>香港牌照港元稳定币 (HKMA)</td><td>发行方在银行/托管机构持有 <strong>1:1（100%）等值法币储备</strong>，凭智能合约集中铸造（Mint）与销毁（Burn），靠套利者（价格 &gt; $1 存美元铸币卖；价格 &lt; $1 买币赎回美元）和<strong>定期链下/链上审计</strong>稳价。</td><td>最稳、受监管（HKMA 100% 储备，欧盟 MiCA 72h 赎回）；但<strong>高度中心化</strong>，依赖发行方信用与合规。</td></tr>
+              <tr><td><strong>② Crypto-backed<br>加密资产抵押型</strong></td><td><strong>DAI (MakerDAO)</strong><br>抵押 ETH/WBTC/USDC</td><td>去中心化智能合约金库（<strong>Vault / CDP</strong>）；因加密币波动大，采用<strong>超额抵押（Overcollateralization，如 150%–160%）</strong> + <strong>预言机（Oracle + OSM 延迟）</strong>喂价 + 跌破抵押线由 Keepers 触发<strong>自动清算拍卖（Liquidation）</strong> + 稳定费/DSR/MKR 治理稳价。</td><td>去中心化透明；但资金利用率低，极端行情下抵押品暴跌会触发清算扣罚金。</td></tr>
+              <tr><td><strong>③ Algorithmic<br>算法稳定币</strong></td><td>AMPL (弹性供应 Rebase)<br><strong>UST / LUNA (双币模型)</strong></td><td><strong>无足额真实资产储备（Under-collateralized）</strong>，纯靠算法和经济激励动态调节供需（价格 &gt; $1 扩量降价；价格 &lt; $1 缩量拉价）：AMPL 按比例增减所有人钱包余额；UST 靠链上 1 UST \(\leftrightarrow\) $1 LUNA 铸造销毁套利。</td><td>高危“空气币”风险！熊市信心丧失时引发<strong>反射性死亡螺旋（Death Spiral）</strong>，2022 年 5 月 UST/LUNA 双双归零崩盘。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>10.2 MakerDAO / DAI：完整生命周期 + 清算精算（2025 Q24(2) 原题！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：把黄金放进“智能典当行”借出美元券</div>
+          <p><strong>生活比喻</strong>：你手上有值 $6,000 的金条（3 ETH），想借钱花又不想卖掉金条。MakerDAO 典当行怕明天金价暴跌，规定你<strong>至少必须超额抵押 160%</strong>（典当物价值 \(\ge 1.6 \times\) 借出的钱）：<br>
+          $$\text{Collateralization Ratio（抵押率）} = \frac{\text{抵押物总价值}}{\text{已借出的 DAI 债务}} \ge \text{Minimum Ratio}$$
+          $$\text{Maximum DAI 可铸上限} = \frac{\text{抵押物总价值}}{\text{Minimum Collateralization Ratio}}$$
+          以后想拿回金条，就得把借的 DAI 连同利息（<strong>Stability Fee 稳定费</strong>）一起还回去销毁，金库才放回 ETH！如果中途 ETH 暴跌导致抵押率低于红线，典当行机器人（<strong>Keepers</strong>）立刻拍卖你的 ETH 还债 + 扣 <strong>清算罚金（Liquidation Penalty，如 13%）</strong>！</p>
+        </div>
+
+        <div class="exam-example">
+          <div class="callout-title">🏆 肖斌真题例题 · 2025/26 Sem I · Q24(2)（6 分核心生命周期 + 计算）</div>
+          <p><strong>原题</strong>：Alice 钱包有 <strong>3 ETH</strong>，当前 ETH 价格 <strong>$2,000</strong>，MakerDAO 最低抵押率 <strong>160%</strong>。请描述 Alice 从存 ETH 到还债赎回 ETH 的完整生命周期，并计算她最多能铸造多少 DAI。</p>
+          <div class="table-wrap">
+            <table class="step-table">
+              <thead><tr><th>左栏：标准 6 步生命周期 + 精准计算</th><th>右栏：大白话与易错提醒</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Step 1：连接钱包 &amp; 开立金库（Open Vault）</strong><br>Alice 将 MetaMask 钱包连接 MakerDAO（Oasis App），选择 ETH Vault。</td><td>写清楚角色：通过智能合约金库（Vault / CDP）运作，去中心化无人工审批。</td></tr>
+                <tr><td><strong>Step 2：存入抵押品（Deposit Collateral）</strong><br>将 <strong>3 ETH</strong> 锁定进 Vault 智能合约：<br>\(\text{Collateral Value} = 3 \times \$2{,}000 = \mathbf{\$6{,}000}\)</td><td>先把总抵押价值算清楚：$6,000。</td></tr>
+                <tr><td><strong>Step 3：计算最大可铸上限并铸造 DAI（Mint DAI）</strong><br>\(\text{Max DAI} = \frac{\$6{,}000}{160\%} = \frac{6{,}000}{1.6} = \mathbf{3{,}750\text{ DAI}}\)<br>（实务中她通常少铸一点如 3,000 DAI 留出安全缓冲，防止 ETH 微跌即被清算）</td><td>🔥 <strong>必得分算式</strong>：\(6000 \div 1.6 = 3750\text{ DAI}\)！顺手补一句“实际操作会少借一点防清算风险”，阅卷老师超爱！</td></tr>
+                <tr><td><strong>Step 4：使用 DAI &amp; 持续计息与健康度监控</strong><br>Vault 记录 Alice 的 DAI 债务；期间按 MakerDAO 治理费率累积 <strong>Stability Fee（稳定费/利息）</strong>；价格预言机（Oracle + OSM）持续喂价检查抵押率是否 \(\ge 160\%\)。</td><td>若期间 ETH 暴跌使抵押率跌破 160%，Keepers 会触发清算拍卖（拍卖足够 ETH 覆盖债务 + 清算罚金，剩余 ETH 退回 Alice）。</td></tr>
+                <tr><td><strong>Step 5：偿还债务并销毁 DAI（Repay &amp; Burn）</strong><br>Alice 将借出的 DAI <strong>加上累积的 Stability Fee</strong> 归还给 Vault；智能合约<strong>销毁（Burn）</strong>归还的 DAI，债务清零。</td><td>⚠️ 千万别漏写 <strong>plus Stability Fee（加上稳定费）</strong> 和 <strong>Burn DAI（销毁 DAI）</strong>！这是老师录音亲口强调的关键词！</td></tr>
+                <tr><td><strong>Step 6：赎回抵押品（Reclaim ETH）</strong><br>债务结清后，Alice 从 Vault 合约中提取全部 <strong>3 ETH</strong> 回到自己钱包，关闭 Vault。</td><td>完整闭环！（另记课件清算例题算式：总需覆盖 = 债务 + 罚金；卖出 ETH 数量 = 总需覆盖 ÷ 暴跌后 ETH 单价，剩余退还用户！）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>10.3 算法稳定币 UST / LUNA：双币铸销套利 &amp; 死亡螺旋（录音重点！）</h3>
+        <div class="table-wrap">
+          <table class="step-table">
+            <thead><tr><th>场景与链上规则（1 UST \(\leftrightarrow\) $1 LUNA）</th><th>套利动作与供需后果（记住一正一反！）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>情况 A：UST 涨到 $1.02（高于 $1）</strong><br>设 LUNA 市价 $50</td><td>① 套利者花 $100,000 买 2,000 LUNA 并在链上<strong>销毁（Burn）LUNA</strong>，铸造（Mint）出 <strong>100,000 UST</strong>；<br>② 到二级市场把 100,000 UST 以 $1.02 卖出得 $102,000，<strong>净赚 $2,000</strong>；<br>③ 市场 UST 供应暴增 \(\Rightarrow\) UST 价格跌回 $1；LUNA 供应减少 \(\Rightarrow\) 推高 LUNA 价格！</td></tr>
+              <tr><td><strong>情况 B：UST 跌到 $0.99（低于 $1）</strong><br>设 LUNA 市价 $50</td><td>① 套利者花 $99,000 在市场买入 100,000 UST；<br>② 在链上<strong>销毁（Burn）100,000 UST</strong>，铸造出值 $100,000 的 <strong>2,000 LUNA</strong>；<br>③ 卖出 LUNA 得 $100,000，<strong>净赚 $1,000</strong>；<br>④ UST 供应减少拉回 $1，但 <strong>LUNA 供应增发被稀释</strong>！</td></tr>
+              <tr><td><strong>💀 熊市崩盘：死亡螺旋（Death Spiral）6 步链</strong></td><td>(1) 大额抛售导致 UST 脱锚（如跌至 $0.95）\(\rightarrow\) (2) 套利者疯狂烧 UST 换取铸造 $1 的 LUNA \(\rightarrow\) (3) <strong>LUNA 供应量指数级暴增</strong> \(\rightarrow\) (4) LUNA 币价暴跌 \(\rightarrow\) (5) LUNA 是 UST 唯一背书，LUNA 崩盘摧毁全网信心 \(\rightarrow\) (6) 引发更猛烈的 UST 恐慌抛售，循环往复直到 <strong>二级市场没人接盘 LUNA，UST 与 LUNA 双双归零</strong>！</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MODULE 11: LAB & 2026 HTLC PROJECT
+           ================================================================ -->
+      <section id="mod-11" class="section searchable">
+        <div class="section-head">
+          <h2>Module 11 · Lab &amp; 2026 Fall HTLC 跨链项目专项防踩坑</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-11"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 考频：★★★★☆（老师红框亲写 lab, project；参照 2023 Q7 曾出 10 分 Project 设计题！）</span>
+          <span class="intel-badge formula">📄 卷面：概念/流程设计简答题</span>
+          <span class="intel-badge mem">🧠 要求：100% 讲清 HTLC 跨链原子交换原理与时间锁顺序</span>
+        </div>
+
+        <h3>11.1 2026 Fall 期末项目：跨链 HTLC 原子交换（必防突发大题！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">💡 生活比喻：两座互不通电话的孤岛，靠“同一个密码箱 + 一长一短两个倒计时”完成一手交钱一手交货</div>
+          <p><strong>项目背景</strong>：在 <strong>Ethereum Sepolia</strong>（自定义 ERC-20 代币 <code>MST</code>，合约 <code>ERC20HTLC.sol</code>）与 <strong>Arbitrum Sepolia</strong>（原生 <code>ETH</code>，合约 <code>ETHHTLC.sol</code>）两条<strong>完全独立、互不通信（无跨链桥、无预言机、无中继器）</strong>的链上，实现去信任原子交换（<strong>要么双方都拿到对方资产，要么超时各自原路退款，绝不可能一方白拿！</strong>）。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="step-table">
+            <thead><tr><th>HTLC 核心机制与 5 步交互流（考场设计题模板）</th><th>大白话解析（每一步为什么必须这样？）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Step 1：生成秘密原像与哈希锁</strong><br>发起方 Alice 本地生成随机数 <strong>Secret / Preimage \(S\)</strong>，计算哈希锁 <strong>\(H = \text{keccak256}(S)\)</strong>（此时只有 Alice 知道 \(S\)）。</td><td>哈希函数单向不可逆：把锁头 \(H\) 公开挂在两条链上，没人能反推出钥匙 \(S\)！</td></tr>
+              <tr><td><strong>Step 2：Alice 先在链 A 锁仓（长超时 \(T_1\)）</strong><br>Alice 先调用 <code>MST.approve()</code> 授权，再调 <code>ERC20HTLC.lock()</code> 锁入 MST（指定收款人 Bob、哈希锁 \(H\)、超时时间 <strong>\(T_1\)，较长如 2 小时</strong>）。</td><td>ERC-20 必须先 <code>approve</code> 再 <code>transferFrom</code>；原生 ETH 则直接用 <code>payable</code> + <code>msg.value</code> 锁仓。</td></tr>
+              <tr><td><strong>Step 3：Bob 核验后在链 B 锁仓（短超时 \(T_2\)）</strong><br>Bob 链下读取链 A 确认参数无误后，调用 <code>ETHHTLC.lock()</code> 用<strong>同一个哈希锁 \(H\)</strong> 锁入 ETH（收款人 Alice、超时时间 <strong>\(T_2\)，必须严格满足 \(T_2 &lt; T_1\)</strong>，如 1 小时）。</td><td>🔥 <strong>最核心考题：为什么必须 \(T_1 &gt; T_2\)（先锁的长、后锁的短）？</strong><br>如果 \(T_1 \le T_2\)，Alice 可以故意等到 \(T_1\) 过后再把链 A 的币退回给自己，同时赶在 \(T_2\) 到期前用 \(S\) 把链 B 上 Bob 的币领走，<strong>双吃白嫖！</strong>保证 \(T_1 &gt; T_2\) 且留出充足安全窗口，Alice 在 \(T_2\) 前领走链 B 时必然公开 \(S\)，Bob 就一定来得及在 \(T_1\) 到期前去链 A 领币！</td></tr>
+              <tr><td><strong>Step 4：Alice 亮出原像领币（Claim 链 B）</strong><br>Alice 在 \(T_2\) 过期前调用 <code>ETHHTLC.claim(swapId, S)</code>；合约校验 <code>keccak256(S) == hashlock</code> 且未过期且调用者为指定 receiver，放款 ETH 并<strong>通过 Event 把原像 \(S\) 公开写在链上</strong>！</td><td>一旦 Alice 领走 ETH，秘密钥匙 \(S\) 就暴露在 Arbitrum 链上事件里，全世界（尤其是 Bob）立刻看得见！</td></tr>
+              <tr><td><strong>Step 5：Bob 抄走原像领币（Claim 链 A） / 超时退款（Refund）</strong><br>• <strong>成功路径</strong>：Bob 观察链 B 拿到 \(S\)，在 \(T_1\) 过期前调用 <code>ERC20HTLC.claim(swapId, S)</code> 领走 MST！<br>• <strong>失败恢复路径</strong>：若 Alice 一直不领，等 \(T_2\) 过期后 Bob 调 <code>refund()</code> 取回 ETH；等 \(T_1\) 过期后 Alice 调 <code>refund()</code> 取回 MST！</td><td>安全防护要点（Task A5）：检查地址非零/金额非零/防重复 swapId；先改状态再转账（Checks-Effects-Interactions）防<strong>重入攻击（Reentrancy）</strong>；禁止提前退款、禁止过期后领币、禁止领后退款！</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>11.2 课程 Lab 1 / 2 / 5 / 6 / 8 高频概念速查（防客观题）</h3>
+        <ul>
+          <li><strong>Lab 1 &amp; Lab 2（Ethereum 工具链）</strong>：MetaMask（钱包管理 EOA 私钥签名）、Sepolia（以太坊测试网）、Remix（浏览器 Solidity IDE）、Hardhat（本地开发/测试/部署框架）、Web3.js / ethers.js（前端/脚本通过 RPC 与合约交互）、<strong>ERC-20</strong>（同质化代币标准，可互换，如 MST/USDT）vs <strong>ERC-721</strong>（非同质化代币 NFT，每个 Token ID 唯一）。</li>
+          <li><strong>Lab 5（密码学 &amp; PoW 实验）</strong>：SHA-256 哈希、AES 对称加密、RSA、ECDSA、Merkle Tree（用 \(O(\log N)\) 兄弟哈希路径证明某笔交易在块内）、教室简化 PoW（如 <code>SHA256("content:" + nonce)</code> 满足前导零位数 \(\ge\) 难度值）。</li>
+          <li><strong>Lab 6（Bitcoin Regtest）</strong>：本地私有回归测试网挖矿、生成区块（需 100 个成熟确认才能花 Coinbase 奖励）、查询 UTXO、手动构造原始交易与找零地址。</li>
+          <li><strong>Lab 8（CDP 稳定币 &amp; RWA）</strong>：模拟抵押铸造稳定币、超额借贷触发交易回滚（revert）、预言机暴跌喂价触发清算、以及 <strong>RWA（Real-World Assets，现实世界生息资产如国债代币化）</strong> 作为稳定币抵押品的优势（真实收益）与风险（链下托管/合规风险）。</li>
+        </ul>
+      </section>
+
+      <!-- ================================================================
+           MODULE 12: T/F & MC TRAP CHECKLIST
+           ================================================================ -->
+      <section id="mod-12" class="section searchable">
+        <div class="section-head">
+          <h2>Module 12 · 考前 10 分钟扫雷：T/F &amp; MC 高频 20 大陷阱</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="mod-12"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 覆盖：Q1–Q10 判断题（10 分）+ Q11–Q15 选择题（10 分）</span>
+          <span class="intel-badge formula">📄 速刷：考前过一遍，20 分客观题稳拿 18+</span>
+          <span class="intel-badge mem">🧠 要求：看清每条的“坑点关键词”</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>#</th><th>常见考题说法 / 陷阱陈述</th><th>真假与一秒纠错</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Apple Pay / Google Pay 支付时会把真实银行卡号加密发给商户。</td><td><strong>❌ False</strong>：使用 <strong>Tokenization</strong>，只发虚拟令牌 + 动态密文，绝不向商户暴露真实卡号。</td></tr>
+              <tr><td>2</td><td>One-Time Pad（OTP）可以用按位 AND 或 OR 代替 XOR 实现完美保密。</td><td><strong>❌ False</strong>：只能用 <strong>XOR</strong>；AND/OR 不可逆且输出 0/1 概率不均，泄露明文信息。</td></tr>
+              <tr><td>3</td><td>对于任何整数 \(a, m\)，只要 \(a &lt; m\) 就存在 \(a^{-1}\bmod m\)。</td><td><strong>❌ False</strong>：必须满足 <strong>\(\gcd(a, m) = 1\)</strong>（互素）才存在乘法模逆元。</td></tr>
+              <tr><td>4</td><td>RSA-2048 的签名计算时间大约是 RSA-1024 的 2 倍。</td><td><strong>❌ False</strong>：耗时与密钥长度的<strong>立方</strong>成正比，\(2^3 = \mathbf{8}\) 倍！</td></tr>
+              <tr><td>5</td><td>Diffie-Hellman 既可用于密钥交换，也可直接做数字签名。</td><td><strong>❌ False</strong>：DH 仅用于<strong>安全密钥交换（Key Exchange）</strong>，不能直接签名；RSA 三项全能。</td></tr>
+              <tr><td>6</td><td>数字签名用发送方私钥对消息摘要签名，因此同时提供了机密性（Confidentiality）。</td><td><strong>❌ False</strong>：单纯签名只提供<strong>认证、不可否认性、完整性</strong>，消息仍为明文，<strong>不提供机密性</strong>！</td></tr>
+              <tr><td>7</td><td>ElGamal 签名里 \(r = g^k \bmod p\) 和 \(s = k^{-1}(H(M)-xr)\) 都在模 \(p\) 下计算。</td><td><strong>❌ False</strong>：\(r\) 模 <strong>\(p\)</strong>，但 \(k^{-1}\) 和 \(s\) 必须模 <strong>\(p-1\)</strong>！</td></tr>
+              <tr><td>8</td><td>Chaum 盲签名中，签名者看不到原消息 \(m\)，因此最终去盲得到的签名 \(s\) 无法用普通 RSA 验签。</td><td><strong>❌ False</strong>：去盲后 \(s \equiv m^d \bmod n\)，与标准 RSA 签名完全等价，照常验签 \(s^e\bmod n = m\)！</td></tr>
+              <tr><td>9</td><td>SET 协议中，商户既能看到订单信息 OI，也能解密支付信息 PI 核对卡号。</td><td><strong>❌ False</strong>：PI 用支付网关公钥 \(PK_G\) 加密，商户<strong>绝对看不到</strong>卡号；银行也看不到 OI。</td></tr>
+              <tr><td>10</td><td>SET 中持卡人和商户都只需要向 CA 申请 1 张数字证书。</td><td><strong>❌ False</strong>：持卡人 <strong>1 张</strong>（签名证书），商户需要 <strong>2 张</strong>（签名证书 + 密钥交换证书）。</td></tr>
+              <tr><td>11</td><td>3-D Secure 要求每个持卡人在浏览器里安装 CA 签发的 X.509 个人数字证书。</td><td><strong>❌ False</strong>：那是 SET 的痛点！3-D Secure <strong>不要持卡人装证书</strong>，改由发卡行 ACS 弹窗验 PIN/OTP。</td></tr>
+              <tr><td>12</td><td>整数集在乘法下 \((\mathbb{Z}, \times)\) 构成一个群。</td><td><strong>❌ False</strong>：缺少乘法逆元（如 \(2^{-1}=0.5\notin\mathbb{Z}\)）；但 \((\mathbb{Z}, +)\) 是无限循环群！</td></tr>
+              <tr><td>13</td><td>只要方程满足 \(y^2=x^3+ax+b\)，任何常数 \(a,b\) 都构成可用于加密的椭圆曲线群。</td><td><strong>❌ False</strong>：必须满足<strong>非奇异条件 \(4a^3+27b^2 \neq 0\)</strong>，否则有尖点/自交点，不能成群。</td></tr>
+              <tr><td>14</td><td>比特币使用的椭圆曲线 secp256k1 方程是 \(y^2 = x^3 + 7 \pmod p\)，其 ECDSA 签名长度 512 bit。</td><td><strong>✅ True</strong>：\(a=0, b=7\)，\(r, s\) 各 256 bit，合起来 512 bit。</td></tr>
+              <tr><td>15</td><td>比特币交易的 Input 可以只花费前一个 UTXO 中的一半余额，另一半自动留在原 UTXO 里。</td><td><strong>❌ False</strong>：UTXO 必须<strong>一次性全额解锁花完</strong>，剩余金额必须新建一个找零 Output 发给自己！</td></tr>
+              <tr><td>16</td><td>比特币 Coinbase 交易没有 Input，且其 Output 总额严格等于区块补贴 3.125 BTC。</td><td><strong>❌ False</strong>：Output 总额 \(\le\) <strong>区块补贴 + 该区块所有交易手续费总和</strong>。</td></tr>
+              <tr><td>17</td><td>以太坊合约账户没有私钥，其地址由创建者 EOA 地址与 Nonce 决定。</td><td><strong>✅ True</strong>：且只有 EOA 能主动发起交易，部署合约的目标地址是 <code>0x0</code>。</td></tr>
+              <tr><td>18</td><td>以太坊合约执行 <code>SELFDESTRUCT</code> 后，该合约的历史交易也会从区块链上被抹除。</td><td><strong>❌ False</strong>：只删除当前世界状态里的合约代码和状态变量，<strong>历史交易记录永久不可篡改</strong>！</td></tr>
+              <tr><td>19</td><td>以太坊交易执行途中触发 Out of Gas 后，状态会回滚，同时已消耗的 Gas 费退还给用户。</td><td><strong>❌ False</strong>：状态全部回滚，但<strong>已消耗的 Gas 费绝不退还</strong>（付给矿工/验证者）！</td></tr>
+              <tr><td>20</td><td>在跨链 HTLC 原子交换中，后锁仓方的 Timelock（\(T_2\)）必须大于先锁仓方的 Timelock（\(T_1\)）。</td><td><strong>❌ False</strong>：正好相反！必须 <strong>\(T_1 &gt; T_2\)</strong>（先锁的长、后锁的短），防止发起方双吃白嫖！</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hero-banner" style="margin-top:2em;text-align:center;">
+          <h3 style="margin-top:0;">🚀 概念全部打通！下一步：刷爆 Prof. Bin Xiao 3 套历年真题</h3>
+          <p style="color:var(--text-soft);margin-bottom:14px;">每道小问均含英文原题 + 中文翻译 + 默认折叠答案 + 零跳步中文讲解 + 考场满分英文标准作答 + 采分点自评（所有算式经 Python 交叉验算 100% 零算错）。</p>
+          <a href="answers.html" class="btn btn-primary" style="text-decoration:none;">📝 前往《历年卷答案与中英双语详解》→</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+</body>
+</html>

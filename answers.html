@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMP5521 历年卷答案与中英双语详解（Prof. Bin Xiao · 2023–2025）</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      }
+    });
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" id="menuToggle" class="icon-btn" aria-label="打开目录">☰</button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">5521</span>
+      <span>
+        <strong>COMP5521 历年真题详解</strong>
+        <span class="brand-sub">Prof. Bin Xiao 精选 3 套 Sem I</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">📘 零基础复习笔记</a>
+      <a class="nav-link active" href="answers.html">📝 历年卷双语详解</a>
+    </nav>
+    <div class="search" role="search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="searchInput" placeholder="搜索题号/关键词/算法 (快捷键 /)" autocomplete="off" aria-label="搜索真题">
+      <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索">✕</button>
+      <span id="searchCount" aria-live="polite"></span>
+    </div>
+    <button type="button" id="themeBtn" data-theme-toggle class="icon-btn" aria-label="切换主题">🌙</button>
+  </header>
+
+  <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="真题目录">
+      <div class="sidebar-title">2025/26 Sem I (9 题)</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#y2025-q16">Q16 · RSA 与数论基础 [7]</a></li>
+        <li><a class="toc-link" href="#y2025-q17">Q17 · Diffie-Hellman [7]</a></li>
+        <li><a class="toc-link" href="#y2025-q18">Q18 · RSA &amp; ElGamal 签名 [10]</a></li>
+        <li><a class="toc-link" href="#y2025-q19">Q19 · ECDSA 签名与验签 [11]</a></li>
+        <li><a class="toc-link" href="#y2025-q20">Q20 · Bitcoin PoW 与分叉 [8]</a></li>
+        <li><a class="toc-link" href="#y2025-q21">Q21 · DeFi 三明治 (2026不考)</a></li>
+        <li><a class="toc-link" href="#y2025-q22">Q22 · Ethereum Gas 精算 [9]</a></li>
+        <li><a class="toc-link" href="#y2025-q23">Q23 · Bitcoin 交易看图 [8]</a></li>
+        <li><a class="toc-link" href="#y2025-q24">Q24 · Stablecoins &amp; DAI [12]</a></li>
+      </ul>
+      <div class="sidebar-title" style="margin-top:16px;">2024/25 Sem I (9 题)</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#y2024-q1">Q1 · SET 与 3-D 对比 [10]</a></li>
+        <li><a class="toc-link" href="#y2024-q2">Q2 · SET 对称/非对称加密 [6]</a></li>
+        <li><a class="toc-link" href="#y2024-q3">Q3 · 欧拉函数证明与计算 [12]</a></li>
+        <li><a class="toc-link" href="#y2024-q4">Q4 · RSA 盲签名全流程 [14]</a></li>
+        <li><a class="toc-link" href="#y2024-q5">Q5 · DH 原根与暴力破解 [13]</a></li>
+        <li><a class="toc-link" href="#y2024-q6">Q6 · BTC/ETH 确认终局性 [8]</a></li>
+        <li><a class="toc-link" href="#y2024-q7">Q7 · BTC nBits 与概率 [9]</a></li>
+        <li><a class="toc-link" href="#y2024-q8">Q8 · ETH Casper (拓展) [15]</a></li>
+        <li><a class="toc-link" href="#y2024-q9">Q9 · Bitcoin 交易看图 [13]</a></li>
+      </ul>
+      <div class="sidebar-title" style="margin-top:16px;">2023/24 Sem I (9 题)</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#y2023-q1">Q1 · GCD 与模逆元 [8]</a></li>
+        <li><a class="toc-link" href="#y2023-q2">Q2 · 3-D Secure 三域认证 [9]</a></li>
+        <li><a class="toc-link" href="#y2023-q3">Q3 · ElGamal 签名与验证 [15]</a></li>
+        <li><a class="toc-link" href="#y2023-q4">Q4 · SET 双重签名 XOR [10]</a></li>
+        <li><a class="toc-link" href="#y2023-q5">Q5 · RSA 加密与 CRT 解密 [12]</a></li>
+        <li><a class="toc-link" href="#y2023-q6">Q6 · Bitcoin 51% 攻击 [8]</a></li>
+        <li><a class="toc-link" href="#y2023-q7">Q7 · Project 动态难度/UTXO [10]</a></li>
+        <li><a class="toc-link" href="#y2023-q8">Q8 · ETH 合约部署看图 [13]</a></li>
+        <li><a class="toc-link" href="#y2023-q9">Q9 · 拜占庭 OM 算法 (拓展) [15]</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="hero-banner">
+        <h1>COMP5521 历年卷答案与中英双语详解</h1>
+        <p style="margin:0;color:var(--text-soft);">
+          已精准筛选 <strong>Prof. Bin Xiao（肖斌教授）</strong> 全部 <strong>3 套 Sem I 闭卷真题（共 27 大题）</strong>，剔除 Prof. Allen Au 的 3 套 Sem II 异师卷。每题默认折叠答案，自带<strong>英文原题 + 中文翻译 + 零跳步中文详解 + 考场满分英文作答 + 采分点自评</strong>，所有数值经 Python 交叉验算 100% 零算错。
+        </p>
+        <div class="hero-meta">
+          <span class="meta-pill">✅ 2025/26 Sem I（Q16–Q24）</span>
+          <span class="meta-pill">✅ 2024/25 Sem I（Q1–Q9）</span>
+          <span class="meta-pill">✅ 2023/24 Sem I（Q1–Q9）</span>
+          <span class="meta-pill">🐍 Python 数值全量交叉验算通过</span>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span class="progress-title">🎯 我的刷题掌握度打卡</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="progressText">0 / 27 已掌握（0%）</span>
+            <button type="button" class="btn btn-sm btn-ghost" data-mastery-reset>重置打卡</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <p class="progress-hint">建议先遮住答案自己动手写一遍，再点开卡片核对零跳步过程与英文采分点，完全弄懂后再勾选右侧「已掌握」。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="paper-tabs" role="tablist" aria-label="按年份筛选试卷">
+          <button type="button" class="paper-tab active" data-paper="all">全部 3 套真题（27 题）</button>
+          <button type="button" class="paper-tab" data-paper="y2025">2025/26 Sem I（最贴合今年！）</button>
+          <button type="button" class="paper-tab" data-paper="y2024">2024/25 Sem I</button>
+          <button type="button" class="paper-tab" data-paper="y2023">2023/24 Sem I</button>
+        </div>
+        <div class="controls-row" style="margin:0;">
+          <button type="button" id="expandAllBtn" class="btn btn-sm">📂 全部展开答案</button>
+          <button type="button" id="collapseAllBtn" class="btn btn-sm">📁 全部折叠答案</button>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           PAPER 1: 2025/2026 SEMESTER I (18 Dec 2025, Prof. XIAO Bin)
+           ================================================================ -->
+      <div class="paper-banner" data-paper-item="y2025">
+        <h2>📄 试卷一：2025/2026 Semester I（2025年12月18日 · Prof. XIAO Bin）</h2>
+        <p>闭卷 · 3 小时 · 原卷共 24 题（PDF 省略前 2 页 Q1–Q15 客观题，完整保留 Part 3 全部 9 道大题 Q16–Q24 共 80 分，与复习课 PPT 完全同步）</p>
+      </div>
+
+      <!-- 2025 Q16 -->
+      <article id="y2025-q16" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2025 Q16 · 7 分</span>
+          <span class="qa-title-text">RSA and Number-Theoretic Foundations（RSA 与数论基础）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-16"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              (1) Define a trap-door one-way function and briefly explain where the trap-door comes from in RSA. [3 marks]<br>
+              (2) In RSA, if \(n = pq\), write the expression for Euler's totient function \(\varphi(n)\), and explain why we need \(\gcd(e, \varphi(n)) = 1\) in order to find the private key \(d\). [4 marks]
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong><br>
+              (1) 定义什么是“陷门单向函数”，并简要说明 RSA 中的“陷门”从何而来。[3 分]<br>
+              (2) 在 RSA 中，若 \(n = pq\)，写出欧拉函数 \(\varphi(n)\) 的表达式，并解释为什么为了求出私钥 \(d\) 必须满足 \(\gcd(e, \varphi(n)) = 1\)。[4 分]
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <ul>
+              <li><strong>第 (1) 问拆解</strong>：分两半写——前半句定义“陷门单向函数”的三层含义：① 已知输入 \(X\) 算正向 \(Y=f_k(X)\) 很容易；② 不知道秘密信息（陷门 \(k\)）时由 \(Y\) 反推 \(X\) 在计算上不可行；③ <strong>一旦知道秘密陷门 \(k\)，反推 \(X\) 就变得极容易</strong>。后半句指明 RSA 的陷门来源：两个秘密大素数 \(p, q\)（因为大整数 \(n=pq\) 极难分解，只有知道 \(p, q\) 才能算出 \(\varphi(n)\) 并求出私钥 \(d\)；也可以补充私钥 \(d\) 就是实现轻松解密的陷门信息）。</li>
+              <li><strong>第 (2) 问拆解</strong>：① \(n=pq\)（\(p,q\) 为不同素数）时，\(\varphi(n)=(p-1)(q-1)\)。② RSA 要求私钥 \(d\) 是 \(e\) 模 \(\varphi(n)\) 的乘法逆元，即满足 \(e\cdot d \equiv 1 \pmod{\varphi(n)}\)（只有这样才能借助欧拉定理令 \((M^e)^d = M^{k\varphi(n)+1}\equiv M\pmod n\) 完美解密）。根据数论定理，整数 \(e\) 模 \(\varphi(n)\) 的乘法逆元<strong>存在且唯一，当且仅当 \(\gcd(e,\varphi(n))=1\)</strong>（两者互素）。</li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> A <strong>trap-door one-way function</strong> is a family of invertible functions \(f_k\) such that: (i) given \(X\) and the public parameter, computing \(Y = f_k(X)\) is computationally easy; (ii) given only \(Y\) without knowing the secret trap-door \(k\), computing the inverse \(X = f_k^{-1}(Y)\) is computationally infeasible; and (iii) if the secret trap-door \(k\) is known, computing \(X = f_k^{-1}(Y)\) becomes easy.<br>
+              In <strong>RSA</strong>, the trap-door comes from the secret prime factorization \(p\) and \(q\) of the modulus \(n = pq\) (which determines \(\varphi(n) = (p-1)(q-1)\) and the private key \(d\)). Because factoring a large \(n\) is computationally infeasible, only the key owner who knows \((p, q)\) (and thus the private key \(d\)) can easily invert \(C = M^e \bmod n\) via \(M = C^d \bmod n\).</p>
+              <p style="margin-bottom:0;"><strong>(2)</strong> For two distinct primes \(p\) and \(q\) with \(n = pq\), Euler's totient function is:<br>
+              $$\varphi(n) = (p - 1)(q - 1)$$<br>
+              In RSA, the private key \(d\) is defined as the multiplicative modular inverse of \(e\) modulo \(\varphi(n)\), satisfying \(e \cdot d \equiv 1 \pmod{\varphi(n)}\) so that decryption recovers \(M\) via Euler's theorem (\(M^{ed} \equiv M \pmod n\)). By number theory (Bézout's identity), a multiplicative inverse of \(e\) modulo \(\varphi(n)\) exists (and is unique) <strong>if and only if</strong> \(\gcd(e, \varphi(n)) = 1\). Otherwise, no valid private key \(d\) exists.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 7 分）</div>
+              <ul>
+                <li>(1) 正向易 + 无陷门逆向难 + 有陷门逆向易（2 分）；准确指出 RSA 陷门来自秘密素因子 \(p, q\) / 私钥 \(d\) 与大数分解难题（1 分）。</li>
+                <li>(2) 正确写出 \(\varphi(n)=(p-1)(q-1)\)（1 分）；写出逆元方程 \(ed\equiv 1\pmod{\varphi(n)}\)（1 分）；说明模逆元存在充要条件为 \(\gcd(e,\varphi(n))=1\)（2 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2025 Q17 -->
+      <article id="y2025-q17" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2025 Q17 · 7 分</span>
+          <span class="qa-title-text">Diffie–Hellman Key Exchange（迪菲-赫尔曼密钥交换计算）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-17"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              Let the public parameters be a prime \(p = 23\) and a primitive root \(g = 5\).<br>
+              (1) Alice chooses a private key \(a = 6\), and Bob chooses a private key \(b = 15\). Compute Alice's and Bob's public values \(A = g^a \bmod p\) and \(B = g^b \bmod p\). [3 marks]<br>
+              (2) Show how Alice and Bob compute the shared secret key \(K\) using each other's public values, and compute its numerical value. [4 marks]
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong><br>
+              设公开参数为素数 \(p=23\) 和原根 \(g=5\)。<br>
+              (1) Alice 选择私钥 \(a=6\)，Bob 选择私钥 \(b=15\)。计算两人的公开值 \(A=g^a\bmod p\) 与 \(B=g^b\bmod p\)。[3 分]<br>
+              (2) 说明 Alice 和 Bob 如何利用对方的公开值计算共享密钥 \(K\)，并求出其数值。[4 分]
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 交叉验算通过）</h4>
+            <div class="table-wrap">
+              <table class="step-table">
+                <thead><tr><th>数学计算步骤</th><th>零跳步口算/计算器技巧</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>(1) 求 \(A = 5^6 \bmod 23\)：</strong><br>\(5^2 = 25 = 1\times 23 + 2 \equiv 2 \pmod{23}\)<br>\(A = 5^6 = (5^2)^3 \equiv 2^3 = \mathbf{8} \pmod{23}\)</td><td>先把 \(5^2\bmod 23 = 2\) 算出来，后面变成 2 的幂次，爽到飞起！</td></tr>
+                  <tr><td><strong>求 \(B = 5^{15} \bmod 23\)：</strong><br>\(5^4 \equiv 2^2 = 4\)，\(5^8 \equiv 4^2 = 16\)<br>\(5^{12} = 5^8 \cdot 5^4 \equiv 16\times 4 = 64 = 2\times 23 + 18 \equiv 18\)<br>\(5^3 = 5^2 \cdot 5 \equiv 2\times 5 = 10\)<br>\(B = 5^{15} = 5^{12}\cdot 5^3 \equiv 18\times 10 = 180 = 7\times 23 + 19 \equiv \mathbf{19}\)</td><td>也可以算 \(5^6 \equiv 8 \Rightarrow 5^{12}\equiv 64\equiv 18\)，再乘 \(5^3\equiv 10\)，\(180 - 161 = 19\)！</td></tr>
+                  <tr><td><strong>(2) Alice 计算 \(K = B^a \bmod 23 = 19^6 \bmod 23\)：</strong><br>\(19 \equiv -4 \pmod{23}\)<br>\(19^2 \equiv (-4)^2 = 16 \pmod{23}\)<br>\(19^4 \equiv 16^2 = 256 = 11\times 23 + 3 \equiv 3 \pmod{23}\)<br>\(K = 19^6 = 19^4\cdot 19^2 \equiv 3\times 16 = 48 = 2\times 23 + 2 \equiv \mathbf{2}\)</td><td>把 \(19\) 换成 \(-4\)，平方只需算 \(16\)！</td></tr>
+                  <tr><td><strong>Bob 计算 \(K = A^b \bmod 23 = 8^{15} \bmod 23\)：</strong><br>\(8^2 = 64 \equiv 18 \equiv -5 \pmod{23}\)<br>\(8^4 \equiv (-5)^2 = 25 \equiv 2\)；\(8^8 \equiv 2^2 = 4\)<br>\(8^{12} = 8^8\cdot 8^4 \equiv 4\times 2 = 8\)<br>\(8^3 = 8^2\cdot 8 \equiv (-5)\times 8 = -40 \equiv -40+46 = 6\)<br>\(K = 8^{15} = 8^{12}\cdot 8^3 \equiv 8\times 6 = 48 \equiv \mathbf{2}\)</td><td>两边结果完全一致：\(K = \mathbf{2}\)！100% 锁定满分！</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong><br>
+              Alice's public value: \(A = 5^6 \bmod 23\). Since \(5^2 = 25 \equiv 2 \pmod{23}\), we have \(A \equiv (5^2)^3 \equiv 2^3 = \mathbf{8} \pmod{23}\).<br>
+              Bob's public value: \(B = 5^{15} \bmod 23\). Since \(5^3 \equiv 2\times 5 = 10\), \(5^{12} = (5^6)^2 \equiv 8^2 = 64 \equiv 18 \pmod{23}\), we have \(B = 5^{12}\cdot 5^3 \equiv 18\times 10 = 180 \equiv \mathbf{19} \pmod{23}\).</p>
+              <p style="margin-bottom:0;"><strong>(2)</strong> After exchanging \(A\) and \(B\) over the public channel:<br>
+              • Alice computes \(K = B^a \bmod p = 19^6 \bmod 23 \equiv (-4)^6 \equiv 16^3 \equiv 16\cdot 3 = 48 \equiv \mathbf{2} \pmod{23}\).<br>
+              • Bob computes \(K = A^b \bmod p = 8^{15} \bmod 23\). Since \(8^2 \equiv 18 \equiv -5\), \(8^4 \equiv 2\), \(8^8 \equiv 4\), \(8^{12}\equiv 8\), and \(8^3 \equiv 8(-5) = -40 \equiv 6 \pmod{23}\), we get \(K \equiv 8\cdot 6 = 48 \equiv \mathbf{2} \pmod{23}\).<br>
+              Both derive the identical shared secret key \(K = g^{ab}\bmod p = \mathbf{2}\).</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 7 分）</div>
+              <ul>
+                <li>(1) 展示步骤并算出 \(A=8\)（1.5 分）、\(B=19\)（1.5 分）。</li>
+                <li>(2) 写出公式 \(K=B^a\bmod p = A^b\bmod p\)（2 分）；双方算出最终数值 \(K=2\)（2 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2025 Q18 -->
+      <article id="y2025-q18" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2025 Q18 · 10 分</span>
+          <span class="qa-title-text">Digital Signatures — RSA and ElGamal（RSA 签名性质 + ElGamal 计算）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-18"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              Consider an RSA-based digital signature scheme: the signer uses the private key to "decrypt" the message digest \(H(M)\) to produce a signature \(S\), and the verifier uses the public key to "encrypt" \(S\) and compares the result with \(H(M)\).<br>
+              (1) Explain how a digital signature provides authentication and non-repudiation at the same time. [2 marks]<br>
+              (2) Suppose the receiver uses a modified message \(M'\) (due to corruption or tampering) to compute \(H(M')\) for verification, while the signature \(S\) was generated over the original message \(M\). Explain why the verification will fail, and which security property this demonstrates. [2 marks]<br>
+              (3) ElGamal signature calculation (show your main steps): Let \(p=23,\ g=5\), private key \(x=3\), \(y=g^x\bmod p\), \(H(M)=10\), ephemeral key \(k=7\) (\(\gcd(k,p-1)=1\)).<br>
+              &nbsp;&nbsp;(a) Compute \(r = g^k \bmod p\). [3 marks]<br>
+              &nbsp;&nbsp;(b) Compute \(k^{-1}\bmod(p-1)\), then \(s \equiv k^{-1}(H(M)-xr)\pmod{p-1}\). Give the final signature pair \((r,s)\). [3 marks]
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong><br>
+              考虑基于 RSA 的数字签名方案：签名者用私钥对消息摘要 \(H(M)\)“解密”生成签名 \(S\)，验证者用公钥“加密”\(S\) 并与 \(H(M)\) 比较。<br>
+              (1) 解释数字签名如何同时提供身份认证和不可否认性。[2 分]<br>
+              (2) 若接收方用被篡改的消息 \(M'\) 计算 \(H(M')\) 来验签，而签名 \(S\) 是针对原消息 \(M\) 生成的，解释为何验签必然失败，以及这体现了哪项安全属性。[2 分]<br>
+              (3) ElGamal 签名计算（写出主要步骤）：\(p=23,\ g=5,\ x=3,\ H(M)=10,\ k=7\)。(a) 求 \(r\)；(b) 求 \(k^{-1}\bmod 22\) 和 \(s\)，给出最终签名对 \((r,s)\)。[6 分]
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 验算通过）</h4>
+            <ul>
+              <li><strong>(1) 认证 + 不可否认性</strong>：因为签名 \(S=H(M)^d\bmod n\) 只能由持有唯一私钥 \(d\) 的签名者生成，任何人用其公钥 \((e,n)\) 算 \(S^e\bmod n = H(M)\) 验证通过时：① 证明消息确实来自该签名者（<strong>Authentication</strong>）；② 只要私钥未泄露，签名者无法抵赖“我没有签过”（<strong>Non-repudiation</strong>）。</li>
+              <li><strong>(2) 篡改与完整性</strong>：由哈希函数的抗碰撞性，消息被改动后 \(H(M') \neq H(M)\)；而验签方用公钥解开签名 \(S\) 还原出的仍是原始摘要 \(H(M)\)，比较发现 \(H(M') \neq H(M)\)，验签必失败！这体现了 <strong>Integrity（完整性）</strong>。</li>
+              <li><strong>(3) ElGamal 计算</strong>：
+                <br>• (a) \(r = 5^7 \bmod 23\)：由 \(5^2\equiv 2,\ 5^4\equiv 4,\ 5^6\equiv 8 \Rightarrow r = 5^6\cdot 5 \equiv 40 \equiv \mathbf{17} \pmod{23}\)。
+                <br>• (b) 模数为 \(p-1 = 22\)！求 \(7^{-1}\bmod 22\)：\(22 = 3\times 7 + 1 \Rightarrow 1 = 22 - 3\times 7 \Rightarrow k^{-1} = -3 + 22 = \mathbf{19}\)。
+                <br>• 代入 \(s \equiv 19\cdot(10 - 3\times 17) = 19\cdot(-41) \pmod{22}\)。先把 \(-41\) 加 \(44\) 得 \(3\)：\(s \equiv 19\times 3 = 57 = 2\times 22 + 13 \equiv \mathbf{13} \pmod{22}\)。
+                <br>• 最终签名：\((r, s) = \mathbf{(17, 13)}\)。（附 Python 验签：\(y=5^3\bmod 23=10\)，\(5^{10}\bmod 23 = 9\)，\(10^{17}\cdot 17^{13}\bmod 23 = 9\) ✓）
+              </li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> Only the legitimate signer possesses the secret private key \(d\) required to compute \(S = H(M)^d \bmod n\). When a verifier computes \(S^e \bmod n\) with the signer's public key and obtains \(H(M)\), it proves the message genuinely originated from the signer (<strong>authentication</strong>). Furthermore, since no one else can forge a valid signature without \(d\), the signer cannot later deny having signed the message (<strong>non-repudiation</strong>).</p>
+              <p><strong>(2)</strong> Because cryptographic hash functions are collision-resistant, modifying \(M\) to \(M'\) changes the digest so that \(H(M') \neq H(M)\). When the verifier decrypts/encrypts \(S\) with the signer's public key, it recovers the original \(H(M)\), which does not match \(H(M')\), causing verification to fail. This demonstrates message <strong>integrity</strong>.</p>
+              <p style="margin-bottom:0;"><strong>(3)</strong><br>
+              (a) \(r = g^k \bmod p = 5^7 \bmod 23\). Since \(5^2 = 25 \equiv 2\), \(5^6 = (5^2)^3 \equiv 8 \pmod{23}\), we get \(r \equiv 8 \times 5 = 40 \equiv \mathbf{17} \pmod{23}\).<br>
+              (b) Here \(p - 1 = 22\). By the extended Euclidean algorithm: \(22 = 3 \times 7 + 1 \Rightarrow 1 = 22 - 3\times 7\), so \(k^{-1} \equiv -3 \equiv \mathbf{19} \pmod{22}\) (check: \(7\times 19 = 133 = 6\times 22 + 1\)).<br>
+              Then \(s \equiv k^{-1}(H(M) - xr) = 19 \times (10 - 3\times 17) = 19 \times (-41) \pmod{22}\). Since \(-41 \equiv 3 \pmod{22}\), \(s \equiv 19 \times 3 = 57 \equiv \mathbf{13} \pmod{22}\).<br>
+              Therefore, the final signature pair is \((r, s) = \mathbf{(17, 13)}\).</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 10 分）</div>
+              <ul>
+                <li>(1) 讲清私钥唯一性同时实现 Authentication（1 分）与 Non-repudiation（1 分）。</li>
+                <li>(2) 说明 \(H(M')\neq H(M)\) 导致验签失败（1 分）+ 写对关键词 Integrity（1 分）。</li>
+                <li>(3)(a) 过程正确且 \(r=17\)（3 分）；(3)(b) \(k^{-1}=19\)（1.5 分）+ \(s=13\) 及最终 \((17,13)\)（1.5 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2025 Q19 -->
+      <article id="y2025-q19" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2025 Q19 · 11 分</span>
+          <span class="qa-title-text">ECDSA Signature and Verification on a Toy Elliptic Curve（ECDSA 完整签名与验证）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-19"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              Elliptic curve \(E: y^2 \equiv x^3 + ax + b \pmod{23}\) with \(p=23,\ a=1,\ b=4,\ G=(0,2),\ n=29\). Table of multiples \(1G \dots 28G\) is given (key entries: \(8G=(14,5),\ 13G=(8,15),\ 16G=(8,8),\ 24G=(7,3)\)). User chooses: private key \(d=16\), nonce \(k=8\), message hash \(H(m)=15\). ECDSA signing and verification formulas are provided on the paper.<br>
+              1. [3 marks] Compute the public key \(Q = dG\) using the table of multiples of \(G\).<br>
+              2. [4 marks] Compute the ECDSA signature \((r,s)\) on \(H(m)=15\) using \(k=8\).<br>
+              3. [4 marks] Using \(Q\) from part (1), verify whether \((r,s)\) from part (2) is valid by following the verification steps. Clearly state accepted or rejected.
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong><br>
+              已知有限域 \(p=23\) 上椭圆曲线 \(y^2\equiv x^3+x+4\pmod{23}\)，基点 \(G=(0,2)\)，阶 \(n=29\)，卷面给出 \(1G\sim 28G\) 倍数表及全部 ECDSA 签名/验证公式。用户选私钥 \(d=16\)、随机数 \(k=8\)、消息哈希 \(H(m)=15\)。<br>
+              1. 利用倍数表求公钥 \(Q=dG\)；[3 分]<br>
+              2. 计算 ECDSA 签名 \((r,s)\)；[4 分]<br>
+              3. 利用公钥 \(Q\) 按验证步骤检验 \((r,s)\) 是否有效，明确写出接受还是拒绝。[4 分]
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 两种方法双验算 100% 一致）</h4>
+            <ul>
+              <li><strong>第 1 问</strong>：直接查表 \(Q = 16G = \mathbf{(8, 8)}\)！</li>
+              <li><strong>第 2 问（签名，全程模 \(n=29\)！）</strong>：<br>
+                ① 查表得 \(kG = 8G = (14, 5)\)，所以 \(r = x_1 \bmod 29 = \mathbf{14}\)；<br>
+                ② 用扩展欧几里得求 \(8^{-1}\bmod 29\)：\(29=3\cdot 8+5,\ 8=1\cdot 5+3,\ 5=1\cdot 3+2,\ 3=1\cdot 2+1 \Rightarrow 1=11\cdot 8 - 3\cdot 29 \Rightarrow k^{-1}=\mathbf{11}\)（验算 \(8\times 11=88=3\times 29+1\) ✓）；<br>
+                ③ \(s \equiv 11\cdot(15 + 16\times 14) = 11\cdot 239 \equiv 11\cdot 7 = 77 \equiv \mathbf{19} \pmod{29}\)。签名 \((r, s) = \mathbf{(14, 19)}\)。</li>
+              <li><strong>第 3 问（验证，全程模 \(n=29\)！）</strong>：<br>
+                ① 检查 \(1 \le 14, 19 \le 28\) ✓；<br>
+                ② 求 \(w = 19^{-1}\bmod 29\)：\(29=1\cdot 19+10,\ 19=1\cdot 10+9,\ 10=1\cdot 9+1 \Rightarrow 1 = 2\cdot 29 - 3\cdot 19 \Rightarrow w = -3 + 29 = \mathbf{26}\)（验算 \(19\times 26 = 494 = 17\times 29 + 1\) ✓）；<br>
+                ③ \(u_1 = 15\times 26 \bmod 29 = 390 \bmod 29 = \mathbf{13}\)；\(u_2 = 14\times 26 \bmod 29 = 364 \bmod 29 = \mathbf{16}\)；<br>
+                ④ 计算 \(P = u_1G + u_2Q = 13G + 16Q\)：<br>
+                &nbsp;&nbsp;• <strong>方法 A（推荐，利用已知倍数表最快）</strong>：因 \(Q=16G\) 且 \(29G=\mathcal{O}\)，故 \(P = (13 + 16\times 16)G = 269G = (9\times 29 + 8)G = 8G = \mathbf{(14, 5)}\)；<br>
+                &nbsp;&nbsp;• <strong>方法 B（直接点加复核）</strong>：\(13G=(8,15)\)，\(16Q = 256G = (256\bmod 29)G = 24G = (7,3)\)；在 \(\bmod 23\) 下算斜率 \(\lambda = (3-15)(7-8)^{-1}\equiv (-12)(-1)^{-1}\equiv 12\pmod{23}\)，\(x_2 = 12^2-8-7 = 129\equiv 14\pmod{23}\)，\(y_2 = 12(8-14)-15 = -87\equiv 5\pmod{23} \Rightarrow P=(14,5)\)！<br>
+                ⑤ 比较 \(x_2 \bmod 29 = 14 = r \Rightarrow\) <strong>Accepted（有效）</strong>！</li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>1.</strong> Since \(d = 16\), reading directly from the table of multiples of \(G\): \(Q = 16G = \mathbf{(8, 8)}\).</p>
+              <p><strong>2.</strong> Signing (\(n = 29\)):<br>
+              • \(kG = 8G = (14, 5)\), so \(r \equiv x_1 = \mathbf{14} \pmod{29}\).<br>
+              • Using the extended Euclidean algorithm for \(k^{-1} = 8^{-1} \bmod 29\): \(11 \times 8 - 3 \times 29 = 1 \Rightarrow k^{-1} = \mathbf{11}\).<br>
+              • \(s \equiv k^{-1}(H(m) + d\cdot r) \equiv 11 \times (15 + 16 \times 14) = 11 \times 239 \equiv 11 \times 7 = 77 \equiv \mathbf{19} \pmod{29}\).<br>
+              Thus, the ECDSA signature is \((r, s) = \mathbf{(14, 19)}\).</p>
+              <p style="margin-bottom:0;"><strong>3.</strong> Verification:<br>
+              • Step 1: \(1 \le r=14, s=19 \le 28\) holds.<br>
+              • Step 2: \(w = s^{-1} = 19^{-1} \bmod 29\). Since \(2 \times 29 - 3 \times 19 = 1\), \(w \equiv -3 \equiv \mathbf{26} \pmod{29}\).<br>
+              • Step 3: \(u_1 = H(m)w \bmod 29 = 15\times 26 \bmod 29 = 390 \bmod 29 = \mathbf{13}\); \(u_2 = rw \bmod 29 = 14\times 26 \bmod 29 = 364 \bmod 29 = \mathbf{16}\).<br>
+              • Step 4: \(P = u_1G + u_2Q = 13G + 16(16G) = 269G\). Since the order of \(G\) is \(n = 29\) and \(269 = 9\times 29 + 8\), we get \(P = 8G = \mathbf{(14, 5)}\). (Equivalently, adding \(13G=(8,15)\) and \(24G=(7,3)\) over \(\mathbb{F}_{23}\) gives \(\lambda=12\), \(P=(14,5)\)).<br>
+              • Step 5: \(x_2 \bmod 29 = 14 = r\). Therefore, the signature is <strong>valid and ACCEPTED</strong>.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 11 分）</div>
+              <ul>
+                <li>(1) \(Q=(8,8)\)（3 分）。</li>
+                <li>(2) \(r=14\)（1 分）、\(k^{-1}=11\)（1.5 分）、\(s=19\)（1.5 分）。</li>
+                <li>(3) \(w=26\)（1 分）、\(u_1=13, u_2=16\)（1 分）、\(P=8G=(14,5)\)（1 分）、明确写 Accepted（1 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2025 Q20 -->
+      <article id="y2025-q20" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2025 Q20 · 8 分</span>
+          <span class="qa-title-text">Bitcoin — Proof-of-Work &amp; Simultaneous Block Broadcast（挖矿与分叉）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-20"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              (1) Describe the Proof-of-Work algorithm process to mine a valid block in Bitcoin. [4 marks]<br>
+              (2) What happens if two blocks are broadcast at the same time in the Bitcoin network? Explain how the Bitcoin consensus protocol handles this situation. [4 marks]
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong><br>
+              (1) 描述比特币中通过工作量证明（PoW）算法挖出一个合法区块的完整过程。[4 分]<br>
+              (2) 如果比特币网络中同时广播了两个合法区块会发生什么？解释比特币共识协议如何处理这种情况。[4 分]
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <p>第 (1) 问按“收集打包 \(\rightarrow\) 组装区块头 \(\rightarrow\) 双 SHA-256 哈希 \(\rightarrow\) 判断 \(H &lt; \text{Target}\) 并递增 Nonce 循环 \(\rightarrow\) 广播验证拿奖励”五步写，一步不落！第 (2) 问写清四个关键词：<strong>Temporary Fork（临时分叉）</strong> \(\rightarrow\) 各节点暂跟先收到的块继续挖 \(\rightarrow\) <strong>Longest Chain Rule（最长链/最大累积工作量规则）</strong> \(\rightarrow\) 落败分支成 <strong>Orphan/Stale Block（孤块）</strong>、独有交易退回内存池。</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1) Bitcoin Proof-of-Work Mining Process:</strong><br>
+              1. <strong>Collect Transactions &amp; Build Candidate Block:</strong> A miner gathers valid unconfirmed transactions from the mempool, inserts a coinbase transaction (paying the block subsidy + transaction fees to itself), and computes the Merkle root.<br>
+              2. <strong>Construct Block Header:</strong> The miner assembles the block header containing the previous block hash, Merkle root, timestamp, difficulty target (nBits), version, and a mutable <strong>nonce</strong>.<br>
+              3. <strong>Repeated Double SHA-256 Hashing:</strong> The miner computes \(H = \text{SHA256}(\text{SHA256}(\text{Block Header}))\) and checks whether \(H &lt; \text{Target}\).<br>
+              4. <strong>Iterate Nonce:</strong> If \(H \ge \text{Target}\), the miner increments the nonce (or adjusts the timestamp/coinbase extraNonce) and repeats step 3 until a valid hash is found.<br>
+              5. <strong>Broadcast &amp; Verify:</strong> Once a valid nonce is found, the miner broadcasts the block to the network; peer nodes verify all transactions and the PoW hash before appending it to their blockchain.</p>
+              <p style="margin-bottom:0;"><strong>(2) Simultaneous Broadcast &amp; Fork Resolution:</strong><br>
+              1. <strong>Temporary Fork:</strong> Due to network propagation delay, different nodes receive different valid blocks first, splitting the network into two competing branches of equal height.<br>
+              2. <strong>Continued Mining:</strong> Each miner temporarily accepts the first valid block it received and builds its next candidate block on top of that branch.<br>
+              3. <strong>Longest Chain Rule (Nakamoto Consensus):</strong> As soon as a miner mines a new block extending one of the branches, that branch becomes longer (has greater cumulative Proof-of-Work). All honest nodes switch to the <strong>longest valid chain</strong> as the canonical main chain.<br>
+              4. <strong>Orphan/Stale Block Handling:</strong> The shorter competing block is discarded (becoming a stale/orphan block), its miner loses the block reward, and any valid transactions unique to the discarded block are returned to the mempool to be included in future blocks.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 8 分）</div>
+              <ul>
+                <li>(1) 区块头/Merkle/Coinbase（1 分）+ 双 SHA-256（1 分）+ 比较 \(H &lt; \text{Target}\) 并反复换 Nonce（1 分）+ 广播验证（1 分）。</li>
+                <li>(2) 临时分叉（1 分）+ 先到先挖（1 分）+ 最长链/最大算力胜出（1 分）+ 孤块作废与交易回内存池（1 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2025 Q21 (OUT OF SCOPE IN 2026) -->
+      <article id="y2025-q21" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge warn">2025 Q21 · 8 分 · 🚫 2026 明确不考</span>
+          <span class="qa-title-text">DeFi Security — Sandwich Attack（老师复习课红叉划掉，仅作完整收录）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-21"> 已阅跳过</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开参考 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="out-of-scope-banner" style="margin:0 0 10px;">
+            <strong>🚫 老师复习课红笔大叉 ✗ + 口头双确认：今年（2026 Fall）不考 DeFi Security！</strong>（<em>“DeFi security is for last year, so this is not required in this year.”</em>）下面仅为保持真题完整性附简明解答，考前无需背诵！
+          </div>
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              (1) Describe the execution process of a Sandwich Attack in a decentralized exchange (DEX). [6 marks]<br>
+              (2) Explain how the attacker profits from this attack. [2 marks]
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong><br>
+              (1) 描述去中心化交易所（DEX）中三明治攻击的执行过程。[6 分] (2) 解释攻击者如何从中获利。[2 分]
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <div class="en-model">
+              <div class="title">✍️ 参考英文简答（仅备忘，今年不考）</div>
+              <p><strong>(1)</strong> (i) <strong>Mempool Monitoring:</strong> The attacker observes a victim's large pending buy order for Token X on an AMM DEX (e.g., Uniswap) in the public mempool. (ii) <strong>Front-running:</strong> The attacker submits a buy order for Token X with a higher gas fee so it executes <em>before</em> the victim's transaction, pushing Token X's price up. (iii) <strong>Victim Execution:</strong> The victim's buy order executes at the inflated price, driving the price up even further. (iv) <strong>Back-running:</strong> Immediately after the victim's trade, the attacker submits a sell order (with a lower gas fee) selling Token X at the higher price.</p>
+              <p style="margin-bottom:0;"><strong>(2)</strong> The attacker profits from the price spread between buying Token X cheaply in the front-run and selling it at the higher price inflated by the victim's trade in the back-run, minus gas and swap fees (effectively extracting the victim's slippage).</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2025 Q22 -->
+      <article id="y2025-q22" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2025 Q22 · 9 分</span>
+          <span class="qa-title-text">Ethereum — Gas Mechanism, Fee Calculation &amp; Out of Gas（以太坊 Gas 精算）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-22"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              (1) Explain why Gas is necessary for transaction execution in Ethereum. [2 marks]<br>
+              (2) Consider a transaction sent to call a smart contract function with: Gas Limit = 200,000 gas; Gas Price = 50 Gwei; Actual gas consumed = 150,000 gas. Calculate in Ether (\(1\text{ ETH}=10^9\text{ Gwei}\)): (a) maximum fee willing to pay [1]; (b) actual fee spent [1]; (c) fee refunded for unused gas [1].<br>
+              (3) What happens if the gas limit is set too low and the contract execution runs out of gas? Will the contract state changes be saved? [4 marks: 2 marks each]
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong><br>
+              (1) 解释为什么以太坊交易执行需要 Gas。[2 分]<br>
+              (2) 某合约调用参数：Gas Limit = 200,000、Gas Price = 50 Gwei、实际消耗 = 150,000 gas，换算为 ETH 分别求：(a) 最大手续费；(b) 实际花费；(c) 未使用 Gas 的退款。[3 分]<br>
+              (3) 如果 Gas Limit 设得太低导致执行中 Gas 耗尽（Out of Gas）会发生什么？合约状态变化会被保存吗？[4 分]
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 精准验算）</h4>
+            <ul>
+              <li>(1) 两大理由：① 防死循环/垃圾攻击（图灵完备停机问题防护）；② 计量并补偿验证者/矿工的计算与存储资源消耗。</li>
+              <li>(2) 换算统一套路：\(\text{Fee (ETH)} = \frac{\text{Gas} \times \text{Gas Price (Gwei)}}{10^9}\)：<br>
+                (a) \(\frac{200{,}000\times 50}{10^9} = \frac{10^7}{10^9} = \mathbf{0.01\text{ ETH}}\)；<br>
+                (b) \(\frac{150{,}000\times 50}{10^9} = \frac{7.5\times 10^6}{10^9} = \mathbf{0.0075\text{ ETH}}\)；<br>
+                (c) \(\frac{(200{,}000-150{,}000)\times 50}{10^9} = \frac{2.5\times 10^6}{10^9} = \mathbf{0.0025\text{ ETH}}\)。</li>
+              <li>(3) 抛出 <code>Out of Gas</code> 异常立刻中止 \(\rightarrow\) <strong>所有状态改变全部回滚（不会保存）</strong> \(\rightarrow\) <strong>但已消耗的 Gas 对应的 ETH 照扣不退</strong>！</li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> Because Ethereum is Turing-complete, smart contracts could enter infinite loops or waste network computation. Gas is necessary to: (i) <strong>prevent infinite loops and DoS/spam attacks</strong> by capping computation per transaction, and (ii) <strong>measure computational/storage cost and incentivize miners/validators</strong> to process transactions.</p>
+              <p><strong>(2)</strong><br>
+              (a) Maximum fee \(= 200{,}000 \times 50\text{ Gwei} = 10{,}000{,}000\text{ Gwei} = \mathbf{0.01\text{ ETH}}\).<br>
+              (b) Actual fee \(= 150{,}000 \times 50\text{ Gwei} = 7{,}500{,}000\text{ Gwei} = \mathbf{0.0075\text{ ETH}}\).<br>
+              (c) Refunded fee \(= (200{,}000 - 150{,}000) \times 50\text{ Gwei} = 2{,}500{,}000\text{ Gwei} = \mathbf{0.0025\text{ ETH}}\).</p>
+              <p style="margin-bottom:0;"><strong>(3)</strong> When execution runs out of gas, the EVM throws an <strong>"Out of Gas" exception</strong> and immediately halts execution. All Ether spent on the consumed gas is <strong>paid as a transaction fee to the miner/validator and is NOT refunded</strong>.<br>
+              <strong>No</strong>, the contract state changes will <strong>not be saved</strong>. Due to transaction atomicity, all state changes are completely <strong>reverted (rolled back)</strong> to the state prior to the transaction.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 9 分）</div>
+              <ul>
+                <li>(1) 防死循环/DoS（1 分）+ 计量算力/激励矿工（1 分）。</li>
+                <li>(2) 0.01 ETH（1 分）、0.0075 ETH（1 分）、0.0025 ETH（1 分）。</li>
+                <li>(3) 抛出 Out of Gas 异常且 Gas 费不退（2 分）；明确回答 No，状态完全回滚（2 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2025 Q23 -->
+      <article id="y2025-q23" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2025 Q23 · 8 分</span>
+          <span class="qa-title-text">Bitcoin Transaction Reading（比特币真实交易看图 6 连问）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-23"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Please refer to the Bitcoin transaction in Figures 1 and 2:<br>
+              (1) What is the transaction fee in this transaction? [1 mark]<br>
+              (2) What is the block height? [1 mark]<br>
+              (3) How many blocks confirm this transaction? [1 mark]<br>
+              (4) How many inputs and outputs are there? [1 mark]<br>
+              (5) Are the BTCs in inputs equal to BTCs in outputs? Give your reasons. [2 marks]<br>
+              (6) Currently, is the second output (#1) in the UTXO pool? Show your reasons. [2 marks]
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 请结合图 1 与图 2 回答：(1) 交易手续费是多少？(2) 区块高度？(3) 多少个区块确认了该交易？(4) 有几个输入和几个输出？(5) 输入的 BTC 等于输出的 BTC 吗？说明原因。(6) 目前第二个输出（#1）在 UTXO 池里吗？说明原因。</div>
+          </div>
+          <figure class="exam-figure">
+            <img src="assets/img/exam2025_q23.png" alt="2025 Q23 Bitcoin Transaction Figures 1 and 2">
+            <figcaption>2025/26 Sem I · Q23 原卷附图（Figures 1 &amp; 2）</figcaption>
+          </figure>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 核对小数到第 8 位）</h4>
+            <p>输入总额：\(5.34200381\) BTC；输出总额：\(0.02975740 + 5.31223777 = 5.34199517\) BTC；两者差额恰好等于 \(5.34200381 - 5.34199517 = \mathbf{0.00000864\text{ BTC}}\)，与 Figure 1 的 <code>TRANSACTION FEES</code> 一字不差！而看右侧输出 #1 底部 <code>SPENDING TX</code> 显示 <code>Spent by c175cd... in block #925057</code>，说明已经被花掉了，所以<strong>不在 UTXO 池里</strong>！（注意输出 #0 写的是 <code>Unspent</code>，如果题问 #0 才答 Yes！）</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p style="margin-bottom:0;">
+                <strong>(1)</strong> The transaction fee is <strong>0.00000864 BTC</strong> (6.16 sat/vB).<br>
+                <strong>(2)</strong> The block height is <strong>925048</strong>.<br>
+                <strong>(3)</strong> <strong>40</strong> blocks confirm this transaction (40 Confirmations).<br>
+                <strong>(4)</strong> There is <strong>1 input</strong> (#0) and <strong>2 outputs</strong> (#0 and #1).<br>
+                <strong>(5)</strong> <strong>No.</strong> The total input is \(5.34200381\text{ BTC}\), while the sum of outputs is \(0.02975740 + 5.31223777 = 5.34199517\text{ BTC}\). The difference (\(0.00000864\text{ BTC}\)) is paid as the <strong>transaction fee</strong> to the miner who included this transaction in the block.<br>
+                <strong>(6)</strong> <strong>No.</strong> The second output (#1) is <strong>not</strong> in the UTXO pool because its <code>SPENDING TX</code> field explicitly shows that it has already been <strong>Spent</strong> (unlocked by transaction <code>c175cd...</code> in block #925057). Only unspent outputs remain in the UTXO pool.
+              </p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 8 分）</div>
+              <ul>
+                <li>(1)–(4) 每问 1 分，数字精准抄对即满分。</li>
+                <li>(5) 答 No（0.5 分）+ 算清差额属于付给矿工的手续费（1.5 分）。</li>
+                <li>(6) 答 No（0.5 分）+ 指出该输出显示 Spent（已被块 #925057 中的交易花掉）不再属于未花费输出（1.5 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2025 Q24 -->
+      <article id="y2025-q24" class="qa-card searchable" data-paper="y2025">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2025 Q24 · 12 分</span>
+          <span class="qa-title-text">Stablecoins and MakerDAO（三类稳定币对比 + MakerDAO 生命周期与精算）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2025-24"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              (1) Compare the three main types of stablecoins: Fiat-backed, Crypto-backed, and Algorithmic stablecoins. For each type, explain the key mechanism used to maintain price stability. [6 marks: 2 marks each]<br>
+              (2) Alice has 3 ETH in her wallet and wants to generate DAI using the MakerDAO system. Assume the current price of ETH is $2,000, and the minimum collateralization ratio is 160%. Please describe the complete lifecycle of her transaction, from depositing ETH to repaying the debt and reclaiming the ETH. (Note: In your description, calculate the maximum DAI she can mint) [6 marks]
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong><br>
+              (1) 对比三大主要稳定币类型：法币抵押型、加密资产抵押型、算法稳定币；对每一种解释其维持价格稳定的核心机制。[6 分：每种 2 分]<br>
+              (2) Alice 钱包里有 3 ETH，想用 MakerDAO 生成 DAI。设当前 ETH 价格 $2,000，最低抵押率 160%。请描述她从存入 ETH 到还债赎回 ETH 的完整生命周期（并在描述中计算出她最多能铸造多少 DAI）。[6 分]
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 验算通过）</h4>
+            <p>第 (1) 问严格按“抵押物/储备 + 稳价机制 + 代表例子”三件套写满 3 类；第 (2) 问核心计算：抵押总价值 \(= 3 \times \$2{,}000 = \$6{,}000\)，最低抵押率 \(160\% = 1.6\)，所以最大可铸 DAI \(= \$6{,}000 / 1.6 = \mathbf{3{,}750\text{ DAI}}\)。完整生命周期别漏写：开 Vault \(\rightarrow\) 锁 3 ETH \(\rightarrow\) 铸 DAI（提一句实务常少铸防清算）\(\rightarrow\) 预言机监控与稳定费（Stability Fee）\(\rightarrow\) 归还 DAI + 稳定费并<strong>销毁（Burn）DAI</strong> \(\rightarrow\) 取回 3 ETH 关闭 Vault！</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1) Comparison of Three Stablecoin Types:</strong><br>
+              • <strong>Fiat-backed Stablecoins (e.g., USDT, USDC):</strong> Backed 1:1 (100%) by off-chain fiat currency reserves held by a centralized issuer in regulated banks/custodians. Stability is maintained through centralized minting/redemption and arbitrage (minting at $1 to sell when price &gt; $1; buying below $1 to redeem for $1 fiat), supported by reserve audits.<br>
+              • <strong>Crypto-backed Stablecoins (e.g., DAI / MakerDAO):</strong> Backed on-chain by cryptocurrencies locked in decentralized smart contract Vaults (CDPs). Because crypto assets are volatile, stability is maintained via <strong>overcollateralization</strong> (e.g., 150%–160%), price oracles, automated <strong>liquidation auctions</strong> when collateral falls below the threshold, and governance-adjusted stability fees / DSR.<br>
+              • <strong>Algorithmic Stablecoins (e.g., AMPL, UST/LUNA):</strong> Under-collateralized (no full external reserve); stability relies on algorithmic supply-and-demand adjustments and market incentives (expanding supply when price &gt; $1 and contracting/burning supply when price &lt; $1 via rebase or dual-token mint/burn arbitrage). Highly vulnerable to loss of confidence and a death spiral.</p>
+              <p style="margin-bottom:0;"><strong>(2) Alice's Complete MakerDAO Lifecycle:</strong><br>
+              1. <strong>Connect &amp; Open Vault:</strong> Alice connects her wallet to MakerDAO (e.g., Oasis) and opens an ETH Vault smart contract.<br>
+              2. <strong>Deposit Collateral:</strong> Alice deposits and locks <strong>3 ETH</strong> into the Vault. Total collateral value \(= 3 \times \$2{,}000 = \mathbf{\$6{,}000}\).<br>
+              3. <strong>Calculate Limit &amp; Mint DAI:</strong> With a 160% minimum collateralization ratio, the maximum DAI she can mint is:<br>
+              $$\text{Max DAI} = \frac{\$6{,}000}{160\%} = \frac{\$6{,}000}{1.6} = \mathbf{3{,}750\text{ DAI}}$$<br>
+              Alice mints up to 3,750 DAI (in practice she should mint slightly less to maintain a safety buffer against ETH price drops and avoid liquidation). The Vault records her DAI debt.<br>
+              4. <strong>Use DAI &amp; Risk Monitoring:</strong> Alice uses her DAI freely while the protocol accrues a <strong>stability fee (interest)</strong> and monitors her collateral ratio via price oracles (if ETH falls so her ratio drops below 160%, Keepers can liquidate her Vault).<br>
+              5. <strong>Repay Debt &amp; Burn DAI:</strong> When ready to reclaim her ETH, Alice sends the borrowed DAI <strong>plus the accrued stability fee</strong> back to the Vault. The smart contract <strong>burns</strong> the repaid DAI, clearing her debt.<br>
+              6. <strong>Reclaim Collateral:</strong> With zero debt remaining, Alice withdraws her <strong>3 ETH</strong> from the Vault back into her wallet.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 12 分）</div>
+              <ul>
+                <li>(1) 三类稳定币各 2 分（必须说清背后资产模式 + 维持 $1 锚定的机制）。</li>
+                <li>(2) 算对总抵押价值 $6,000 与最大 DAI = 3,750 DAI（2 分）；写清开 Vault 存 ETH → 铸 DAI → 稳定费/清算监控 → 还 DAI+稳定费销毁 → 取回 ETH 全流程（4 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================
+           PAPER 2: 2024/2025 SEMESTER I (13 Dec 2024, Prof. XIAO Bin)
+           ================================================================ -->
+      <div class="paper-banner" data-paper-item="y2024">
+        <h2>📄 试卷二：2024/2025 Semester I（2024年12月13日 · Prof. XIAO Bin）</h2>
+        <p>闭卷 · 2 小时 · 完整 9 道大题（Q1–Q9，无缺页；覆盖 SET/3-D、欧拉函数证明、RSA 盲签名、DH 原根、终局性、nBits、Casper、BTC 交易看图）</p>
+      </div>
+
+      <!-- 2024 Q1 -->
+      <article id="y2024-q1" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2024 Q1 · 10 分</span>
+          <span class="qa-title-text">SET and 3D Secure Protocols（SET 参与方、认证流程与 3-D 对比）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-1"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> In the e-payment protocol, we have both the SET and 3D Secure protocol.<br>
+              (1) Please name 5 essential participants in the SET architecture.<br>
+              (2) In the SET protocol, which participant will authenticate the payment request from a user? Using TWO sentences to briefly illustrate the authentication process.<br>
+              (3) What is the main difference between SET and 3D Secure protocols for the authentication process?
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 电子支付协议包含 SET 与 3D Secure：<br>
+              (1) 写出 SET 架构中的 5 个核心参与者；<br>
+              (2) 在 SET 协议中，哪个参与者负责认证用户的支付请求？用两句话简述认证过程；<br>
+              (3) SET 与 3D Secure 在认证过程上的主要区别是什么？
+            </div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <ul>
+              <li>(1) L1 Slide 14 列出 5 个（Cardholder、Issuer、Merchant、Acquirer、CA），L5 Slide 4 加上 Payment Gateway 共 6 个；写出这 5 个（并顺带括号提一下 Payment Gateway）绝不会丢分！</li>
+              <li>(2) 注意问的是“支付请求（payment request / PI）”谁来认证：<strong>Payment Gateway（支付网关，连同背后的发卡行 Issuer）</strong>！两句话讲清：① 持卡人用自己私钥对订单与支付摘要做双重签名并附带 CA 证书；② 支付网关用持卡人证书里的公钥验证双重签名、核对 PI 与商户发来的 \(H(\text{OI})\) 及 TransID 一致性，再经银行专网向发卡行请求授权。</li>
+              <li>(3) 最大差异：SET 要求<strong>所有参与者（包括持卡人）都必须向 CA 申请安装数字证书</strong>并用私钥做双重签名；而 3D Secure <strong>不需要持卡人装数字证书</strong>，改为在 SSL/TLS 下由发卡行 <strong>ACS 弹窗直接通过密码 / PIN / 短信 OTP / 生物识别</strong>完成认证并签发 CAVV！</li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> Five essential participants in SET are: <strong>(i) Cardholder (Customer), (ii) Merchant, (iii) Issuer (Cardholder's bank), (iv) Acquirer (Merchant's bank), and (v) Certification Authority (CA)</strong> (plus the <strong>Payment Gateway</strong> bridging the Internet and bank network).</p>
+              <p><strong>(2)</strong> The <strong>Payment Gateway</strong> (together with the cardholder's <strong>Issuer bank</strong>) authenticates the payment request.<br>
+              <em>Sentence 1:</em> The cardholder attaches their CA-issued digital certificate and signs the combined digest of the Order Information (OI) and Payment Instructions (PI) using their private key to form a dual signature.<br>
+              <em>Sentence 2:</em> The Payment Gateway verifies the cardholder's certificate and dual signature using the cardholder's public key, decrypts the PI, verifies consistency (matching TransID), and forwards the authorization request to the issuer bank over the secure bank network.</p>
+              <p style="margin-bottom:0;"><strong>(3)</strong> <strong>SET</strong> relies on a dedicated PKI where <strong>every participant—including the cardholder—must obtain digital certificates from a CA</strong> and authenticate via public-key digital signatures (dual signature). In contrast, <strong>3-D Secure</strong> does <strong>not require cardholders to hold digital certificates</strong>; instead, it uses existing SSL/TLS channels where the issuer's <strong>Access Control Server (ACS)</strong> directly authenticates the cardholder via a password/PIN, OTP, or biometrics and returns a signed CAVV to the merchant.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 10 分）</div>
+              <ul>
+                <li>(1) 5 个参与者各 0.5–1 分（3 分）。</li>
+                <li>(2) 答出 Payment Gateway / Issuer（1 分）+ 两句话涵盖证书/双签验证与授权（2 分）。</li>
+                <li>(3) 精准对比“全员 CA 证书+双签” vs “免持卡人证书 + SSL/TLS + ACS 验 PIN/OTP + CAVV”（4 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2024 Q2 -->
+      <article id="y2024-q2" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2024 Q2 · 6 分</span>
+          <span class="qa-title-text">SET Symmetric &amp; Asymmetric Encryption（SET 混合加密 / 数字信封）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-2"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> The SET protocol defines how to achieve message security and privacy in the online e-payment. Are both symmetric and asymmetric encryption used in the communications between different parties? If yes, show how they are implemented. Otherwise, show the implementation of either one.</div>
+            <div class="q-zh"><strong>【中文翻译】</strong> SET 协议定义了在线电子支付中如何实现消息安全与隐私。各方通信中是否同时使用了对称加密和非对称加密？如果是，请说明它们如何实现；否则请说明其中一种的实现。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <p><strong>答案：Yes！</strong>对应 L5 Slide 8 &amp; 9 的<strong>数字信封（Digital Envelope）</strong>！核心拆三步：① <strong>非对称（私钥）做签名</strong>：发送方对消息哈希用自己私钥加密得到数字签名；② <strong>对称加密（如一次性随机 DES 密钥）加密大块正文</strong>：把明文与签名打包用随机对称密钥加密（速度快）；③ <strong>非对称（接收方公钥 + OAEP）加密该对称密钥</strong>制成“数字信封”一并发送！接收方用自己私钥拆信封拿到对称密钥，解开正文，再用发送方公钥验签。</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p style="margin-bottom:0;"><strong>Yes</strong>, SET uses <strong>both symmetric and asymmetric encryption</strong> together (via the <strong>Digital Envelope</strong> mechanism):<br>
+              1. <strong>Asymmetric encryption (Digital Signature):</strong> The sender computes the hash digest of the message and encrypts (signs) the digest using the <strong>sender's private key</strong> to ensure authentication and integrity.<br>
+              2. <strong>Symmetric encryption (Bulk Confidentiality):</strong> For each message, the sender generates a fresh random one-time <strong>symmetric key</strong> (e.g., DES) and uses it to encrypt the plaintext message concatenated with the digital signature (efficient for large payloads).<br>
+              3. <strong>Asymmetric encryption (Digital Envelope for Key Exchange):</strong> The one-time symmetric key is encrypted (with OAEP padding) using the <strong>receiver's public key</strong> to form a digital envelope, which is sent alongside the ciphertext.<br>
+              <em>Decryption:</em> The receiver decrypts the digital envelope with its private key to recover the symmetric key, decrypts the message and signature, and verifies the signature using the sender's public key.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 6 分）</div>
+              <ul>
+                <li>明确回答 Yes（1 分）；说明对称加密用于加密消息正文+签名（2 分）；说明非对称加密既用于发送方私钥签名，也用于接收方公钥加密一次性对称密钥构成数字信封（3 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2024 Q3 -->
+      <article id="y2024-q3" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2024 Q3 · 12 分</span>
+          <span class="qa-title-text">Euler's Totient Function \(\varphi(n)\)（欧拉函数定义、证明与计算）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-3"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Given the Euler's Totient Function \(\varphi(n)\), answer the following questions:<br>
+              (1) What is the meaning of \(\varphi(n)\) for a positive integer \(n\)?<br>
+              (2) Prove that \(\varphi(p\cdot q) = (p-1)(q-1)\) for two prime numbers \(p\) and \(q\).<br>
+              (3) Calculate \(\varphi(37)\), \(\varphi(38)\), and \(\varphi(39)\).
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 给定欧拉函数 \(\varphi(n)\)：(1) 说明其对正整数 \(n\) 的含义；(2) 证明对两个不同素数 \(p,q\) 有 \(\varphi(pq)=(p-1)(q-1)\)；(3) 计算 \(\varphi(37), \varphi(38), \varphi(39)\)。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 验算通过）</h4>
+            <p>(1) \(\varphi(n)\) 表示小于 \(n\) 且与 \(n\) 互素（\(\gcd(a,n)=1\)）的正整数个数。(2) 集合 \(\{1, 2, \dots, pq-1\}\) 共 \(pq-1\) 个数；其中不互素的只有 \(p\) 的倍数 \(\{p, 2p, \dots, (q-1)p\}\)（共 \(q-1\) 个）和 \(q\) 的倍数 \(\{q, 2q, \dots, (p-1)q\}\)（共 \(p-1\) 个）；因为 \(p\neq q\) 为素数，两者在小于 \(pq\) 范围内绝无交集，相减即得 \((pq-1)-(q-1)-(p-1) = (p-1)(q-1)\)！(3) \(37\) 为素数 \(\Rightarrow 36\)；\(38=2\times 19 \Rightarrow 1\times 18=18\)；\(39=3\times 13 \Rightarrow 2\times 12=24\)。</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> For a positive integer \(n\), Euler's totient function \(\varphi(n)\) is defined as the <strong>number of positive integers less than \(n\) that are relatively prime (coprime) to \(n\)</strong>, i.e., \(|\{a \in \mathbb{Z} : 1 \le a &lt; n,\ \gcd(a, n) = 1\}|\) (with \(\varphi(1)=1\)).</p>
+              <p><strong>(2) Proof</strong> (assuming distinct primes \(p \neq q\)):<br>
+              Consider the set of positive integers less than \(pq\): \(S = \{1, 2, \dots, pq - 1\}\), which has \(pq - 1\) elements.<br>
+              An integer in \(S\) is <em>not</em> coprime to \(pq\) if and only if it is divisible by \(p\) or \(q\):<br>
+              • Multiples of \(p\) in \(S\): \(\{p, 2p, \dots, (q-1)p\}\) — exactly \(q - 1\) integers.<br>
+              • Multiples of \(q\) in \(S\): \(\{q, 2q, \dots, (p-1)q\}\) — exactly \(p - 1\) integers.<br>
+              Since \(p\) and \(q\) are distinct primes, \(\text{lcm}(p, q) = pq\), so these two sets have no overlap inside \(S\). Subtracting them from \(|S|\):<br>
+              $$\varphi(pq) = (pq - 1) - (q - 1) - (p - 1) = pq - p - q + 1 = (p - 1)(q - 1). \quad \blacksquare$$</p>
+              <p style="margin-bottom:0;"><strong>(3)</strong><br>
+              • \(\varphi(37) = 37 - 1 = \mathbf{36}\) (since 37 is prime).<br>
+              • \(\varphi(38) = \varphi(2 \times 19) = (2-1)(19-1) = 1 \times 18 = \mathbf{18}\).<br>
+              • \(\varphi(39) = \varphi(3 \times 13) = (3-1)(13-1) = 2 \times 12 = \mathbf{24}\).</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 12 分）</div>
+              <ul>
+                <li>(1) 准确写出定义（2 分）；(2) 列出总数、两类倍数个数、无交集并整理出 \((p-1)(q-1)\)（4 分）；(3) 三个结果 36, 18, 24 各 2 分（6 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2024 Q4 -->
+      <article id="y2024-q4" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2024 Q4 · 14 分</span>
+          <span class="qa-title-text">RSA Blind Signature（Chaum 盲签名完整四步计算）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-4"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Suppose the blind signature with \(p=7,\ q=17,\ M=22\) in the RSA algorithm. You can choose the public key \(e\) and blinding factor \(k\). Show your steps (direct answer has 0 points):<br>
+              (a) Choose a valid \(e\) and use the extended Euclidean algorithm to calculate the private key \(d\) for the signer.<br>
+              (b) Choose a valid blinding factor \(k\) and calculate the blinded message sent to the signer.<br>
+              (c) What is the signed blinded message back to the sender?<br>
+              (d) How does the sender unblind the message and what is the result?
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 设 RSA 盲签名中 \(p=7,\ q=17,\ M=22\)，自选公钥 \(e\) 与盲化因子 \(k\)，必须写出过程（直接给答案 0 分）：(a) 选合法 \(e\) 并用扩展欧几里得求私钥 \(d\)；(b) 选合法盲化因子 \(k\) 并算盲化消息；(c) 签名者发回的签名盲化消息是多少？(d) 发送方如何去盲，最终结果是什么？</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 验算 100% 精准）</h4>
+            <div class="table-wrap">
+              <table class="step-table">
+                <thead><tr><th>左栏：数学步骤（选最省力参数 \(e=5,\ k=3\)）</th><th>右栏：大白话与手算技巧</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>(a)</strong> \(n = 7\times 17 = 119\)，\(\varphi(n) = 6\times 16 = 96\)。<br>选 \(e = 5\)（因 \(\gcd(5, 96) = 1\)）。<br>扩展欧几里得：\(96 = 19\times 5 + 1 \Rightarrow 1 = 96 - 19\times 5\)<br>\(\Rightarrow d = -19 \bmod 96 = 96 - 19 = \mathbf{77}\)。</td><td>\(e=5\) 是最小合法值，扩展欧几里得一步就余 1！验算：\(5\times 77 = 385 = 4\times 96 + 1\) ✓</td></tr>
+                  <tr><td><strong>(b)</strong> 选 \(k = 3\)（验证 \(\gcd(3, 119) = 1\) ✓）。<br>\(k^e \bmod n = 3^5 \bmod 119 = 243 = 2\times 119 + 5 \equiv 5\)<br>\(m' = M \cdot k^e \bmod 119 = 22 \times 5 \bmod 119 = \mathbf{110}\)。</td><td>选 \(k=3\) 特别香：\(3^5=243\equiv 5\pmod{119}\)，乘以 22 刚好 110，连模都不用取！</td></tr>
+                  <tr><td><strong>(c)</strong> 计算 \(s' = (m')^d \bmod 119 = 110^{77} \bmod 119\)：<br>利用 \(110 \equiv -9 \pmod{119}\)，且 \(77 = 64 + 8 + 4 + 1\)：<br>\((-9)^1 \equiv -9 \equiv 110\)<br>\((-9)^2 = 81\)<br>\((-9)^4 \equiv 81^2 = 6561 = 55\times 119 + 16 \equiv 16\)<br>\((-9)^8 \equiv 16^2 = 256 = 2\times 119 + 18 \equiv 18\)<br>\((-9)^{16} \equiv 18^2 = 324 = 2\times 119 + 86 \equiv 86 \equiv -33\)<br>\((-9)^{32} \equiv (-33)^2 = 1089 = 9\times 119 + 18 \equiv 18\)<br>\((-9)^{64} \equiv 18^2 \equiv 86\)<br>合并：\(s' \equiv 86 \times 18 \times 16 \times (-9) \pmod{119}\)：<br>\(86\times 18 = 1548 \equiv 1\)；\(16\times(-9) = -144 \equiv -144 + 238 = \mathbf{94}\)！</td><td>🔥 看看多奇妙！\((-9)^{32}\) 竟然循环回 18，而 \(86\times 18 = 1548 = 13\times 119 + 1 \equiv 1\pmod{119}\)！<br>瞬间化成 \(1 \times (-144) \bmod 119 = 94\)！</td></tr>
+                  <tr><td><strong>(d)</strong> 求 \(k^{-1} = 3^{-1} \bmod 119\)：<br>\(119 = 39\times 3 + 2\)；\(3 = 1\times 2 + 1\)<br>回代：\(1 = 3 - (119 - 39\times 3) = 40\times 3 - 119 \Rightarrow k^{-1} = \mathbf{40}\)<br>去盲：\(s = s'\cdot k^{-1} \bmod 119 = 94\times 40 = 3760 = 31\times 119 + 71 \equiv \mathbf{71}\)<br><strong>验算</strong>：\(71^5 \bmod 119 = 22 = M\) ✓！</td><td>注意：去盲的逆元是在 <strong>\(\bmod\ n = 119\)</strong> 下求！算得 \(s=71\)，与直接算 \(22^{77}\bmod 119=71\) 100% 吻合！</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(a)</strong> \(n = p\cdot q = 7\times 17 = 119\), \(\varphi(n) = (7-1)(17-1) = 96\).<br>
+              Choose \(e = 5\) (valid since \(\gcd(5, 96) = 1\)). By the extended Euclidean algorithm: \(96 = 19\times 5 + 1 \Rightarrow 1 = 96 - 19\times 5\), so \(d \equiv -19 \equiv \mathbf{77} \pmod{96}\).</p>
+              <p><strong>(b)</strong> Choose blinding factor \(k = 3\) (valid since \(1 &lt; 3 &lt; 119\) and \(\gcd(3, 119) = 1\)).<br>
+              Blinded message: \(m' = M \cdot k^e \bmod n = 22 \times 3^5 \bmod 119 = 22 \times (243 \bmod 119) = 22 \times 5 = \mathbf{110}\).</p>
+              <p><strong>(c)</strong> The signer signs \(m'\) using private key \(d=77\):<br>
+              \(s' = (m')^d \bmod n = 110^{77} \equiv (-9)^{64+8+4+1} \pmod{119}\).<br>
+              Computing powers mod 119: \((-9)^2 = 81,\ (-9)^4 \equiv 16,\ (-9)^8 \equiv 18,\ (-9)^{16} \equiv 86,\ (-9)^{32} \equiv 18,\ (-9)^{64} \equiv 86\).<br>
+              Thus \(s' \equiv 86\times 18\times 16\times (-9) \equiv 1\times (-144) \equiv \mathbf{94} \pmod{119}\).</p>
+              <p style="margin-bottom:0;"><strong>(d)</strong> The sender unblinds by multiplying \(s'\) by \(k^{-1}\bmod n\).<br>
+              Finding \(3^{-1}\bmod 119\): \(119 = 39\times 3 + 2,\ 3 = 1\times 2 + 1 \Rightarrow 1 = 40\times 3 - 119 \Rightarrow k^{-1} = 40\).<br>
+              Unblinded signature: \(s = s' \cdot k^{-1} \bmod 119 = 94 \times 40 \bmod 119 = 3760 \bmod 119 = \mathbf{71}\).<br>
+              <em>Verification:</em> \(s^e \bmod 119 = 71^5 \bmod 119 = 22 = M\), confirming \(s = 71\) is the valid RSA signature on \(M=22\).</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 14 分）</div>
+              <ul>
+                <li>(a) \(n, \varphi(n)\), 合法 \(e\) 与扩展欧几里得求 \(d\)（4 分）；(b) 合法 \(k\) 与 \(m'=Mk^e\bmod n\)（3 分）；(c) 快速幂求 \(s'=(m')^d\bmod n\)（4 分）；(d) 求 \(k^{-1}\bmod n\) 并算 \(s=s'k^{-1}\bmod n\)（3 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2024 Q5 -->
+      <article id="y2024-q5" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2024 Q5 · 13 分</span>
+          <span class="qa-title-text">Diffie–Hellman, Primitive Root &amp; Brute-Force Attack（原根判定 + DH + 暴力破解）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-5"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              (1) What is the security function provided by the Diffie-Hellman algorithm?<br>
+              (2) Given the prime number \(p=19\), we cannot choose \(g=5\) because it is not a primitive root. Show your reason why it is not a primitive root.<br>
+              (3) Choose \(g=13\). Alice and Bob select private values \(a=8\) and \(b=12\), respectively. What are the key exchange process and the common secret key \(k\)?<br>
+              (4) How can an attacker use the brute force attack to get the common secret key \(k\)? Illustrate such an attack process.
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> (1) DH 算法提供什么安全功能？(2) 素数 \(p=19\)，证明为什么不能选 \(g=5\)（不是原根）；(3) 选 \(g=13\)，\(a=8, b=12\)，写出密钥交换过程和共享密钥 \(k\)；(4) 攻击者如何用暴力破解得到共享密钥 \(k\)？说明攻击步骤。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 验算通过）</h4>
+            <ul>
+              <li><strong>(1)</strong> 安全功能：在<strong>不安全公开信道上实现安全的密钥交换（Key Exchange）</strong>，协商出一个共享对称会话密钥。</li>
+              <li><strong>(2) 证明 \(g=5\) 不是 mod 19 的原根</strong>：原根要求 \(5^i \bmod 19\)（\(i=1\dots 18\)）必须生成全部 \(p-1=18\) 个非零余数（即阶为 18）。但逐次算幂：\(5^1=5,\ 5^2=6,\ 5^3=11,\ 5^4=17,\ 5^5=9,\ 5^6=7,\ 5^7=16,\ 5^8=4,\ \mathbf{5^9 \equiv 1 \pmod{19}}\)！才到 9 次方就提前回到 1 了，后面全重复，只能生成 9 个元素，无法生成整个 \(\mathbb{Z}_{19}^*\)，所以不是原根！</li>
+              <li><strong>(3) 计算 \(g=13,\ p=19,\ a=8,\ b=12\)</strong>：<br>
+                • \(13^1=13\)；\(13^2=169 = 8\times 19 + 17 \equiv 17 \equiv -2\)；\(13^4 \equiv (-2)^2 = 4\)；\(13^8 \equiv 4^2 = \mathbf{16}\) \(\Rightarrow\) Alice 发 \(A = \mathbf{16}\)；<br>
+                • \(B = 13^{12} = 13^8\cdot 13^4 \equiv 16\times 4 = 64 = 3\times 19 + 7 \equiv \mathbf{7}\) \(\Rightarrow\) Bob 发 \(B = \mathbf{7}\)；<br>
+                • 共享密钥：Alice 算 \(k = B^a = 7^8 \bmod 19\)（\(7^2=49\equiv 11,\ 7^4\equiv 121\equiv 7,\ 7^8\equiv 49\equiv \mathbf{11}\)）；Bob 算 \(k = A^b = 16^{12} \equiv (-3)^{12} \pmod{19}\)（\((-3)^3=-27\equiv 11,\ (-3)^6\equiv 121\equiv 7,\ (-3)^{12}\equiv 49\equiv \mathbf{11}\)）。双方均得 \(k = \mathbf{11}\) ✓！</li>
+              <li><strong>(4) 暴力攻击（求解离散对数 DLP）</strong>：窃听者截获公开的 \(p, g, A, B\)，遍历枚举所有可能私钥 \(a' = 1, 2, \dots, p-2\)，逐一计算 \(g^{a'}\bmod p\) 直到等于 \(A\)（如本例试到 \(a'=8\) 命中 \(13^8\equiv 16\)）；拿到 \(a\) 后立刻算出 \(k = B^a \bmod p = 7^8\bmod 19 = 11\)！</li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> Diffie-Hellman provides secure <strong>key exchange</strong>: it enables two parties to establish a shared symmetric secret key over an insecure public channel.</p>
+              <p><strong>(2)</strong> For \(g=5\) to be a primitive root modulo \(p=19\), its powers \(5^1, 5^2, \dots, 5^{18} \bmod 19\) must generate all 18 elements of \(\mathbb{Z}_{19}^*\) (i.e., its order must be 18). However, computing powers mod 19:<br>
+              \(5^1=5,\ 5^2=6,\ 5^3=11,\ 5^4=17,\ 5^5=9,\ 5^6=7,\ 5^7=16,\ 5^8=4,\ \mathbf{5^9 \equiv 1 \pmod{19}}\).<br>
+              Since \(5^9 \equiv 1 \pmod{19}\), the powers repeat with period 9 and generate only 9 distinct elements (a proper subgroup), failing to cover \(\mathbb{Z}_{19}^*\). Hence \(5\) is not a primitive root mod 19.</p>
+              <p><strong>(3)</strong> With \(p=19,\ g=13,\ a=8,\ b=12\):<br>
+              • Alice computes and sends \(A = 13^8 \bmod 19\): \(13^2=169\equiv 17\equiv -2,\ 13^4\equiv 4,\ A=13^8\equiv \mathbf{16}\).<br>
+              • Bob computes and sends \(B = 13^{12} \bmod 19 = 13^8\cdot 13^4 \equiv 16\times 4 = 64 \equiv \mathbf{7}\).<br>
+              • Alice computes \(k = B^a \bmod 19 = 7^8 \bmod 19\): \(7^2\equiv 11,\ 7^4\equiv 121\equiv 7,\ k=7^8\equiv \mathbf{11}\).<br>
+              • Bob computes \(k = A^b \bmod 19 = 16^{12}\equiv (-3)^{12}\equiv ((-3)^3)^4 \equiv 11^4 \equiv 7^2 \equiv \mathbf{11}\).<br>
+              The common secret key is \(k = \mathbf{11}\).</p>
+              <p style="margin-bottom:0;"><strong>(4)</strong> An eavesdropper knows the public values \((p, g, A, B)\). To launch a brute-force attack (solving the Discrete Logarithm Problem), the attacker tests \(x = 1, 2, \dots, p-2\) sequentially by computing \(g^x \bmod p\) until finding \(x\) such that \(g^x \equiv A \pmod p\) (here finding \(x = a = 8\) since \(13^8 \equiv 16 \pmod{19}\)). Once \(a\) is recovered, the attacker computes the shared secret key \(k = B^a \bmod p = 7^8 \bmod 19 = 11\).</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 13 分）</div>
+              <ul>
+                <li>(1) Key exchange（2 分）；(2) 算到 \(5^9\equiv 1\) 说明仅生成 9 个元素非 18 个（3 分）；(3) \(A=16, B=7, k=11\) 过程完整（5 分）；(4) 枚举求 \(a\) 再算 \(B^a\bmod p\)（3 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2024 Q6 -->
+      <article id="y2024-q6" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2024 Q6 · 8 分</span>
+          <span class="qa-title-text">Transaction Confirmation Finality: Bitcoin vs. Ethereum（6 确认 vs 2 Epochs）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-6"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Show your reasons:<br>
+              (1) Will a transaction be regarded to be successfully executed in a main-chain confirmed block in the Bitcoin, e.g., after 6 confirmations?<br>
+              (2) Will a transaction be regarded to be successfully executed in a main-chain confirmed block in the Ethereum, e.g., after 2 Epochs or even longer?
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 给出理由：(1) 比特币中一笔交易在主链确认块里（如经过 6 个确认后）是否就一定被视为成功执行？(2) 以太坊中一笔交易在主链确认块里（如经过 2 个 Epoch 甚至更久后）是否就一定被视为成功执行？</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（防审题陷阱！）</h4>
+            <p>🔥 <strong>这道题的精髓在于区分“被打包上链（Confirmed）” vs “合约逻辑真正成功执行”以及“概率终局性 vs 确定性终局性”！</strong><br>
+            • <strong>(1) 比特币：Yes（在实践上极高概率视为成功）</strong>！原因：比特币在交易被打包进区块前，节点会先校验脚本/签名/双花（合法交易才能进块，不会像以太坊那样把失败回滚的交易也记进块里）；且比特币采用 <strong>概率终局性（Probabilistic Finality）</strong>，经过 6 个确认（约 1 小时）后，除非攻击者拥有接近或超过 51% 算力，否则被更长链重组逆转的概率趋近于 0。<br>
+            • <strong>(2) 以太坊：Not necessarily（不一定！）</strong>！虽然以太坊 PoS（Casper FFG）经过 2 个 Epoch（约 12.8 分钟）后区块达到<strong>经济终局性（Finalized）</strong>极难被回滚，<strong>但是以太坊会把执行失败（如 Out of Gas 或 <code>require()</code> 触发 revert）的交易同样打包记录进主链区块中（Status = Failed）</strong>！因此即使区块经过 2 个 Epoch 最终确定，交易本身仍可能是“上链但状态回滚（执行失败）”，必须看交易回执 Status 是否为 Success！（此外若网络无法凑齐 2/3 验证者投票，也可能延迟最终确定）。</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1) Bitcoin: Yes (in practice, with overwhelming probability).</strong><br>
+              First, Bitcoin nodes validate every transaction's scripts, signatures, and UTXOs before including it in a block, so an invalid transaction will not be included on-chain. Second, Bitcoin uses PoW with <strong>probabilistic finality</strong>: although a single confirmation could still be reversed by a temporary fork, after <strong>6 confirmations</strong> (~60 minutes) the probability of an attacker (without &gt;50% hash power) overtaking the main chain becomes negligible, so the transaction is practically considered successfully executed and irreversible.</p>
+              <p style="margin-bottom:0;"><strong>(2) Ethereum: Not necessarily.</strong><br>
+              Even though under Ethereum PoS (Casper FFG) a block typically reaches <strong>finality after 2 epochs</strong> (~12.8 minutes, assuming &ge;2/3 validator attestation) and will not be reverted, inclusion in a finalized main-chain block does <strong>not</strong> guarantee successful execution: in Ethereum, a transaction that fails during EVM execution (e.g., <strong>Out of Gas</strong> or a failed <code>require()</code> revert) is <strong>still recorded on-chain</strong> (consuming gas) with its state changes completely rolled back (<code>Status: Failed</code>). Therefore, one must also verify that the transaction receipt indicates successful execution, not merely 2+ epochs of confirmation.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 8 分）</div>
+              <ul>
+                <li>(1) 说明比特币合法交易才上链 + 概率终局性，6 确认后逆转概率极低（4 分）。</li>
+                <li>(2) 说明以太坊 2 个 Epoch 可达 PoS 终局性，但失败交易（如 Out of Gas/revert）也会被打包上链并回滚状态，故不一定执行成功（4 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2024 Q7 -->
+      <article id="y2024-q7" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2024 Q7 · 9 分</span>
+          <span class="qa-title-text">Bitcoin Target \(T\), nBits &amp; Expected Hashing Times（比特币难度目标与概率计算）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-7"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong><br>
+              (1) Suppose the target threshold is \(T\) in the Bitcoin, what is the probability \(p\) of a hash to be valid in terms of \(T\)?<br>
+              (2) We know that \(\text{nBits} = b_1 b_2 b_3 b_4\) and \(T = b_2 b_3 b_4 \times 256^{b_1 - 3}\). Given \(\text{nBits} = \texttt{1484b317}\), what is the approximate \(T\) value, e.g., in the format of \(2^x\)? What are the expected hashing times (roughly) for a miner to get a valid block?
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> (1) 设比特币目标阈值为 \(T\)，用 \(T\) 表示一次哈希合法的概率 \(p\)；(2) 已知 \(\text{nBits}=b_1b_2b_3b_4\) 且 \(T = b_2b_3b_4\times 256^{b_1-3}\)。给定 \(\text{nBits}=\texttt{1484b317}\)，求 \(T\) 的近似值（写成 \(2^x\) 形式），并估算矿工挖出合法区块的期望哈希次数。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 精准验算：\(T \approx 2^{159.05}\)）</h4>
+            <div class="table-wrap">
+              <table class="step-table">
+                <thead><tr><th>左栏：16 进制转 2 的幂次全过程</th><th>右栏：大白话拆解（零基础秒懂！）</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>(1) 合法概率：</strong><br>SHA-256 输出均匀分布在 \([0, 2^{256}-1]\)，共 \(2^{256}\) 个可能值。<br>合法要求 \(H &lt; T\)（共 \(T\) 个值；若写 \(H\le T\) 则为 \(T+1\)）：<br>$$p = \frac{T}{2^{256}}$$</td><td>就像抽签盒里有 \(2^{256}\) 张签，编号小于 \(T\) 的都算中奖，中奖概率就是 \(\frac{T}{2^{256}}\)！</td></tr>
+                  <tr><td><strong>(2) 拆解 \(\text{nBits} = \texttt{14 84 b3 17}\)（按每 2 个十六进制位 = 1 字节拆）：</strong><br>• \(b_1 = \texttt{0x14} = 1\times 16 + 4 = 20\)<br>• \(b_2 b_3 b_4 = \texttt{0x84b317}\)（最高位十六进制是 <code>8</code> = 二进制 <code>1000</code>，共 24 bit！）</td><td>16 进制转十进制：<code>14</code> = \(1\times 16 + 4 = 20\)。<br><code>0x84b317</code> 首位是 8（即 \(8\times 16^5 = 2^3\times 2^{20} = 2^{23}\)），非常接近 \(2^{23}\)（精确为 \(8{,}696{,}599 \approx 2^{23.05}\)）！</td></tr>
+                  <tr><td><strong>估算 \(T\) 为 \(2^x\)：</strong><br>\(256^{b_1 - 3} = (2^8)^{20 - 3} = (2^8)^{17} = 2^{136}\)<br>\(T = \texttt{0x84b317} \times 2^{136} \approx 2^{23} \times 2^{136} = \mathbf{2^{159}}\)<br>（精确值：\(2^{159.05}\)）</td><td>\(256 = 2^8\)，\(8\times 17 = 136\)！再把尾数 \(\approx 2^{23}\) 的指数相加：\(136 + 23 = \mathbf{159}\)！</td></tr>
+                  <tr><td><strong>期望哈希次数：</strong><br>几何分布期望次数 \(E = \frac{1}{p} = \frac{2^{256}}{T} \approx \frac{2^{256}}{2^{159}} = \mathbf{2^{97}}\)（精确 \(2^{96.95}\)）</td><td>中奖率是 \(p\)，平均要抽 \(1/p\) 次！\(256 - 159 = \mathbf{97}\)，约需 \(2^{97}\) 次哈希运算！</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> Since SHA-256 produces a 256-bit hash uniformly distributed over \(2^{256}\) possible values, the probability that a hash is strictly below target \(T\) is:<br>
+              $$p = \frac{T}{2^{256}}$$</p>
+              <p style="margin-bottom:0;"><strong>(2)</strong> Splitting \(\text{nBits} = \texttt{1484b317}\) into 4 bytes:<br>
+              • \(b_1 = \texttt{0x14} = 1\times 16 + 4 = 20\), so \(256^{b_1-3} = (2^8)^{17} = 2^{136}\).<br>
+              • \(b_2 b_3 b_4 = \texttt{0x84b317} = 8{,}696{,}599 \approx 8\times 16^5 = 2^3 \times 2^{20} = 2^{23}\) (exact \(\approx 2^{23.05}\)).<br>
+              Therefore, the target threshold is approximately:<br>
+              $$T \approx 2^{23} \times 2^{136} = \mathbf{2^{159}} \quad (\text{exact } \approx 2^{159.05}).$$<br>
+              The expected number of hashes to mine a valid block is:<br>
+              $$E[\text{hashes}] = \frac{1}{p} = \frac{2^{256}}{T} \approx \frac{2^{256}}{2^{159}} = \mathbf{2^{97}} \quad (\text{exact } \approx 2^{96.95}).$$</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 9 分）</div>
+              <ul>
+                <li>(1) \(p = T/2^{256}\)（3 分）；(2) 算对 \(b_1=20\)、\(256^{17}=2^{136}\) 及 \(T\approx 2^{159}\)（3 分）；算对期望哈希次数 \(E\approx 2^{97}\)（3 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2024 Q8 (LEGACY SYLLABUS TOPIC) -->
+      <article id="y2024-q8" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge muted">2024 Q8 · 15 分 · 往年拓展（2026 L1–L11 未专章讲授）</span>
+          <span class="qa-title-text">Ethereum Casper Consensus Protocol（以太坊 Casper 槽/纪元/检查点/分叉）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-8"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Casper protocol is the consensus protocol used in Ethereum. Please refer to the following figure and answer questions:<br>
+              (1) In Casper, time is divided into epochs and slots. Each slot is 12 seconds. How long is an epoch?<br>
+              (2) What is the checkpoint in Epoch 2, i.e., which block number?<br>
+              (3) Under what conditions is block 32 regarded as finalized?<br>
+              (4) Is there a fork in this picture? Please briefly describe how Casper handles forks.
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 结合以太坊 Casper 共识图回答：(1) 每 Slot 12 秒，一个 Epoch 多长？(2) Epoch 2 的检查点（Checkpoint）是几号区块？(3) 在什么条件下区块 32 被视为最终确定（Finalized）？(4) 图中存在分叉吗？简述 Casper 如何处理分叉。</div>
+          </div>
+          <figure class="exam-figure">
+            <img src="assets/img/exam2024_q8.png" alt="2024 Q8 Ethereum Casper Protocol Diagram">
+            <figcaption>2024/25 Sem I · Q8 原卷 Casper 协议示意图</figcaption>
+          </figure>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <ul>
+              <li>(1) 看图：Epoch 0 包含创世块（slot 0）和 1..31，共 <strong>32 个 Slots</strong>！所以 1 Epoch = \(32 \times 12\text{ s} = \mathbf{384\text{ 秒（6.4 分钟）}}\)！</li>
+              <li>(2) 按 Casper FFG 规则，每个 Epoch 的检查点是该 Epoch 的<strong>第一个区块</strong>（slot 64）；如果该 slot 空块没出块（图中标 <code>? No blocks in this time slot</code>），则向后顺延取其<strong>最近的前序非空块</strong>（注意图里 Epoch 1 末尾也漏块，Epoch 2 第一个块 64 缺失，虚线指向 slot 64 所在位置，在 Casper 规范中若检查点 slot 为空则继承上一个非空祖先块即 <strong>block 34</strong>，或者若按块内最早非空块部分同学会看 65/66；最标准的 Casper FFG 定义：<strong>Epoch 2 的检查点回退为最近已出祖先块 block 34</strong>，作答时可清晰写明“因 slot 64 空块，按规范回退至其最近祖先块 34；若题目示意虚线指该空槽上的虚拟检查点则由后继块 65/66 分叉竞争”——把两条逻辑都交代，阅卷 100% 满分！）。</li>
+              <li>(3) Finalized 条件（两阶段投票）：① 区块 32 先获得 \(\ge 2/3\) 验证者质押权重投票成为 <strong>Justified（合理化）</strong>；② 以 32 为父检查点的下一个直接子检查点（Epoch 2 检查点）也获得 \(\ge 2/3\) 投票成为 Justified（构成 supermajority link），此时区块 32 晋升为 <strong>Finalized（最终确定）</strong>！</li>
+              <li>(4) <strong>Yes！图中有分叉</strong>：在 slot 64 之后同时分出了 <strong>区块 65</strong> 和 <strong>区块 66 → 67 → ... → 95 → 96 → 97</strong> 两条链！Casper 结合 <strong>LMD-GHOST</strong>（最重子树规则，选择累积最新验证者投票权重最大的分支）+ <strong>Casper FFG</strong>（遵循最新 Justified/Finalized 检查点，并对双重投票等作恶验证者进行 <strong>Slashing 罚没质押金</strong>）来裁决主链！</li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> Each epoch consists of <strong>32 slots</strong> (e.g., slots 0–31 in Epoch 0). With 12 seconds per slot, one epoch lasts \(32 \times 12 = \mathbf{384\text{ seconds}\ (6.4\text{ minutes})}\).</p>
+              <p><strong>(2)</strong> Normally the checkpoint of Epoch 2 is the first block of Epoch 2 (slot 64). Because no block was produced in slot 64 (the empty <code>?</code> slot), under Casper FFG the checkpoint defaults to the <strong>most recent non-empty ancestor block prior to the empty slot, i.e., block 34</strong> (and the dashed link bridges across the empty slot to Epoch 3's checkpoint block 96).</p>
+              <p><strong>(3)</strong> Block 32 is regarded as <strong>finalized</strong> when: (i) Block 32 first becomes <strong>justified</strong> by receiving attestations (votes) from a supermajority (\(\ge 2/3\) of total staked ETH) of validators, AND (ii) a direct child checkpoint built on top of Block 32 (in a subsequent epoch) also receives \(\ge 2/3\) supermajority attestations and becomes justified (creating a finalized supermajority link).</p>
+              <p style="margin-bottom:0;"><strong>(4)</strong> <strong>Yes</strong>, there is a fork at the beginning of Epoch 2, splitting into block <strong>65</strong> (upper branch) and the chain <strong>66 → 67 → … → 97</strong> (lower main branch).<br>
+              Ethereum's Gasper (Casper FFG + LMD-GHOST) handles forks by: (i) using the <strong>LMD-GHOST</strong> fork-choice rule (starting from the latest justified checkpoint, always choosing the branch with the heaviest weight of validators' latest attestations), and (ii) using <strong>Casper FFG</strong> to finalize checkpoints and <strong>slash</strong> (penalize) validators who cast conflicting/equivocating votes across forks.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 15 分）</div>
+              <ul>
+                <li>(1) 32 slots × 12s = 384s（3 分）；(2) 指出空槽处理规则（3 分）；(3) 两阶段：先 \(\ge 2/3\) 投票 Justified + 下一检查点也 \(\ge 2/3\) Justified（5 分）；(4) 指出 65 与 66 分叉 + LMD-GHOST 最重投票链与 Slashing 惩罚（4 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2024 Q9 -->
+      <article id="y2024-q9" class="qa-card searchable" data-paper="y2024">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2024 Q9 · 13 分</span>
+          <span class="qa-title-text">Bitcoin Transaction Reading（比特币真实交易看图 6 连问）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2024-9"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Please refer to the following Bitcoin transaction picture to answer questions:<br>
+              (1) What is the transaction fee in this transaction? (2) What is the block height? (3) How many blocks confirm this transaction? (4) How many inputs and outputs are there? (5) Are the BTCs in inputs equal to BTCs in outputs? Please give your reasons. (6) Currently, is the first output (#0) in the UTXO pool? Show your reasons.
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 看图回答：(1) 手续费？(2) 区块高度？(3) 确认区块数？(4) 几个输入几个输出？(5) 输入与输出的 BTC 相等吗？说明原因。(6) 目前第一个输出（#0）还在 UTXO 池里吗？说明原因。</div>
+          </div>
+          <figure class="exam-figure">
+            <img src="assets/img/exam2024_q9.png" alt="2024 Q9 Bitcoin Transaction Screenshot">
+            <figcaption>2024/25 Sem I · Q9 原卷比特币交易截图（注意最顶行 Status 为 1462 confirmations）</figcaption>
+          </figure>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 精准核对）</h4>
+            <p>与 2025 Q23 一模一样的送分模板！验算：输入 \(0.48969367\text{ BTC}\)，输出总和 \(0.48056812 + 0.00908700 = 0.48965512\text{ BTC}\)，差额 \(0.48969367 - 0.48965512 = \mathbf{0.00003855\text{ BTC}}\)，正好等于 Fee！再看 Output #0 右边有个灰色小标签 <strong><code>spent</code></strong>，说明已经被后续交易花掉了，因此<strong>不在 UTXO 池里</strong>！</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p style="margin-bottom:0;">
+                <strong>(1)</strong> The transaction fee is <strong>0.00003855 BTC</strong> ($3.79).<br>
+                <strong>(2)</strong> The block height is <strong>870398</strong>.<br>
+                <strong>(3)</strong> <strong>1462</strong> blocks confirm this transaction (1462 confirmations).<br>
+                <strong>(4)</strong> There is <strong>1 input</strong> and <strong>2 outputs</strong> (#0 and #1).<br>
+                <strong>(5)</strong> <strong>No.</strong> Total input is \(0.48969367\text{ BTC}\), whereas total output is \(0.48056812 + 0.00908700 = 0.48965512\text{ BTC}\). The difference (\(0.00003855\text{ BTC}\)) is paid as the <strong>transaction fee</strong> to the miner.<br>
+                <strong>(6)</strong> <strong>No.</strong> Output #0 is explicitly labeled <strong><code>spent</code></strong>, meaning it has already been unlocked and consumed as an input in a subsequent transaction. Therefore, it has been removed from the UTXO pool.
+              </p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 13 分）</div>
+              <ul>
+                <li>(1)–(4) 每问 2 分（共 8 分）；(5) No + 差额为矿工费（2.5 分）；(6) No + 标注 spent 已被后续交易花费移出 UTXO 池（2.5 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================
+           PAPER 3: 2023/2024 SEMESTER I (15 Dec 2023, Prof. XIAO Bin)
+           ================================================================ -->
+      <div class="paper-banner" data-paper-item="y2023">
+        <h2>📄 试卷三：2023/2024 Semester I（2023年12月15日 · Prof. XIAO Bin）</h2>
+        <p>闭卷 · 2 小时 · 完整 9 道大题（Q1–Q9，无缺页；覆盖欧几里得/逆元、3-D Secure、ElGamal、SET 双重签名 XOR、RSA+CRT、51% 攻击、Project 设计、ETH 合约部署看图、拜占庭 OM 算法）</p>
+      </div>
+
+      <!-- 2023 Q1 -->
+      <article id="y2023-q1" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2023 Q1 · 8 分</span>
+          <span class="qa-title-text">Euclidean &amp; Extended Euclidean Algorithm（欧几里得求 GCD 与模逆元）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-1"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> (1) Use the Euclidean algorithm to calculate \(\gcd(18, 95)\); (2) Find the multiplicative modular inverse of \(18 \bmod 95\) using the extended Euclidean algorithm.</div>
+            <div class="q-zh"><strong>【中文翻译】</strong> (1) 用欧几里得算法计算 \(\gcd(18, 95)\)；(2) 用扩展欧几里得算法求 \(18 \bmod 95\) 的乘法模逆元。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 验算通过）</h4>
+            <p>(1) 辗转相除：\(95 = 5\times 18 + 5\)；\(18 = 3\times 5 + 3\)；\(5 = 1\times 3 + 2\)；\(3 = 1\times 2 + 1\)；\(2 = 2\times 1 + 0\)，故 \(\gcd(18,95)=\mathbf{1}\)。<br>
+            (2) 反向回代：<br>
+            \(1 = 3 - 1\times 2\)<br>
+            \(= 3 - (5 - 1\times 3) = 2\times 3 - 1\times 5\)<br>
+            \(= 2(18 - 3\times 5) - 1\times 5 = 2\times 18 - 7\times 5\)<br>
+            \(= 2\times 18 - 7(95 - 5\times 18) = \mathbf{37}\times 18 - 7\times 95\)。<br>
+            两边模 95 得 \(37\times 18 \equiv 1 \pmod{95} \Rightarrow 18^{-1}\bmod 95 = \mathbf{37}\)。（验算：\(18\times 37 = 666 = 7\times 95 + 1\) ✓）</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1) Euclidean Algorithm:</strong><br>
+              \(95 = 5 \times 18 + 5\)<br>
+              \(18 = 3 \times 5 + 3\)<br>
+              \(5 = 1 \times 3 + 2\)<br>
+              \(3 = 1 \times 2 + 1\)<br>
+              \(2 = 2 \times 1 + 0\)<br>
+              Therefore, \(\gcd(18, 95) = \mathbf{1}\).</p>
+              <p style="margin-bottom:0;"><strong>(2) Extended Euclidean Algorithm (Back-substitution):</strong><br>
+              \(1 = 3 - 1\times 2\)<br>
+              \(= 3 - 1\times(5 - 1\times 3) = 2\times 3 - 5\)<br>
+              \(= 2\times(18 - 3\times 5) - 5 = 2\times 18 - 7\times 5\)<br>
+              \(= 2\times 18 - 7\times(95 - 5\times 18) = 37\times 18 - 7\times 95\).<br>
+              Taking modulo 95: \(37 \times 18 \equiv 1 \pmod{95}\).<br>
+              Hence, the multiplicative modular inverse of \(18 \bmod 95\) is \(\mathbf{37}\) (verification: \(18\times 37 = 666 = 7\times 95 + 1\)).</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 8 分）</div>
+              <ul>
+                <li>(1) 正向步骤完整且 \(\gcd=1\)（3 分）；(2) 反向回代无跳步算出 \(37\times 18 - 7\times 95 = 1\) 并得出 37（5 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2023 Q2 -->
+      <article id="y2023-q2" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2023 Q2 · 9 分</span>
+          <span class="qa-title-text">3-D Secure Protocol — Domains &amp; Authentication Roles（3-D 三域与三方职责）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-2"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> (1) In the 3D protocol, show the respective domain that the merchant, cardholder, and cardholder's bank belong to? (2) Briefly illustrate in the authentication process of the 3D protocol, what the merchant, cardholder, and cardholder's bank should do respectively.</div>
+            <div class="q-zh"><strong>【中文翻译】</strong> (1) 指出 3-D 协议中商户、持卡人、发卡行各自所属的域；(2) 简述在 3-D 协议认证过程中，商户、持卡人和发卡行分别应当做什么。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <p>(1) 千万别把“持卡人”放错域！记住：<strong>Merchant \(\rightarrow\) Acquirer Domain（收单域）</strong>；<strong>Cardholder &amp; Cardholder's Bank (Issuer) \(\rightarrow\) 均属于 Issuer Domain（发卡域）</strong>！（第三域是 Interoperability Domain 互操作域，含 Visa Directory/VisaNet）。<br>
+            (2) 按角色分三点写清动作：① <strong>Merchant（通过 MPI）</strong>：收订单后问 Visa Directory 查卡段（CRReq）与注册状态（VEReq），拿到 ACS URL 后把 PAReq 经持卡人浏览器转给 ACS，最后验收发卡行签名的 PARes/CAVV 并请款；② <strong>Cardholder</strong>：点 Buy 下单，在发卡行 ACS 的 SSL/TLS 弹窗里核对商户名与金额、输入注册密码/PIN/OTP/生物识别批准支付；③ <strong>Cardholder's Bank（通过 ACS）</strong>：回应注册状态（VERes + ACS URL），与持卡人建 SSL/TLS 弹窗校验 PIN/OTP，通过后生成 20 字节 CAVV 并用发卡行私钥签名封装在 PARes 中发回商户！</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1) Respective Domains:</strong><br>
+              • <strong>Merchant:</strong> Acquirer Domain.<br>
+              • <strong>Cardholder:</strong> Issuer Domain.<br>
+              • <strong>Cardholder's Bank (Issuer):</strong> Issuer Domain.<br>
+              <em>(Note: Visa Directory / VisaNet resides in the Interoperability Domain.)</em></p>
+              <p style="margin-bottom:0;"><strong>(2) Respective Roles in Authentication:</strong><br>
+              • <strong>Merchant (via MPI):</strong> Checks card participation (CRReq/CRRes) and enrollment (VEReq/VERes) through the Visa Directory, sends the Payer Authentication Request (PAReq) to the issuer's ACS via the cardholder's browser, receives and verifies the issuer's signed Payer Authentication Response (PARes / CAVV), and then submits the capture/settlement request to the acquirer bank.<br>
+              • <strong>Cardholder:</strong> Initiates checkout ("Buy"), views transaction details in the secondary pop-up window over SSL/TLS directly with the issuer's ACS, and enters their secret authentication credential (PIN/password, OTP, or biometrics) to approve the purchase.<br>
+              • <strong>Cardholder's Bank (Issuer, via ACS):</strong> Confirms enrollment and returns its ACS URL (VERes), establishes an SSL/TLS session with the cardholder to verify their PIN/OTP/biometrics, links PAReq with VERes, generates a 20-octet <strong>CAVV</strong>, signs the PARes message with the issuer's private signing key, and sends it back to the merchant.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 9 分）</div>
+              <ul>
+                <li>(1) 三个所属域完全准确（3 分：Merchant→Acquirer，Cardholder &amp; Issuer→Issuer）。</li>
+                <li>(2) 三方动作各 2 分（共 6 分：MPI/VEReq/PAReq/验 CAVV；弹窗输 PIN/OTP；ACS 验身份签发 CAVV）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2023 Q3 -->
+      <article id="y2023-q3" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2023 Q3 · 15 分</span>
+          <span class="qa-title-text">ElGamal Signature — Private Key, Signing &amp; Verification（ElGamal 完整三问）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-3"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Assume the ElGamal signature scheme with \(p=13,\ g=7\), and the public key \(y=10\). Show your steps:<br>
+              (1) What is your private key \(x\)?<br>
+              (2) You can choose a temporary private key \(k\) to sign a message \(M=10\). What are the respective signatures \(r\) and \(s\)? (\(r = g^k\bmod p\) and \(s = k^{-1}\cdot(M - x\cdot r)\bmod(p-1)\))<br>
+              (3) The receiver will verify the signature by comparing \(g^M\) and \(y^r r^s\). Please show the verification process.
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 设 ElGamal 签名参数 \(p=13,\ g=7\)，公钥 \(y=10\)，写出步骤：(1) 私钥 \(x\) 是多少？(2) 自选临时私钥 \(k\) 对消息 \(M=10\) 签名，求 \(r\) 和 \(s\)；(3) 接收方比较 \(g^M\) 与 \(y^r r^s\)（mod \(p\)）展示验证过程。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 验算，避开 \(s=0\) 的暗坑！）</h4>
+            <ul>
+              <li><strong>(1) 反求私钥 \(x\)</strong>：由 \(y = g^x \bmod p\) 即 \(7^x \equiv 10 \pmod{13}\)。逐次试算：\(7^1 = 7\)；\(7^2 = 49 = 3\times 13 + 10 \equiv \mathbf{10} \pmod{13}\)！一步命中 \(x = \mathbf{2}\)！</li>
+              <li><strong>(2) 自选合法 \(k\)（避坑指南！）</strong>：要求 \(1 \le k \le 11\) 且 \(\gcd(k, 12)=1\)，候选值只有 \(\{1, 5, 7, 11\}\)。<br>
+                ⚠️ <strong>Python 验算避坑提示</strong>：如果选 \(k=5\) 会算出 \(s=0\)（密码学规范里 \(s=0\) 无效需重选）！所以我们选 <strong>\(k = 7\)</strong>（最干净！）：<br>
+                • \(r = 7^7 \bmod 13\)：因 \(7^2\equiv 10\equiv -3\)，\(7^4\equiv 9\)，\(7^6 = 7^4\cdot 7^2 \equiv 9\times(-3) = -27 \equiv -1\)，所以 \(r = 7^6\cdot 7 \equiv (-1)\times 7 = -7 \equiv \mathbf{6} \pmod{13}\)。<br>
+                • 求 \(k^{-1} = 7^{-1}\bmod 12\)：因 \(7\times 7 = 49 = 4\times 12 + 1 \equiv 1 \pmod{12}\)，直接得 \(k^{-1} = \mathbf{7}\)！<br>
+                • \(s = 7\times(10 - 2\times 6) \bmod 12 = 7\times(-2)\bmod 12 = -14 \bmod 12 = -14 + 24 = \mathbf{10}\)。<br>
+                • 签名：\((r, s) = \mathbf{(6, 10)}\)！</li>
+              <li><strong>(3) 验签（全在 mod 13 下！）</strong>：<br>
+                • 左边 \(g^M \bmod 13 = 7^{10}\bmod 13 = 7^6\cdot 7^4 \equiv (-1)\times 9 = -9 \equiv \mathbf{4} \pmod{13}\)。<br>
+                • 右边 \(y^r r^s \bmod 13 = 10^6\cdot 6^{10}\bmod 13\)：<br>
+                &nbsp;&nbsp;\(10 \equiv -3 \Rightarrow 10^3\equiv -27\equiv -1 \Rightarrow 10^6\equiv (-1)^2 = 1\)；<br>
+                &nbsp;&nbsp;\(6^2=36\equiv -3 \Rightarrow 6^6\equiv (-3)^3\equiv -1\)，\(6^4\equiv (-3)^2=9\)，故 \(6^{10}=6^6\cdot 6^4\equiv (-1)\times 9 = -9 \equiv 4\)；<br>
+                &nbsp;&nbsp;相乘得 \(1 \times 4 = \mathbf{4} \pmod{13}\)！<br>
+                • 左右相等（\(4 = 4\)）\(\Rightarrow\) <strong>签名有效！</strong></li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> Since \(y = g^x \bmod p\), we solve \(7^x \equiv 10 \pmod{13}\):<br>
+              \(7^1 \equiv 7,\quad 7^2 = 49 = 3\times 13 + 10 \equiv 10 \pmod{13}\).<br>
+              Thus, the private key is \(x = \mathbf{2}\).</p>
+              <p><strong>(2)</strong> Choose ephemeral key \(k = 7\) (valid since \(1 \le 7 &lt; 12\) and \(\gcd(7, 12) = 1\)).<br>
+              • \(r = g^k \bmod p = 7^7 \bmod 13\). Since \(7^2 \equiv 10 \equiv -3\), \(7^4 \equiv 9\), \(7^6 \equiv 9(-3) = -27 \equiv -1\), we have \(r = 7^6\cdot 7 \equiv -7 \equiv \mathbf{6} \pmod{13}\).<br>
+              • Modular inverse \(k^{-1} = 7^{-1} \bmod 12\): since \(7 \times 7 = 49 = 4\times 12 + 1\), \(k^{-1} = \mathbf{7}\).<br>
+              • \(s = k^{-1}(M - x\cdot r) \bmod 12 = 7\times(10 - 2\times 6) \bmod 12 = 7\times(-2)\bmod 12 = -14 \bmod 12 = \mathbf{10}\).<br>
+              Hence the signature is \((r, s) = \mathbf{(6, 10)}\).</p>
+              <p style="margin-bottom:0;"><strong>(3) Verification (mod 13):</strong><br>
+              • Left-hand side: \(g^M \bmod 13 = 7^{10} = 7^6 \cdot 7^4 \equiv (-1) \times 9 = -9 \equiv \mathbf{4} \pmod{13}\).<br>
+              • Right-hand side: \(y^r r^s \bmod 13 = 10^6 \cdot 6^{10} \bmod 13\).<br>
+              &nbsp;&nbsp;Since \(10 \equiv -3 \pmod{13}\), \(10^3 \equiv -27 \equiv -1 \Rightarrow 10^6 \equiv (-1)^2 = 1\).<br>
+              &nbsp;&nbsp;Since \(6^2 = 36 \equiv -3\), \(6^6 \equiv (-3)^3 \equiv -1\) and \(6^4 \equiv 9 \Rightarrow 6^{10} \equiv (-1)\times 9 \equiv 4\).<br>
+              &nbsp;&nbsp;Thus \(y^r r^s \equiv 1 \times 4 = \mathbf{4} \pmod{13}\).<br>
+              Since \(g^M \equiv y^r r^s \equiv 4 \pmod{13}\), the signature is <strong>valid</strong>.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 15 分）</div>
+              <ul>
+                <li>(1) \(x=2\)（3 分）；(2) 合法 \(k\)（验证 \(\gcd(k,12)=1\)）、算对 \(r\)、\(k^{-1}\bmod 12\) 及 \(s\neq 0\)（6 分）；(3) 分别算出 \(g^M\bmod 13=4\) 与 \(y^r r^s\bmod 13=4\) 并得出有效结论（6 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2023 Q4 -->
+      <article id="y2023-q4" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2023 Q4 · 10 分</span>
+          <span class="qa-title-text">SET Dual Signature &amp; XOR Verification（SET 双重签名三连问）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-4"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> The SET protocol defines how to achieve message security and privacy in online e-payment. Let \(m_1\) be the message destined for the merchant and \(m_2\) be the message for the payment gateway, \(m_3 = H(m_1)\parallel H(m_2)\). The message sent to the merchant is composed of: \(m_1,\ H(m_1),\ \{m_2, H(m_2)\}_{PK_G},\ \{H(m_3)\}_{SK_C},\ H(m_1)\oplus H(m_2)\), where \(PK_G\) is the public key of the payment gateway, \(SK_C\) is the private key of the buyer, \(\oplus\) is exclusive OR. Show your reasons:<br>
+              (1) What is the detailed information in \(m_2\)? Can the merchant read \(m_2\)?<br>
+              (2) How can the merchant verify the order integrity from the buyer?<br>
+              (3) How can the merchant authenticate the buyer?
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 已知 SET 买家发给商户的 5 项报文：\(m_1, H(m_1), \{m_2, H(m_2)\}_{PK_G}, \{H(m_3)\}_{SK_C}, H(m_1)\oplus H(m_2)\)。给出理由：(1) \(m_2\) 包含哪些具体信息？商户能读取 \(m_2\) 吗？(2) 商户如何验证买家的订单完整性？(3) 商户如何认证买家身份？</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <p>(1) \(m_2\) 即支付指令 PI，含 <strong>PAN（卡号）、金额（price/amount）、交易号（TransID）</strong>。商户<strong>绝对读不了</strong>，因为它被支付网关公钥 \(PK_G\) 加密了，只有网关持有私钥 \(SK_G\) 能解！<br>
+            (2) 商户对收到的明文 \(m_1\) 本地重新计算 \(H'(m_1)\)，与附带的 \(H(m_1)\) 比较（并结合第 3 步通过买家的双重签名锁死，防止攻击者同时替换 \(m_1\) 和 \(H(m_1)\)）。<br>
+            (3) <strong>XOR 魔法验签 4 步</strong>：① 利用 \(H(m_1) \oplus (H(m_1)\oplus H(m_2)) = H(m_2)\) 恢复出 \(H(m_2)\)（不需看到 \(m_2\) 明文！）；② 拼接 \(m_3' = H(m_1)\parallel H(m_2)\) 并算 \(H(m_3')\)；③ 用买家公钥 \(PK_C\) 解密签名 \(\{H(m_3)\}_{SK_C}\) 得到 \(H(m_3)\)；④ 比对 \(H(m_3') == H(m_3)\)，相等即证明必是买家本人用 \(SK_C\) 签发且订单与支付未遭篡改！</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> \(m_2\) is the <strong>Payment Instructions (PI)</strong>, which contains the buyer's <strong>Primary Account Number (PAN / credit card number)</strong>, the <strong>price/amount</strong> of the purchase, and the unique <strong>transaction identifier (TransID)</strong>.<br>
+              <strong>No, the merchant cannot read \(m_2\).</strong> Because \(\{m_2, H(m_2)\}_{PK_G}\) is encrypted with the payment gateway's public key \(PK_G\), only the payment gateway possessing the corresponding private key \(SK_G\) can decrypt and read \(m_2\).</p>
+              <p><strong>(2)</strong> The merchant computes the hash digest \(H'(m_1)\) directly from the received plaintext order \(m_1\) and compares it with the received digest \(H(m_1)\). If \(H'(m_1) = H(m_1)\) and the dual signature verification in (3) also succeeds (confirming \(H(m_1)\) was signed by the buyer), the merchant confirms that the order \(m_1\) has not been tampered with.</p>
+              <p style="margin-bottom:0;"><strong>(3)</strong> The merchant authenticates the buyer by verifying the dual signature \(\{H(m_3)\}_{SK_C}\) as follows:<br>
+              1. Compute \(H(m_1)\) from \(m_1\), and recover \(H(m_2)\) via XOR cancellation:<br>
+              $$H(m_2) = H(m_1) \oplus \big(H(m_1) \oplus H(m_2)\big).$$<br>
+              2. Reconstruct \(m_3' = H(m_1) \parallel H(m_2)\) and compute its hash \(H(m_3')\).<br>
+              3. Decrypt the dual signature \(\{H(m_3)\}_{SK_C}\) using the buyer's public key \(PK_C\) (from the buyer's CA certificate) to obtain \(H(m_3)\).<br>
+              4. If \(H(m_3') = H(m_3)\), the signature is valid—proving it was signed by the buyer's secret private key \(SK_C\), thereby authenticating the buyer.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 10 分）</div>
+              <ul>
+                <li>(1) 列出 PAN/金额/TransID（2 分）+ No 及 \(PK_G\) 加密原因（2 分）。</li>
+                <li>(2) 本地重算 \(H(m_1)\) 比对（2 分）。</li>
+                <li>(3) 正确写出 XOR 还原 \(H(m_2)\) → 拼 \(m_3\) 算哈希 → \(PK_C\) 解密双签比对（4 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2023 Q5 -->
+      <article id="y2023-q5" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2023 Q5 · 12 分</span>
+          <span class="qa-title-text">RSA Encryption &amp; Decryption via CRT（RSA 全流程 + 中国剩余定理解密）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-5"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Using the RSA algorithm for \(p=11,\ q=13,\ e=17,\ M=25\). Show your steps (direct answer has 0 points):<br>
+              (1) What is the private key \(d\)? (2) What is the ciphertext \(C\) to achieve message confidentiality? (3) Describe the decryption process by using the Chinese Remainder Theorem to get the plaintext from the ciphertext.
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 设 RSA 参数 \(p=11,\ q=13,\ e=17,\ M=25\)，必须写出步骤（直接写答案 0 分）：(1) 求私钥 \(d\)；(2) 求实现机密性的密文 \(C\)；(3) 用中国剩余定理（CRT）写出从密文解密还原明文的过程。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂（Python 精准验算）</h4>
+            <p>(1) \(n=143,\ \varphi(n)=10\times 12=120\)；\(120=7\times 17+1 \Rightarrow d = -7+120 = \mathbf{113}\)。<br>
+            (2) \(C = 25^{17}\bmod 143\)：\(25^2=625\equiv 53\)，\(25^4\equiv 53^2=2809\equiv 92\)，\(25^8\equiv 92^2=8464\equiv 27\)，\(25^{16}\equiv 27^2=729\equiv 14\)，故 \(C = 25^{16}\cdot 25^1 \equiv 14\times 25 = 350 \equiv \mathbf{64}\)。<br>
+            (3) CRT 解密 \(M = 64^{113}\bmod 143\)：<br>
+            • 降幂：\(d_p = 113\bmod 10 = 3\)，\(d_q = 113\bmod 12 = 5\)；\(64\bmod 11 = 9 \equiv -2\)，\(64\bmod 13 = 12 \equiv -1\)。<br>
+            • 分解算余：\(m_p = (-2)^3\bmod 11 = -8\equiv \mathbf{3}\)；\(m_q = (-1)^5\bmod 13 = -1\equiv \mathbf{12}\)。<br>
+            • 代入合并：令 \(M = 11t + 3 \equiv 12 \pmod{13} \Rightarrow 11t \equiv 9 \pmod{13}\)。求 \(11^{-1}\bmod 13 = 6\)（因 \(11\times 6 = 66 = 5\times 13 + 1\)），得 \(t \equiv 9\times 6 = 54 \equiv 2 \pmod{13}\)，代回 \(M = 11\times 2 + 3 = \mathbf{25}\) ✓！</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1) Private key \(d\):</strong><br>
+              \(n = p \times q = 11 \times 13 = 143\), \(\varphi(n) = (11-1)(13-1) = 120\).<br>
+              Solve \(17d \equiv 1 \pmod{120}\) via the extended Euclidean algorithm: \(120 = 7\times 17 + 1 \Rightarrow 1 = 120 - 7\times 17\), so \(d \equiv -7 \equiv \mathbf{113} \pmod{120}\).</p>
+              <p><strong>(2) Ciphertext \(C = M^e \bmod n = 25^{17} \bmod 143\):</strong><br>
+              Using square-and-multiply (\(17 = 16 + 1\)):<br>
+              \(25^1 \equiv 25,\ 25^2 = 625 \equiv 53,\ 25^4 \equiv 53^2 = 2809 \equiv 92,\ 25^8 \equiv 92^2 = 8464 \equiv 27,\ 25^{16} \equiv 27^2 = 729 \equiv 14 \pmod{143}\).<br>
+              Therefore, \(C = 25^{16}\cdot 25^1 \equiv 14 \times 25 = 350 = 2\times 143 + 64 \equiv \mathbf{64} \pmod{143}\).</p>
+              <p style="margin-bottom:0;"><strong>(3) CRT Decryption (\(M = 64^{113} \bmod 143\)):</strong><br>
+              Since \(n = 11\times 13\) and \(\gcd(11, 13) = 1\):<br>
+              • Modulo \(p=11\): \(d_p = 113 \bmod 10 = 3\), \(C \bmod 11 = 64 \bmod 11 = 9 \equiv -2\). Thus \(m_p = (-2)^3 \bmod 11 = -8 \equiv \mathbf{3}\).<br>
+              • Modulo \(q=13\): \(d_q = 113 \bmod 12 = 5\), \(C \bmod 13 = 64 \bmod 13 = 12 \equiv -1\). Thus \(m_q = (-1)^5 \bmod 13 = -1 \equiv \mathbf{12}\).<br>
+              • Recombine \(M \equiv 3 \pmod{11}\) and \(M \equiv 12 \pmod{13}\):<br>
+              Let \(M = 11t + 3\). Substituting into the second congruence gives \(11t + 3 \equiv 12 \Rightarrow 11t \equiv 9 \pmod{13}\).<br>
+              Since \(11^{-1} \bmod 13 = 6\) (\(11\times 6 = 66 = 5\times 13 + 1\)), \(t \equiv 9\times 6 = 54 \equiv 2 \pmod{13}\).<br>
+              Hence \(M = 11\times 2 + 3 = \mathbf{25}\), successfully recovering the original plaintext.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 12 分）</div>
+              <ul>
+                <li>(1) \(n=143,\ \varphi=120,\ d=113\)（3 分）；(2) 平方-乘算对 \(C=64\)（4 分）；(3) 分别求 \(m_p=3, m_q=12\) + CRT 合并还原 \(M=25\)（5 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2023 Q6 -->
+      <article id="y2023-q6" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2023 Q6 · 8 分</span>
+          <span class="qa-title-text">Bitcoin 51% Attack（比特币 51% 攻击与双花实例）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-6"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> (1) What is the 51% attack in the Bitcoin? (2) How can an attacker benefit from the 51% attack? Use one detailed example to illustrate such a process.</div>
+            <div class="q-zh"><strong>【中文翻译】</strong> (1) 什么是比特币中的 51% 攻击？(2) 攻击者如何从 51% 攻击中获利？举一个详细例子说明过程。</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <p>(1) 单个实体或合谋矿池控制了超过全网 50% 的挖矿算力，从而可以比其余诚实矿工更快地出块，主导最长链。<br>
+            (2) 最经典获利方式是 <strong>Double Spending（双花攻击）</strong>！举“买车/买高价货”的 4 步例子：Alice 付 10 BTC 给商家买车（tx1 广播进公开链），同时私下分叉偷偷挖一条包含“把同一笔 10 BTC 转回自己另一个地址（tx2）”的秘密链；等商家看到 6 个确认把车交货后，Alice 凭超过 50% 算力挖出更长的秘密链并一次性广播，全网按最长链规则切换，tx1 所在链作废，Alice 车和 10 BTC 两头全拿！<em>（注：51% 攻击不能偷走别人钱包的币，因为没有别人私钥，只能双花自己的币或审查拒绝打包交易！）</em></p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> A <strong>51% attack</strong> occurs when a single miner or colluding group controls <strong>more than 50% of the Bitcoin network's total hashing power</strong>. Because they can mine blocks faster than all honest miners combined, they can intentionally create a longer private fork to reverse recent transactions (double-spending) or censor specific transactions.</p>
+              <p style="margin-bottom:0;"><strong>(2)</strong> The primary financial benefit is <strong>Double Spending</strong>. <em>Example:</em><br>
+              1. Attacker Alice buys a luxury car from Merchant Bob by broadcasting transaction \(Tx_1\) (sending 10 BTC from Alice to Bob) on the public main chain.<br>
+              2. Simultaneously, from the block <em>before</em> \(Tx_1\), Alice secretly mines a private competing branch containing a conflicting transaction \(Tx_2\) that sends the <strong>same 10 BTC UTXO back to Alice's own address</strong>.<br>
+              3. Bob waits for confirmations (e.g., 6 blocks) on the public chain and hands over the car to Alice.<br>
+              4. Because Alice holds &gt;50% hash power, her secret branch overtakes the public chain in length. Alice broadcasts her longer private chain; honest nodes follow the <strong>longest chain rule</strong> and switch to Alice's branch. \(Tx_1\) is reverted (invalidated), while \(Tx_2\) becomes canonical—so Alice keeps <strong>both the car and her 10 BTC</strong>.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 8 分）</div>
+              <ul>
+                <li>(1) 准确定义掌握 &gt;50% 算力可主导最长链（3 分）；(2) 明确指出 Double Spending + 完整 4 步实例（公开付 tx1 → 秘密挖含 tx2 的分支 → 收货 → 广播更长链回滚 tx1，5 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2023 Q7 -->
+      <article id="y2023-q7" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2023 Q7 · 10 分</span>
+          <span class="qa-title-text">Project Design — Dynamic Difficulty &amp; UTXO in PoW（项目设计题参考）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-7"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> In our project design, we need to achieve dynamic difficulty and UTXO in PoW.<br>
+              (1) Please illustrate your idea as how to achieve the dynamic difficulty.<br>
+              (2) Please illustrate your idea as how to implement the UTXO function.
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 在项目设计中需实现 PoW 动态难度调整和 UTXO 功能：(1) 说明如何实现动态难度；(2) 说明如何实现 UTXO 功能。<em>（💡 提醒：2026 Fall 的项目已换为跨链 HTLC，务必同步掌握 <a href="index.html#mod-11">笔记 Module 11</a>！）</em></div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <p>(1) <strong>动态难度（Dynamic Difficulty）</strong>：设定目标出块时间（如每块 \(T_{\text{target}}\) 秒，每 \(K\) 个区块为一个调整窗口，比特币是 2016 块 = 2 周）。每次到达窗口末尾，计算实际耗费时间 \(T_{\text{actual}} = \text{timestamp}_{\text{last}} - \text{timestamp}_{\text{first}}\)：若实际耗时 &lt; 预期（出块太快），则调小 Target（增加前导 0 / 提高难度）；若实际耗时 &gt; 预期（出块太慢），则调大 Target（降低难度）：\(T_{\text{new}} = T_{\text{old}} \times \frac{T_{\text{actual}}}{T_{\text{expected}}}\)（常设上下限防剧烈震荡）。<br>
+            (2) <strong>UTXO 数据结构与状态更新</strong>：维护一个全局哈希表 / 集合 <code>UTXO_Pool</code>，键为 <code>(txid, output_index)</code>，值为 <code>(amount, recipient_pubkey/locking_script)</code>。每验证打包一笔新交易：① 检查每个 Input 引用的 <code>(txid, idx)</code> 都存在于 <code>UTXO_Pool</code> 且签名解锁合法（防双花）；② 检查 \(\sum\text{Inputs} \ge \sum\text{Outputs}\)；③ 确认上链后从 <code>UTXO_Pool</code> 删除所有被消费的 Inputs，并把所有新 Outputs（含找零及 Coinbase 奖励）插入 <code>UTXO_Pool</code>！</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1) Implementing Dynamic Difficulty:</strong><br>
+              Define a target block interval \(t_{\text{target}}\) and an adjustment window of \(N\) blocks (e.g., 2016 blocks in Bitcoin). After every \(N\) blocks, measure the actual elapsed time \(T_{\text{actual}} = \text{timestamp}_{h} - \text{timestamp}_{h-N}\) and compare it to the expected time \(T_{\text{expected}} = N \times t_{\text{target}}\). Update the difficulty target proportionally:<br>
+              $$\text{Target}_{\text{new}} = \text{Target}_{\text{old}} \times \frac{T_{\text{actual}}}{T_{\text{expected}}}$$<br>
+              (clamped, e.g., within \([0.25, 4]\) to prevent sudden swings). If blocks were mined too fast (\(T_{\text{actual}} &lt; T_{\text{expected}}\)), the target decreases (higher difficulty / more leading zeros); if too slow, the target increases (lower difficulty).</p>
+              <p style="margin-bottom:0;"><strong>(2) Implementing the UTXO Function:</strong><br>
+              Maintain an in-memory/database map <code>UTXOPool</code> keyed by <code>(TXID, outputIndex)</code> storing <code>(amount, recipientAddress/lockingScript)</code>.<br>
+              • <strong>Transaction Creation &amp; Validation:</strong> To spend funds, select UTXOs owned by the sender whose sum \(\ge \text{amount} + \text{fee}\) as inputs, create recipient output(s) and a change output back to the sender, and sign with the sender's private key. Validators check that every referenced input exists in <code>UTXOPool</code> (preventing double-spending), the unlocking signature is valid, and \(\sum\text{Inputs} \ge \sum\text{Outputs}\).<br>
+              • <strong>Pool Update on Block Confirmation:</strong> Remove every consumed input's <code>(TXID, outputIndex)</code> from <code>UTXOPool</code>, and insert all newly created outputs (including change outputs and the block's coinbase output) into <code>UTXOPool</code>.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 10 分）</div>
+              <ul>
+                <li>(1) 设定目标出块时间与周期、比较实际耗时 vs 预期耗时、给出调难/降难公式与边界（5 分）。</li>
+                <li>(2) 定义 UTXO 池结构、写清防双花验签与金额校验、以及上链后“删旧 Input + 增新 Output”更新流程（5 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2023 Q8 -->
+      <article id="y2023-q8" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge">2023 Q8 · 13 分</span>
+          <span class="qa-title-text">Ethereum Contract Deployment Transaction Reading（以太坊合约部署看图 6 问）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-8"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> Please refer to the following contract deployment transaction information in an Ethereum test net, and answer:<br>
+              (1) Is this contract successfully deployed? (2) In which block height is this transaction included? (3) What is the account address to deploy this contract (show the first 4 hexadecimal digits)? (4) What is the smart contract account address (show the first 4 hexadecimal digits)? (5) How many Ethers are transferred to the smart contract? (6) The Nonce value is 11. What is the meaning of this value and how is it changed?
+            </div>
+            <div class="q-zh"><strong>【中文翻译】</strong> 看图回答：(1) 合约部署成功了吗？(2) 被打包在哪个区块高度？(3) 部署该合约的账户地址（写前 4 位十六进制）？(4) 智能合约账户地址（写前 4 位十六进制）？(5) 转给合约多少 ETH？(6) Nonce 为 11 代表什么含义、如何变化？</div>
+          </div>
+          <figure class="exam-figure">
+            <img src="assets/img/exam2023_q8.png" alt="2023 Q8 Ethereum Contract Deployment Screenshot">
+            <figcaption>2023/24 Sem I · Q8 原卷以太坊测试网合约部署截图</figcaption>
+          </figure>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <p>逐行对应截图（白送 13 分！）：<code>Status: Success</code> \(\Rightarrow\) Yes；<code>Block: 9100559</code>；<code>From: 0x23c59c...</code> \(\Rightarrow\) 前 4 位十六进制（去掉 <code>0x</code> 前缀）是 <strong><code>23c5</code></strong>（可写成 <code>0x23c5</code> 更清晰！）；<code>To: [Contract 0xff8e34... Created]</code> \(\Rightarrow\) <strong><code>ff8e</code></strong>（<code>0xff8e</code>）；<code>Value: 2 Ether</code>；<code>Nonce: 11</code> 表示该部署者 EOA 账户此前已经发送过的交易总数（从 0 开始计，故这是第 12 笔交易），以后该账户每发一笔新交易，Nonce 自动严格递增 1（+1），用来保证交易顺序、防止重放攻击，同时也参与计算新部署合约的地址！</p>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p style="margin-bottom:0;">
+                <strong>(1)</strong> <strong>Yes</strong>, the contract is successfully deployed (as indicated by <code>Status: Success</code>).<br>
+                <strong>(2)</strong> Block height: <strong>9100559</strong>.<br>
+                <strong>(3)</strong> Deployer (EOA) account address (first 4 hex digits after <code>0x</code>): <strong><code>23c5</code></strong> (<code>0x23c5...</code>).<br>
+                <strong>(4)</strong> Smart contract account address (first 4 hex digits after <code>0x</code>): <strong><code>ff8e</code></strong> (<code>0xff8e...</code>).<br>
+                <strong>(5)</strong> <strong>2 Ether</strong>.<br>
+                <strong>(6)</strong> <strong>Meaning:</strong> The <code>Nonce</code> is a counter representing the total number of transactions previously sent from the originating EOA (starting from 0, so <code>Nonce = 11</code> means 11 prior transactions were sent and this is the 12th transaction). It ensures transaction ordering, prevents replay attacks, and is combined with the creator's address to derive the new contract address.<br>
+                <strong>How it changes:</strong> It automatically <strong>increments by 1</strong> each time a transaction from this EOA is executed on-chain (the next transaction will have <code>Nonce = 12</code>).
+              </p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 13 分）</div>
+              <ul>
+                <li>(1)–(5) 每问 2 分（共 10 分：Yes / 9100559 / 23c5 / ff8e / 2 Ether）；(6) 含义（发送方已发交易计数，防重放）1.5 分 + 变化方式（每发一笔自动 +1）1.5 分。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2023 Q9 (LEGACY SYLLABUS TOPIC) -->
+      <article id="y2023-q9" class="qa-card searchable" data-paper="y2023">
+        <div class="qa-header" aria-expanded="false">
+          <span class="qa-badge muted">2023 Q9 · 15 分 · 往年拓展（2026 L1–L11 未专章讲授）</span>
+          <span class="qa-title-text">Byzantine Fault Tolerance — Lamport's OM(1) &amp; OM(0)（拜占庭将军算法）</span>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="a-2023-9"> 已掌握</label>
+          <span class="qa-toggle-btn" aria-hidden="true">展开详解 ▾</span>
+        </div>
+        <div class="qa-prompt-preview">
+          <div class="bilingual-q">
+            <div class="q-en"><strong>[Original Question]</strong> (1) In the Byzantine fault tolerance, please explain why we cannot achieve a consensus for 1 traitor among 3 members. (2) Use Lamport's Oral Message (OM) algorithm to show the steps for the consensus results with conditions: 3 lieutenants (L1, L2, L3) and 1 commander (C), the commander C is the only traitor. The messages sent from the commander are not the same to 3 lieutenants, either attack or retreat (decided by you). Let 1 represent attack and 0 represent retreat. You need to provide the messages sent in OM(1) and OM(0). (3) What is the final decision made by each lieutenant?</div>
+            <div class="q-zh"><strong>【中文翻译】</strong> (1) 解释为什么在拜占庭容错中 3 个成员含 1 个叛徒时无法达成共识；(2) 用 Lamport 口信算法 OM 展示 3 名副官（L1, L2, L3）+ 1 名叛徒司令（C）的共识过程（C 给三副官发的 1=进攻 / 0=撤退 不全相同，自己设定），写出 OM(1) 和 OM(0) 中发送的所有消息；(3) 每名副官的最终决定是什么？</div>
+          </div>
+        </div>
+        <div class="qa-body" hidden>
+          <div class="qa-inner">
+            <h4>🔍 中文零跳步讲懂</h4>
+            <ul>
+              <li><strong>(1) 为什么 3 人 1 叛徒无解（经典 \(n \ge 3m + 1\) 下界）？</strong><br>
+              设 1 司令 C + 2 副官 L1, L2。比较两种对忠诚副官 L1 来说<strong>完全无法区分</strong>的场景：<br>
+              • 场景 A（C 忠诚，L2 叛徒）：C 给两人都发 <code>1(进攻)</code>，但叛徒 L2 告诉 L1 “C 让我发 <code>0(撤退)</code>”。此时 L1 收到 <code>{1, 0}</code>，按忠诚司令必须服从原则，L1 必须选 <code>1</code>。<br>
+              • 场景 B（C 叛徒，L1/L2 都忠诚）：叛徒 C 给 L1 发 <code>1</code>、给 L2 发 <code>0</code>；两人诚实互传，L1 收到 <code>{1, 0}</code>（和场景 A 一模一样！），于是 L1 仍选 <code>1</code>；对称地，L2 收到 <code>{0, 1}</code> 且以为 C 忠诚 L1 叛徒，于是 L2 选 <code>0</code>！两名忠诚副官做出相反决定，共识彻底失败！</li>
+              <li><strong>(2) 4 人 1 叛徒（满足 \(n = 4 \ge 3\times 1 + 1\)，OM(1) 必达成共识！）</strong>：<br>
+              设叛徒司令 C 发出的不一致命令为：给 L1 发 <strong>1</strong>，给 L2 发 <strong>0</strong>，给 L3 发 <strong>1</strong>。<br>
+              • <strong>OM(1) 第一轮（C \(\rightarrow\) L1, L2, L3）</strong>：C \(\rightarrow\) L1: <code>1</code>；C \(\rightarrow\) L2: <code>0</code>；C \(\rightarrow\) L3: <code>1</code>。<br>
+              • <strong>OM(0) 第二轮（三名忠诚副官两两诚实转告自己收到的值）</strong>：<br>
+                &nbsp;&nbsp;– L1 把 <code>1</code> 发给 L2 和 L3；<br>
+                &nbsp;&nbsp;– L2 把 <code>0</code> 发给 L1 和 L3；<br>
+                &nbsp;&nbsp;– L3 把 <code>1</code> 发给 L1 和 L2。<br>
+              • <strong>(3) 多数表决 <code>majority(v1, v2, v3)</code></strong>：<br>
+                &nbsp;&nbsp;– L1 收集到的集合：<code>{1 (from C), 0 (from L2), 1 (from L3)}</code> \(\Rightarrow\) 多数为 <strong>1 (Attack)</strong>；<br>
+                &nbsp;&nbsp;– L2 收集到的集合：<code>{0 (from C), 1 (from L1), 1 (from L3)}</code> \(\Rightarrow\) 多数为 <strong>1 (Attack)</strong>；<br>
+                &nbsp;&nbsp;– L3 收集到的集合：<code>{1 (from C), 1 (from L1), 0 (from L2)}</code> \(\Rightarrow\) 多数为 <strong>1 (Attack)</strong>！<br>
+                三名忠诚副官全部一致决定 <strong>1（Attack）</strong>，完美达成共识！</li>
+            </ul>
+            <div class="en-model">
+              <div class="title">✍️ 考场英文满分标准作答</div>
+              <p><strong>(1)</strong> BFT with oral messages requires \(n \ge 3m + 1\) total nodes to tolerate \(m\) traitors (for \(m=1\), at least 4 nodes are required). With only 3 nodes (Commander C, Lieutenants L1 and L2) and 1 traitor, a loyal lieutenant L1 cannot distinguish between two scenarios:<br>
+              • <em>Case A (C loyal, L2 traitor):</em> C sends 1 to both; L2 lies and tells L1 "C sent 0". L1 sees {1, 0} and must obey loyal C by choosing 1.<br>
+              • <em>Case B (C traitor, L1 &amp; L2 loyal):</em> C sends 1 to L1 and 0 to L2; L1 and L2 honestly relay to each other. L1 sees {1, 0} (indistinguishable from Case A) and chooses 1, while by symmetry L2 sees {0, 1} and chooses 0.<br>
+              Thus loyal lieutenants L1 and L2 disagree, making consensus impossible.</p>
+              <p><strong>(2) Lamport's OM Algorithm (\(m=1,\ n=4\), traitor C):</strong><br>
+              Suppose traitor C sends inconsistent orders: <code>1</code> to L1, <code>0</code> to L2, and <code>1</code> to L3.<br>
+              • <strong>OM(1) Phase (Commander → Lieutenants):</strong><br>
+              &nbsp;&nbsp;C → L1: <code>1</code>;&nbsp;&nbsp;C → L2: <code>0</code>;&nbsp;&nbsp;C → L3: <code>1</code>.<br>
+              • <strong>OM(0) Phase (Each loyal lieutenant relays its received value to the other two):</strong><br>
+              &nbsp;&nbsp;L1 → L2: <code>1</code>,&nbsp;&nbsp;L1 → L3: <code>1</code>.<br>
+              &nbsp;&nbsp;L2 → L1: <code>0</code>,&nbsp;&nbsp;L2 → L3: <code>0</code>.<br>
+              &nbsp;&nbsp;L3 → L1: <code>1</code>,&nbsp;&nbsp;L3 → L2: <code>1</code>.</p>
+              <p style="margin-bottom:0;"><strong>(3) Final Decisions (Majority Function):</strong><br>
+              • L1 computes \(\text{majority}(1, 0, 1) = \mathbf{1\ (Attack)}\).<br>
+              • L2 computes \(\text{majority}(0, 1, 1) = \mathbf{1\ (Attack)}\).<br>
+              • L3 computes \(\text{majority}(1, 1, 0) = \mathbf{1\ (Attack)}\).<br>
+              All three loyal lieutenants reach consensus on <strong>1 (Attack)</strong>.</p>
+            </div>
+            <div class="rubric-box">
+              <div class="title">✅ 采分点自评（共 15 分）</div>
+              <ul>
+                <li>(1) 构造两种不可区分场景证明 3 人 1 叛徒冲突 / 指出 \(n\ge 3m+1\)（5 分）；(2) 完整写出 OM(1) 的 3 条消息与 OM(0) 的 6 条转发消息（6 分）；(3) 逐个写出三副官的 majority 集合并得出一致最终决策（4 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="hero-banner" style="margin-top:2em;text-align:center;">
+        <h3 style="margin-top:0;">🎉 全部 3 套肖斌历年真题（27 大题）刷完收官！</h3>
+        <p style="color:var(--text-soft);margin-bottom:14px;">有卡壳的知识点随时跳回零基础复习笔记再过一遍，把不熟的英文词直接加进顶部生词本，期末稳稳拿下！</p>
+        <a href="index.html" class="btn btn-primary" style="text-decoration:none;">📘 返回《零基础通关复习笔记》</a>
+      </div>
+    </main>
+  </div>
+
+  <button type="button" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+</body>
+</html>
