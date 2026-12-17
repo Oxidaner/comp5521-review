@@ -710,10 +710,28 @@
           <strong>如何彻底防御？</strong><strong>必须先对消息做单向抗碰撞哈希 \(H(M)\)，再对摘要签名 \(S = H(M)^d\bmod n\)！</strong>加上哈希后，Eve 就算算出 \(y = S^e\bmod n = 1702\)，由于哈希单向不可逆，她也根本找不到有意义的明文 \(M\) 使 \(H(M)=1702\)！</p>
         </div>
 
+        <div class="analogy-box">
+          <div class="callout-title">💡 零基础先讲透 DSA：它是什么？每个字母啥意思？为什么验签能对上？</div>
+          <p><strong>1 句生活比喻</strong>：ElGamal 签名像在一张超大 A3 纸（1024-bit 素数 \(p\)）上写签名，数字太长、占空间；<strong>DSA（Digital Signature Algorithm，NIST FIPS 186）</strong> 聪明地在大围墙 \(p\) 里划出一个<strong>迷你小圈子（阶为 160-bit 素数 \(q\) 的子群，满足 \(q\mid(p-1)\)）</strong>，把签名 \((r,s)\) 全压进这个小圈子里算——<strong>签名长度直接缩短大半，安全性却依然是大素数 \(p\) 级别！</strong></p>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>DSA 参数 / 公式</th><th>大白话身份（严格对齐 L4 Slides 25–26）</th></tr></thead>
+              <tbody>
+                <tr><td>\(p\)（公开大素数）</td><td>外层安全大围墙（512–1024 bit），防黑客算离散对数</td></tr>
+                <tr><td>\(q\)（公开小素数）</td><td>迷你小圈子的“圈长”（160 bit，必须整除 \(p-1\)），保证签名 \((r,s)\) 都小于 \(q\)</td></tr>
+                <tr><td>\(h\) 与 \(g = h^{(p-1)/q}\bmod p\)</td><td>\(h\) 只是垫脚石；算出的 <strong>\(g\)（要求 \(g&gt;1\)）</strong> 是小圈子的生成元，自带神奇属性：<strong>\(g^q \equiv 1 \pmod p\)</strong>（每乘方 \(q\) 次就归 1！）</td></tr>
+                <tr><td>\(u\)（或 \(x\)）与 \(y = g^u\bmod p\)</td><td><strong>\(u\)</strong> = 签名者保密私钥（\(1 \le u &lt; q\)）；<strong>\(y\)</strong> = 公开公钥</td></tr>
+                <tr><td>\(H(X)\) 与 \(k\)</td><td>\(H(X)\) = 消息哈希；\(k\) = 每次签名现选的一次性随机数（\(1 \le k &lt; q\)，绝不能重用）</td></tr>
+                <tr><td><strong>签名公式</strong><br>\(r = (g^k \bmod p)\bmod q\)<br>\(s = k^{-1}(H(X)+u\cdot r)\bmod q\)</td><td>先把 \(g^k\bmod p\) 压缩进小圈子模 \(q\) 得 \(r\)；再把私钥 \(u\)、消息哈希、\(k\) 混在一起模 \(q\) 得 \(s\)（注意括号里是<strong>加号</strong>！）</td></tr>
+                <tr><td><strong>验签公式</strong><br>\(w = s^{-1}\bmod q\)<br>\(t_1 = H(X)w\bmod q,\ t_2 = rw\bmod q\)<br>\(v = (g^{t_1}y^{t_2}\bmod p)\bmod q\)</td><td><strong>为什么算出的 \(v\) 一定等于 \(r\)？</strong>把 \(y=g^u\) 代入得 \(g^{t_1+ut_2}\)，指数部分 \(t_1+ut_2 = s^{-1}(H(X)+ur) \equiv k \pmod q\)；又因为 \(g^q\equiv 1\pmod p\)，所以 \(g^{t_1}y^{t_2} \equiv g^k \pmod p\)，再模一次 \(q\) 就完美还原出 \(v = r\)！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="exam-example">
-          <div class="callout-title">🔥 2026 高危轮换 2 · DSA（Digital Signature Algorithm）完整手算全流程（L4 Slides 27–29，去年考 ElGamal 今年极可能轮换 DSA！）</div>
-          <p><strong>DSA 为什么诞生？</strong>ElGamal 签名模大素数 \(p\)（1024-bit），签名太长。DSA 引入 <strong>160-bit 素数 \(q\)（满足 \(q \mid (p-1)\)）</strong>，在阶为 \(q\) 的子群里算签名，将签名大幅压缩至 320-bit！<br>
-          <strong>课件实战例题（Python 验算通过）</strong>：参数 \(p=29,\ q=7\)（\(7\mid 28\)），\(h=3 \Rightarrow g = h^{(p-1)/q}\bmod p = 3^4\bmod 29 = 23\)；私钥 \(u=2 &lt; q\)；公钥 \(y = g^u\bmod p = 23^2\bmod 29 = (-6)^2\bmod 29 = 7\)。对 \(H(X)=5\) 用随机数 \(k=4\) 签名并验签：</p>
+          <div class="callout-title">🔥 2026 高危轮换 2 · DSA 完整手算实战例题（L4 Slides 27–29，去年考 ElGamal 今年极可能轮换 DSA！）</div>
+          <p><strong>已知（Python 验算通过）</strong>：大围墙 \(p=29\)，小圈子 \(q=7\)（因 \(7\mid 28\)），垫脚石 \(h=3 \Rightarrow g = 3^{(29-1)/7}\bmod 29 = 3^4\bmod 29 = 23\)；私钥 \(u=2 &lt; 7\)；公钥 \(y = g^u\bmod p = 23^2\bmod 29 = (-6)^2\bmod 29 = 7\)。现在对消息哈希 \(H(X)=5\) 用随机数 \(k=4\) 签名并验签：</p>
           <div class="table-wrap">
             <table class="step-table">
               <thead><tr><th>左栏：DSA 签名与验签步骤（若考大题卷面通常给公式）</th><th>右栏：防呆模数口诀（死盯什么时候 mod \(p\)、什么时候 mod \(q\)！）</th></tr></thead>
