@@ -56,6 +56,7 @@
       <ul class="toc-list">
         <li><a class="toc-link" href="#vocab-section">📱 路上速记：英文生词本</a></li>
         <li><a class="toc-link" href="#mod-0">0. 定心丸总表与老师原话</a></li>
+        <li><a class="toc-link" href="#formula-dict">📖 全卷公式·逐字母人话字典</a></li>
         <li><a class="toc-link" href="#mod-1">1. L1 电子支付与加密货币全景</a></li>
         <li><a class="toc-link" href="#mod-2">2. L2 数论地基（GCD/逆元/欧拉/CRT）</a></li>
         <li><a class="toc-link" href="#mod-3">3. L3 密码学：RSA 与 Diffie-Hellman</a></li>
@@ -92,7 +93,7 @@
         <div class="progress-head">
           <span class="progress-title">📈 我的模块通关打卡进度</span>
           <div style="display:flex;align-items:center;gap:10px;">
-            <span id="progressText">0 / 13 已掌握（0%）</span>
+            <span id="progressText">0 / 14 已掌握（0%）</span>
             <button type="button" class="btn btn-sm btn-ghost" data-mastery-reset>重置进度</button>
           </div>
         </div>
@@ -230,6 +231,145 @@
               </li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FORMULA DICTIONARY: LETTER-BY-LETTER PLAIN CHINESE DECODER
+           ================================================================ -->
+      <section id="formula-dict" class="section searchable">
+        <div class="section-head">
+          <h2>📖 全卷公式 · 逐字母大白话速查字典（看不懂字母就翻这里！）</h2>
+          <label class="mastery-label"><input type="checkbox" class="mastery-check" data-id="formula-dict"> 已掌握</label>
+        </div>
+        <div class="intel-bar">
+          <span class="intel-badge freq">📊 作用：看任意章节遇到陌生字母，3 秒查清人话含义与公式原理</span>
+          <span class="intel-badge formula">📄 覆盖：全课程 8 大公式家族，一个字母不漏</span>
+        </div>
+
+        <h3>① RSA 加解密 &amp; 数字签名（全卷核心）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">干嘛用的？用公开的“挂锁（公钥）”锁信，只有保密的“钥匙（私钥）”能开；反过来用私钥盖章就是签名！</div>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>字母 / 公式</th><th>大白话身份（写死别混）</th><th>为什么公式长这样？</th></tr></thead>
+              <tbody>
+                <tr><td>\(p,\ q\)</td><td>你偷偷选的两个质数（绝密原料）</td><td>相乘很容易，但反过来拆开极难（RSA 安全根基）</td></tr>
+                <tr><td>\(n = p \times q\)</td><td>公开的大模数（时钟一圈的长度）</td><td>所有明文、密文、签名结果都落在 \(0 \sim n-1\)</td></tr>
+                <tr><td>\(\varphi(n) = (p-1)(q-1)\)</td><td>幕后工具数（欧拉函数）</td><td><strong>只在求私钥 \(d\) 时拿它当模数</strong>，绝不公开！</td></tr>
+                <tr><td>\(e\) / \(d\)</td><td>\(e=\) 公钥指数（锁）；\(d=\) 私钥指数（钥匙）</td><td>刻意配成互为逆元：\(e\cdot d \equiv 1 \pmod{\varphi(n)}\)，靠欧拉定理才能互相抵消还原</td></tr>
+                <tr><td>\(M,\ C,\ H(M),\ S\)</td><td>\(M=\)明文；\(C=\)密文；\(H(M)=\)消息指纹（哈希）；\(S=\)签名</td><td>加密 \(C=M^e\bmod n\)，解密 \(M=C^d\bmod n\)；签名 \(S=H(M)^d\bmod n\)，验签看 \(S^e\bmod n \stackrel{?}{=} H(M)\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>② CRT 加速 RSA 解密（为什么冒出 \(d_p, d_q, m_p, m_q, t\)？）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">干嘛用的？直接算 \(C^d \bmod n\) 指数太大算不动，拆成小模数 \(p\) 和 \(q\) 分开算再合体！</div>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>字母</th><th>大白话含义</th><th>怎么算？</th></tr></thead>
+              <tbody>
+                <tr><td>\(d_p,\ d_q\)</td><td>把大指数 \(d\) 在模 \(p\) 和模 \(q\) 世界里“减肥”后的迷你指数</td><td>靠费马小定理：\(d_p = d \bmod (p-1)\)，\(d_q = d \bmod (q-1)\)</td></tr>
+                <tr><td>\(m_p,\ m_q\)</td><td>原明文分别除以 \(p\)、除以 \(q\) 得到的两个小余数</td><td>\(m_p = C^{d_p}\bmod p\)，\(m_q = C^{d_q}\bmod q\)（数字极小，手算飞快！）</td></tr>
+                <tr><td>\(t\)</td><td>合体时设的未知整数倍数</td><td>写 \(M = p\cdot t + m_p\)，代入 \(M \equiv m_q \pmod q\) 解出 \(t\)，代回就还原出原明文 \(M\)！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>③ Diffie-Hellman（DH 密钥交换）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">干嘛用的？两人在公开被偷听的群里互发数字，最后算出同一个秘密数字 \(K\) 当聊天密码！</div>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>字母</th><th>大白话含义</th><th>为什么两人结果必一样？</th></tr></thead>
+              <tbody>
+                <tr><td>\(p,\ g\)</td><td>公开的大质数（模数）+ 公开的底数（原根）</td><td>全群都知道的公共“底色”</td></tr>
+                <tr><td>\(a,\ b\)</td><td>Alice 藏心里的私钥 \(a\)；Bob 藏心里的私钥 \(b\)</td><td>绝不发到网上，黑客从公开值反推不出 \(a, b\)（离散对数难题）</td></tr>
+                <tr><td>\(A,\ B\)</td><td>两人公开互换的值：\(A=g^a\bmod p,\ B=g^b\bmod p\)</td><td>Alice 算 \(K = B^a = (g^b)^a = g^{ab}\bmod p\)；Bob 算 \(K = A^b = (g^a)^b = g^{ab}\bmod p\)，因 \(ab=ba\) 必完全相同！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>④ Chaum RSA 盲签名（为什么多出 \(k, m', s'\)？）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">干嘛用的？让银行给你的消息 \(M\) 盖 RSA 私钥章，但蒙住银行眼睛不让它看到 \(M\) 是啥！</div>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>字母 / 公式</th><th>大白话含义</th><th>为什么一乘 \(k^{-1}\) 就神奇还原？</th></tr></thead>
+              <tbody>
+                <tr><td>\(k\)（有时叫 \(r\)）</td><td>你随便选的“遮眼布随机数”（盲化因子，要求 \(\gcd(k,n)=1\)）</td><td>只有你自己知道，用来盖住原消息 \(M\)</td></tr>
+                <tr><td>\(m' = M\cdot k^e \bmod n\)</td><td>套上遮眼布变成乱码的“盲化消息”（发给银行）</td><td>银行看到 \(m'\) 完全猜不出 \(M\) 是多少</td></tr>
+                <tr><td>\(s' = (m')^d \bmod n\)</td><td>银行闭眼用私钥 \(d\) 盖章后的“盲签名”</td><td>数学展开：\((M k^e)^d = M^d \cdot k^{ed} \equiv M^d \cdot k \pmod n\)（\(e,d\) 抵消把 \(k\) 解放了！）</td></tr>
+                <tr><td>\(s = s'\cdot k^{-1}\bmod n\)</td><td>你回家撕掉遮眼布得到的真签名（⚠️ 逆元模 \(n\)！）</td><td>乘以 \(k^{-1}\) 正好把 \(k\) 消掉，完美只剩银行对原消息的真签名 \(M^d \bmod n\)！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>⑤ ElGamal &amp; DSA 数字签名（🟢 卷面给公式，认识字母就会代！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">干嘛用的？签完得到“一对数 \((r, s)\)”；DSA 就是给 ElGamal 加上小质数 \(q\) 的“瘦身短签名版”！</div>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>字母</th><th>大白话含义</th><th>必记防错点</th></tr></thead>
+              <tbody>
+                <tr><td>\(p,\ g\)</td><td>公开质数 + 公开原根底数</td><td>算公钥 \(y = g^x\bmod p\) 和 \(r = g^k\bmod p\) 时模 \(p\)</td></tr>
+                <tr><td>\(x\)（DSA 中叫 \(u\)）与 \(y\)</td><td>\(x=\) 签名者长期私钥；\(y=g^x\bmod p=\) 公钥</td><td>私钥保密、公钥公开</td></tr>
+                <tr><td>\(H(M)\)（或 \(M, X\)）</td><td>要签的消息或其哈希数字</td><td>直接代进公式</td></tr>
+                <tr><td>\(k\)</td><td>本次签名现选的一次性随机数（要求 \(\gcd(k,p-1)=1\)）</td><td>每次签名必换新 \(k\)，否则私钥 \(x\) 会瞬间被反解泄露！</td></tr>
+                <tr><td>\(r,\ s\)（ElGamal）</td><td>\(r=g^k\bmod p\)；\(s=k^{-1}(H(M)-xr)\bmod(p-1)\)</td><td>🔥 <strong>\(r\) 模 \(p\)，但 \(k^{-1}\) 和 \(s\) 必须模 \(p-1\)！</strong>验签比 \(g^{H(M)}\) 与 \(y^r r^s \pmod p\)（因 \(y^r r^s = g^{xr+ks}=g^{H(M)}\)）</td></tr>
+                <tr><td>\(q\)（DSA 独有）</td><td>能整除 \(p-1\) 的小质数（160-bit）</td><td>DSA 把模数换成 \(q\) 缩短签名，且括号里减号变加号：\(s=k^{-1}(H(X)+ur)\bmod q\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>⑥ ECDSA 椭圆曲线签名（🟢 卷面给公式 + 给 \(1G \dots 28G\) 查表！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">先懂一个核心对应：椭圆曲线就是把“底数乘方 \(g^a\)”改写成了“把起点 \(G\) 自己加 \(a\) 次，记作 \(aG\)”！</div>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>字母（2025 考题版）</th><th>大白话含义</th><th>考场操作直觉</th></tr></thead>
+              <tbody>
+                <tr><td>\(p\)</td><td>曲线坐标的模数（横纵坐标都在 \(0 \sim p-1\)）</td><td>只在手算曲线点加坐标时才模 \(p\)</td></tr>
+                <tr><td>\(G\) 与 \(n\)</td><td>\(G=\) 公开起点（基点）；\(n=\) 阶（加满 \(n\) 次归零 \(nG=\mathcal{O}\)）</td><td>🔥 <strong>签名和验签的所有数论算术全模 \(n\)！</strong></td></tr>
+                <tr><td>\(d\) 与 \(Q = dG\)</td><td>\(d=\) 你的私钥整数；\(Q=\) 你的公钥点</td><td>考场直接查卷面给的表找 \(dG\) 的坐标！</td></tr>
+                <tr><td>\(k\) 与 \(r,\ s\)</td><td>\(k=\) 一次性随机数；查表得 \(kG=(x_1,y_1)\)，取横坐标 \(r=x_1\bmod n\)；\(s=k^{-1}(H(m)+dr)\bmod n\)</td><td>注意括号里是<strong>加号</strong>，全程模 \(n\)！</td></tr>
+                <tr><td>\(w,\ u_1,\ u_2,\ P\)</td><td>验签的 4 个过渡量：\(w=s^{-1}\bmod n\)，\(u_1=H(m)w\bmod n\)，\(u_2=rw\bmod n\)，点 \(P=u_1G+u_2Q=(x_2,y_2)\)</td><td>用标量合并 \((u_1 + u_2 d)\bmod n\) 查表秒找点 \(P\)，只要横坐标 \(x_2 \equiv r\pmod n\) 就验签通过！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>⑦ SET 双重签名（一堆花括号逐个拆解！）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">干嘛用的？让商家只看到货单、银行只看到卡号，同时把两份东西焊死防调包！</div>
+          <div class="table-wrap">
+            <table class="mini-table">
+              <thead><tr><th>符号</th><th>大白话含义</th></tr></thead>
+              <tbody>
+                <tr><td>\(m_1\)（= OI） / \(m_2\)（= PI）</td><td>\(m_1=\) 订单信息（买了什么货，给商家看）；\(m_2=\) 支付指令（卡号 PAN+金额+TransID，只给银行/网关看）</td></tr>
+                <tr><td>\(H(\cdot)\) 与 \(\parallel\)</td><td>\(H(\cdot)=\) 求指纹（哈希）；\(\parallel=\) 首尾拼在一起</td></tr>
+                <tr><td>\(m_3 = H(m_1)\parallel H(m_2)\)</td><td>把“货单指纹”和“付款指纹”焊成一条新数据</td></tr>
+                <tr><td>\(\{m_2, H(m_2)\}_{PK_G}\)</td><td>用<strong>支付网关的公钥 \(PK_G\)</strong> 锁住——只有网关能拆，商家绝对偷看不了你的卡号！</td></tr>
+                <tr><td>\(\{H(m_3)\}_{SK_C}\)</td><td>用<strong>买家的私钥 \(SK_C\)</strong> 给焊在一起的指纹盖章——这就是<strong>双重签名（Dual Signature）</strong>！</td></tr>
+                <tr><td>\(H(m_1)\oplus H(m_2)\)</td><td>\(\oplus=\) 异或（XOR），利用 \(A\oplus(A\oplus B)=B\)，让商家在不看到 \(m_2\) 明文的情况下剥出 \(H(m_2)\) 来拼 \(m_3\) 验签！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>⑧ 以太坊 Gas &amp; MakerDAO 稳定币（纯小学乘除法）</h3>
+        <div class="analogy-box">
+          <div class="callout-title">最稳的送分计算题：记住单位 \(1\text{ ETH} = 10^9\text{ Gwei}\) 和“抵押物 ÷ 抵押率”！</div>
+          <ul>
+            <li><strong>以太坊 Gas</strong>：\(\text{费用 (ETH)} = \frac{\text{Gas 数量} \times \text{Gas Price (Gwei)}}{10^9}\)（代入 <code>Gas Limit</code> = 最大愿付，代入 <code>Actual Used</code> = 实际花费，两者相减 = 退还费用；若 Out of Gas 则状态全回滚但 Gas 不退）。</li>
+            <li><strong>MakerDAO 稳定币</strong>：\(\text{抵押率} = \frac{\text{ETH 数量}\times \text{ETH 价格}}{\text{借出的 DAI 债务}}\)；\(\text{最多可铸 DAI} = \frac{\text{抵押物总美元价值}}{\text{最低抵押率（如 }1.6\text{）}}\)；触发清算后 \(\text{需拍卖 ETH} = \frac{\text{债务} + \text{债务}\times\text{罚金率}}{\text{暴跌后 ETH 现价}}\)。</li>
+          </ul>
         </div>
       </section>
 
